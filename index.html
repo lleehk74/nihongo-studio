@@ -15,26 +15,26 @@
       <div class="brand-wrap">
         <div class="brand-title-row">
           <span class="brand-logo" aria-hidden="true">あ</span>
-          <h1>Nihongo Studio</h1>
+          <h1>Nihongo Studio (日本語スタジオ)</h1>
         </div>
-        <p class="brand-subtitle">Interactive Japanese script, vocabulary, quiz, and writing practice</p>
+        <p class="brand-subtitle">Interactive Japanese script, vocabulary, quiz, and writing practice ・ 仮名・単語・クイズ・書き取りの総合学習アプリ</p>
       </div>
 
       <div class="stats-row">
         <div class="stat-pill">
-          <span class="stat-label">Kana Learned</span>
+          <span class="stat-label">Kana Learned (仮名)</span>
           <span id="stat-kana" class="stat-value">0 / 71</span>
         </div>
         <div class="stat-pill">
-          <span class="stat-label">Words Mastered</span>
+          <span class="stat-label">Words Mastered (単語)</span>
           <span id="stat-vocab" class="stat-value">0 / 32</span>
         </div>
         <div class="stat-pill">
-          <span class="stat-label">XP</span>
+          <span class="stat-label">XP (経験値)</span>
           <span id="stat-xp" class="stat-value stat-xp">0</span>
         </div>
-        <label class="speed-control" for="select-speech-rate" title="Pronunciation speed">
-          <span class="stat-label">Speed</span>
+        <label class="speed-control" for="select-speech-rate" title="Pronunciation speed / 音声の再生速度">
+          <span class="stat-label">Speed (速度)</span>
           <select id="select-speech-rate" class="select-input select-sm" aria-label="Pronunciation speed">
             <option value="0.5">0.5x</option>
             <option value="0.75">0.75x</option>
@@ -42,7 +42,7 @@
             <option value="1.15">1.15x</option>
           </select>
         </label>
-        <button id="btn-theme-toggle" type="button" class="btn-secondary btn-sm" title="Toggle light/dark theme">Theme</button>
+        <button id="btn-theme-toggle" type="button" class="btn-secondary btn-sm" title="Toggle light/dark theme / テーマ切り替え">Theme (テーマ)</button>
       </div>
     </header>
 
@@ -60,11 +60,11 @@
         <div class="toolbar">
           <div class="segmented-group">
             <div class="segmented">
-              <button id="btn-group-basic" type="button" class="seg-btn active">Basic (46)</button>
-              <button id="btn-group-dakuten" type="button" class="seg-btn">Dakuten (25)</button>
+              <button id="btn-group-basic" type="button" class="seg-btn active">Basic (清音 46)</button>
+              <button id="btn-group-dakuten" type="button" class="seg-btn">Dakuten (濁音・半濁音 25)</button>
             </div>
           </div>
-          <p class="helper-text">Click any cell to hear pronunciation, inspect mnemonics, and mark as learned.</p>
+          <p class="helper-text">Click any cell to hear pronunciation, inspect mnemonics, and mark as learned. (マスをクリックして発音と覚え方を確認し、習得済みにしましょう)</p>
         </div>
 
         <div class="kana-layout">
@@ -75,7 +75,7 @@
           <aside id="kana-inspector" class="card inspector-card">
             <div class="inspector-top">
               <div>
-                <span id="insp-script-label" class="eyebrow">Hiragana / Katakana</span>
+                <span id="insp-script-label" class="eyebrow">Hiragana / Katakana (ひらがな / カタカナ)</span>
                 <div class="inspector-char-row">
                   <span id="insp-char" class="inspector-char">あ</span>
                   <span class="inspector-char-sep" aria-hidden="true">/</span>
@@ -83,34 +83,34 @@
                   <span id="insp-romaji" class="inspector-romaji">a</span>
                 </div>
               </div>
-              <button id="btn-insp-speak" type="button" class="btn-secondary btn-sm" title="Listen to pronunciation">Listen</button>
+              <button id="btn-insp-speak" type="button" class="btn-secondary btn-sm" title="Listen to pronunciation / 発音を聞く">Listen (聞く)</button>
             </div>
 
             <div class="inspector-details">
               <div>
-                <span class="detail-label">Pronunciation Tip</span>
-                <p id="insp-tip" class="detail-text">Like "a" in "father".</p>
+                <span class="detail-label">Pronunciation Tip (発音のコツ)</span>
+                <p id="insp-tip" class="detail-text">Like "a" in "father". / 口を大きく開けて「あ」と発音します。</p>
               </div>
               <div>
-                <span class="detail-label">Visual Mnemonic</span>
-                <p id="insp-mnemonic" class="detail-text">Looks like an apple with a stem and leaf.</p>
+                <span class="detail-label">Visual Mnemonic (覚え方)</span>
+                <p id="insp-mnemonic" class="detail-text">An apple with a stem and leaf. / 茎と葉がついたリンゴの形。</p>
               </div>
               <div>
-                <span class="detail-label">Example Word</span>
+                <span class="detail-label">Example Word (単語例)</span>
                 <div class="example-box">
                   <div>
                     <span id="insp-word" class="example-word">あめ (ame)</span>
                     <span id="insp-word-meaning" class="example-meaning">rain / candy</span>
                   </div>
-                  <button id="btn-insp-word-speak" type="button" class="btn-outline btn-xs">Say</button>
+                  <button id="btn-insp-word-speak" type="button" class="btn-outline btn-xs">Say (発音)</button>
                 </div>
               </div>
             </div>
 
             <div class="inspector-actions">
-              <button id="btn-toggle-learned" type="button" class="btn-primary flex-1">Mark as Learned (+5 XP)</button>
-              <button id="btn-practice-this-kana" type="button" class="btn-secondary">Draw あ</button>
-              <button id="btn-practice-katakana" type="button" class="btn-secondary">Draw ア</button>
+              <button id="btn-toggle-learned" type="button" class="btn-primary flex-1">Mark as Learned (+5 XP) ・ 習得済みにする</button>
+              <button id="btn-practice-this-kana" type="button" class="btn-secondary">Draw あ (書く)</button>
+              <button id="btn-practice-katakana" type="button" class="btn-secondary">Draw ア (書く)</button>
             </div>
           </aside>
         </div>
@@ -120,26 +120,26 @@
       <section id="panel-flashcards" class="tab-panel hidden">
         <div class="toolbar">
           <div class="control-inline">
-            <label for="fc-category" class="helper-text">Deck:</label>
+            <label for="fc-category" class="helper-text">Deck (デッキ):</label>
             <select id="fc-category" class="select-input">
-              <option value="all">All Vocabulary (32)</option>
-              <option value="greetings">Greetings &amp; Basics</option>
-              <option value="numbers">Numbers &amp; Time</option>
-              <option value="food">Food &amp; Drink</option>
-              <option value="travel">Travel &amp; Places</option>
-              <option value="verbs">Daily Verbs</option>
+              <option value="all">All Vocabulary (全単語 32)</option>
+              <option value="greetings">Greetings &amp; Basics (挨拶・基本)</option>
+              <option value="numbers">Numbers &amp; Time (数字・時間)</option>
+              <option value="food">Food &amp; Drink (食事・飲み物)</option>
+              <option value="travel">Travel &amp; Places (旅行・場所)</option>
+              <option value="verbs">Daily Verbs (日常の動詞)</option>
             </select>
           </div>
           <div class="control-inline">
             <label class="checkbox-label">
               <input id="fc-show-romaji" type="checkbox" checked />
-              Show Romaji
+              Show Romaji (ローマ字)
             </label>
             <label class="checkbox-label">
               <input id="fc-show-kana" type="checkbox" checked />
-              Show Reading
+              Show Reading (読み仮名)
             </label>
-            <span id="fc-progress" class="mono-counter">Card 1 / 32</span>
+            <span id="fc-progress" class="mono-counter">Card 1 / 32 (カード 1 / 32)</span>
           </div>
         </div>
 
@@ -148,21 +148,21 @@
             <div id="flashcard-inner" class="flashcard-inner">
               <div class="flashcard-face card">
                 <div class="face-top">
-                  <span id="fc-badge-cat" class="badge">Greetings</span>
-                  <button id="btn-fc-speak-front" type="button" class="btn-secondary btn-sm">Pronounce</button>
+                  <span id="fc-badge-cat" class="badge">Greetings (挨拶)</span>
+                  <button id="btn-fc-speak-front" type="button" class="btn-secondary btn-sm">Pronounce (発音)</button>
                 </div>
                 <div class="face-center">
                   <div id="fc-kanji" class="fc-kanji">ありがとう</div>
                   <div id="fc-reading" class="fc-reading">ありがとう</div>
                   <div id="fc-romaji" class="fc-romaji">arigatō</div>
                 </div>
-                <p class="face-hint">Click card to reveal meaning &amp; example</p>
+                <p class="face-hint">Click card to reveal meaning &amp; example (クリックして意味と例文を表示)</p>
               </div>
 
               <div class="flashcard-face flashcard-back card">
                 <div class="face-top">
-                  <span class="detail-label">Meaning &amp; Context</span>
-                  <button id="btn-fc-speak-back" type="button" class="btn-secondary btn-sm">Say Example</button>
+                  <span class="detail-label">Meaning &amp; Context (意味と例文)</span>
+                  <button id="btn-fc-speak-back" type="button" class="btn-secondary btn-sm">Say Example (例文を聞く)</button>
                 </div>
                 <div class="face-center">
                   <div id="fc-meaning" class="fc-meaning">Thank you</div>
@@ -171,15 +171,15 @@
                     <div id="fc-example-en" class="example-en">Thank you for helping me.</div>
                   </div>
                 </div>
-                <p class="face-hint">Click card to flip back</p>
+                <p class="face-hint">Click card to flip back (クリックして表面に戻る)</p>
               </div>
             </div>
           </div>
 
           <div class="fc-actions">
-            <button id="btn-fc-again" type="button" class="btn-outline">Review Again</button>
-            <button id="btn-fc-good" type="button" class="btn-outline">Good (+5 XP)</button>
-            <button id="btn-fc-easy" type="button" class="btn-primary">Mastered (+10 XP)</button>
+            <button id="btn-fc-again" type="button" class="btn-outline">Review Again (もう一度)</button>
+            <button id="btn-fc-good" type="button" class="btn-outline">Good (+5 XP) ・ 良い</button>
+            <button id="btn-fc-easy" type="button" class="btn-primary">Mastered (+10 XP) ・ 習得</button>
           </div>
         </div>
       </section>
@@ -188,42 +188,42 @@
       <section id="panel-quiz" class="tab-panel hidden">
         <div class="toolbar">
           <div class="control-inline">
-            <label for="quiz-mode" class="helper-text">Quiz Type:</label>
+            <label for="quiz-mode" class="helper-text">Quiz Type (出題形式):</label>
             <select id="quiz-mode" class="select-input">
-              <option value="hiragana">Hiragana → Romaji</option>
-              <option value="katakana">Katakana → Romaji</option>
-              <option value="vocab">Vocabulary → English</option>
-              <option value="reverse-vocab">English → Japanese</option>
+              <option value="hiragana">Hiragana → Romaji (ひらがな → ローマ字)</option>
+              <option value="katakana">Katakana → Romaji (カタカナ → ローマ字)</option>
+              <option value="vocab">Vocabulary → English (日本語 → 英語)</option>
+              <option value="reverse-vocab">English → Japanese (英語 → 日本語)</option>
             </select>
-            <button id="btn-quiz-restart" type="button" class="btn-secondary btn-sm">New 10-Question Round</button>
+            <button id="btn-quiz-restart" type="button" class="btn-secondary btn-sm">New 10-Question Round (10問を新しく開始)</button>
           </div>
           <div class="control-inline">
-            <span id="quiz-counter" class="helper-text mono-counter">Question 1 / 10</span>
-            <span id="quiz-score" class="mono-counter strong">Score: 0</span>
+            <span id="quiz-counter" class="helper-text mono-counter">Question 1 / 10 (第 1 / 10 問)</span>
+            <span id="quiz-score" class="mono-counter strong">Score (スコア): 0</span>
           </div>
         </div>
 
         <div id="quiz-card" class="card quiz-card">
           <div id="quiz-active-view" class="quiz-active-view">
             <div class="quiz-prompt-block">
-              <p id="quiz-prompt-label" class="eyebrow">Select the matching reading</p>
+              <p id="quiz-prompt-label" class="eyebrow">Select the matching reading (正しい読み方を選択)</p>
               <div id="quiz-question" class="quiz-question">あ</div>
-              <button id="btn-quiz-speak" type="button" class="btn-outline btn-xs">Play Audio</button>
+              <button id="btn-quiz-speak" type="button" class="btn-outline btn-xs">Play Audio (音声を再生)</button>
             </div>
 
             <div id="quiz-options" class="quiz-options"></div>
 
             <div id="quiz-feedback" class="quiz-feedback hidden">
               <span id="quiz-feedback-text"></span>
-              <button id="btn-quiz-next" type="button" class="btn-primary btn-sm">Next</button>
+              <button id="btn-quiz-next" type="button" class="btn-primary btn-sm">Next (次へ)</button>
             </div>
           </div>
 
           <div id="quiz-summary-view" class="quiz-summary-view hidden">
-            <h2>Round Complete</h2>
+            <h2>Round Complete (ラウンド終了)</h2>
             <p id="quiz-final-score" class="quiz-final-score">8 / 10</p>
-            <p id="quiz-final-msg" class="helper-text">Great progress! Keep practicing daily.</p>
-            <button id="btn-quiz-play-again" type="button" class="btn-primary">Start Another Round</button>
+            <p id="quiz-final-msg" class="helper-text">Great progress! Keep practicing daily. (素晴らしい進歩です！毎日練習を続けましょう)</p>
+            <button id="btn-quiz-play-again" type="button" class="btn-primary">Start Another Round (もう1ラウンド挑戦)</button>
           </div>
         </div>
       </section>
@@ -234,14 +234,14 @@
           <div class="card practice-card">
             <div class="practice-header">
               <div>
-                <h2>Kana Stroke Pad</h2>
-                <p class="helper-text">Trace the character with your mouse or finger</p>
+                <h2>Kana Stroke Pad (仮名書き取り練習)</h2>
+                <p class="helper-text">Trace the character with your mouse or finger (マウスや指で文字をなぞって練習しましょう)</p>
               </div>
               <div class="control-inline">
                 <select id="draw-char-select" class="select-input"></select>
                 <label class="checkbox-label">
                   <input id="draw-show-guide" type="checkbox" checked />
-                  Guide
+                  Guide (お手本)
                 </label>
               </div>
             </div>
@@ -251,16 +251,16 @@
             </div>
 
             <div class="canvas-actions">
-              <button id="btn-draw-clear" type="button" class="btn-secondary btn-sm">Clear Canvas</button>
-              <button id="btn-draw-say" type="button" class="btn-outline btn-sm">Pronounce</button>
-              <button id="btn-draw-next" type="button" class="btn-primary btn-sm">Next Kana</button>
+              <button id="btn-draw-clear" type="button" class="btn-secondary btn-sm">Clear Canvas (消去)</button>
+              <button id="btn-draw-say" type="button" class="btn-outline btn-sm">Pronounce (発音)</button>
+              <button id="btn-draw-next" type="button" class="btn-primary btn-sm">Next Kana (次の文字)</button>
             </div>
           </div>
 
           <div class="card practice-card">
             <div>
-              <h2>Essential JLPT N5 Particles &amp; Patterns</h2>
-              <p class="helper-text">Click any pattern to hear the example sentence</p>
+              <h2>Essential JLPT N5 Particles &amp; Patterns (JLPT N5 基本助詞・文型)</h2>
+              <p class="helper-text">Click any pattern to hear the example sentence (項目をクリックすると例文の音声が再生されます)</p>
             </div>
             <div id="grammar-list" class="grammar-list"></div>
           </div>

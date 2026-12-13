@@ -58,7 +58,7 @@ function saveState() {
 function applyTheme() {
   document.documentElement.setAttribute('data-theme', state.theme);
   const btn = document.getElementById('btn-theme-toggle');
-  if (btn) btn.textContent = state.theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+  if (btn) btn.textContent = state.theme === 'dark' ? 'Light Mode (ライト)' : 'Dark Mode (ダーク)';
 }
 
 function addXP(amount) {
@@ -182,7 +182,7 @@ function renderInspector() {
   const item = state.selectedKana || KANA_BASIC[0];
   const isLearned = isKanaLearned(item);
 
-  document.getElementById('insp-script-label').textContent = 'Hiragana / Katakana';
+  document.getElementById('insp-script-label').textContent = 'Hiragana / Katakana (ひらがな / カタカナ)';
   document.getElementById('insp-char').textContent = item.h;
   document.getElementById('insp-char-katakana').textContent = item.k;
   document.getElementById('insp-romaji').textContent = item.r;
@@ -193,15 +193,15 @@ function renderInspector() {
 
   const toggleBtn = document.getElementById('btn-toggle-learned');
   if (isLearned) {
-    toggleBtn.textContent = 'Learned ✓ (Click to unmark)';
+    toggleBtn.textContent = 'Learned ✓ (習得済み・解除)';
     toggleBtn.className = 'btn-outline btn-learned flex-1';
   } else {
-    toggleBtn.textContent = 'Mark as Learned (+5 XP)';
+    toggleBtn.textContent = 'Mark as Learned (+5 XP) ・ 習得済みにする';
     toggleBtn.className = 'btn-primary flex-1';
   }
 
-  document.getElementById('btn-practice-this-kana').textContent = `Draw ${item.h}`;
-  document.getElementById('btn-practice-katakana').textContent = `Draw ${item.k}`;
+  document.getElementById('btn-practice-this-kana').textContent = `Draw ${item.h} (書く)`;
+  document.getElementById('btn-practice-katakana').textContent = `Draw ${item.k} (書く)`;
 }
 
 function openDrawPractice(char) {
@@ -270,12 +270,20 @@ function filterFlashcards() {
   renderFlashcard();
 }
 
+const FC_CATEGORY_LABELS = {
+  greetings: 'Greetings (挨拶)',
+  numbers: 'Numbers & Time (数字・時間)',
+  food: 'Food & Drink (飲食)',
+  travel: 'Travel & Places (旅行・場所)',
+  verbs: 'Daily Verbs (動詞)'
+};
+
 function renderFlashcard() {
   const card = fcDeck[fcIndex];
   if (!card) return;
   document.getElementById('flashcard-inner').classList.toggle('flipped', fcFlipped);
 
-  document.getElementById('fc-badge-cat').textContent = card.cat.charAt(0).toUpperCase() + card.cat.slice(1);
+  document.getElementById('fc-badge-cat').textContent = FC_CATEGORY_LABELS[card.cat] || card.cat;
   document.getElementById('fc-kanji').textContent = card.jp;
   document.getElementById('fc-reading').textContent = card.reading;
   document.getElementById('fc-romaji').textContent = card.romaji;
@@ -288,7 +296,7 @@ function renderFlashcard() {
   document.getElementById('fc-romaji').classList.toggle('hidden', !showRomaji);
   document.getElementById('fc-reading').classList.toggle('hidden', !showKana || card.jp === card.reading);
 
-  document.getElementById('fc-progress').textContent = `Card ${fcIndex + 1} / ${fcDeck.length}`;
+  document.getElementById('fc-progress').textContent = `Card ${fcIndex + 1} / ${fcDeck.length} (カード ${fcIndex + 1} / ${fcDeck.length})`;
 }
 
 document.getElementById('flashcard-inner').addEventListener('click', (e) => {
@@ -368,7 +376,7 @@ function buildQuiz() {
       const prompt = mode === 'hiragana' ? item.h : item.k;
       const distractors = shuffle(pool.filter(p => p.r !== item.r)).slice(0, 3).map(p => p.r);
       quizQuestions.push({
-        label: `What is the reading of this ${mode === 'hiragana' ? 'Hiragana' : 'Katakana'}?`,
+        label: `What is the reading of this ${mode === 'hiragana' ? 'Hiragana' : 'Katakana'}? (${mode === 'hiragana' ? 'このひらがなの読み方は？' : 'このカタカナの読み方は？'})`,
         prompt,
         speak: prompt,
         answer: item.r,
@@ -381,7 +389,7 @@ function buildQuiz() {
     picks.forEach(item => {
       const distractors = shuffle(VOCAB.filter(v => v.id !== item.id)).slice(0, 3).map(v => v.en);
       quizQuestions.push({
-        label: 'What does this Japanese word mean?',
+        label: 'What does this Japanese word mean? (この日本語の意味は？)',
         prompt: item.jp,
         speak: item.reading,
         answer: item.en,
@@ -394,7 +402,7 @@ function buildQuiz() {
     picks.forEach(item => {
       const distractors = shuffle(VOCAB.filter(v => v.id !== item.id)).slice(0, 3).map(v => v.jp);
       quizQuestions.push({
-        label: 'Select the Japanese word for:',
+        label: 'Select the Japanese word for: (次の意味に合う日本語を選択)',
         prompt: item.en,
         speak: item.reading,
         answer: item.jp,
@@ -412,8 +420,8 @@ function buildQuiz() {
 function renderQuizQuestion() {
   const q = quizQuestions[quizIdx];
   quizAnswered = false;
-  document.getElementById('quiz-counter').textContent = `Question ${quizIdx + 1} / ${quizQuestions.length}`;
-  document.getElementById('quiz-score').textContent = `Score: ${quizScore}`;
+  document.getElementById('quiz-counter').textContent = `Question ${quizIdx + 1} / ${quizQuestions.length} (第 ${quizIdx + 1} / ${quizQuestions.length} 問)`;
+  document.getElementById('quiz-score').textContent = `Score (スコア): ${quizScore}`;
   document.getElementById('quiz-prompt-label').textContent = q.label;
   document.getElementById('quiz-question').textContent = q.prompt;
   document.getElementById('quiz-feedback').classList.add('hidden');
@@ -453,10 +461,10 @@ function handleQuizAnswer(clickedBtn, chosen, q) {
   const fb = document.getElementById('quiz-feedback');
   const fbText = document.getElementById('quiz-feedback-text');
   fb.className = `quiz-feedback ${isCorrect ? 'correct' : 'wrong'}`;
-  fbText.textContent = isCorrect ? `Correct! ${q.note}` : `Not quite — ${q.note}`;
+  fbText.textContent = isCorrect ? `Correct! (正解！) ${q.note}` : `Not quite (不正解) — ${q.note}`;
 
-  document.getElementById('quiz-score').textContent = `Score: ${quizScore}`;
-  document.getElementById('btn-quiz-next').textContent = quizIdx === quizQuestions.length - 1 ? 'Finish' : 'Next';
+  document.getElementById('quiz-score').textContent = `Score (スコア): ${quizScore}`;
+  document.getElementById('btn-quiz-next').textContent = quizIdx === quizQuestions.length - 1 ? 'Finish (結果を見る)' : 'Next (次へ)';
 }
 
 document.getElementById('btn-quiz-speak').addEventListener('click', () => {
@@ -471,10 +479,10 @@ document.getElementById('btn-quiz-next').addEventListener('click', () => {
     document.getElementById('quiz-summary-view').classList.remove('hidden');
     document.getElementById('quiz-final-score').textContent = `${quizScore} / ${quizQuestions.length}`;
     const msg = quizScore >= 8
-      ? 'Excellent work! Your Japanese recall is getting sharp.'
+      ? 'Excellent work! Your Japanese recall is getting sharp. (素晴らしい！記憶力がぐんぐん伸びています)'
       : quizScore >= 5
-        ? 'Solid effort! Review the Kana or Flashcards tab and try again.'
-        : 'Good warm-up! Spend a few minutes on the Kana chart and try another round.';
+        ? 'Solid effort! Review the Kana or Flashcards tab and try again. (いい調子です！仮名や単語カードで復習して再挑戦しましょう)'
+        : 'Good warm-up! Spend a few minutes on the Kana chart and try another round. (よいウォームアップです！仮名表を見てから再挑戦しましょう)';
     document.getElementById('quiz-final-msg').textContent = msg;
   }
 });
@@ -497,13 +505,13 @@ function initDrawSelect() {
   pool.forEach(item => {
     const optH = document.createElement('option');
     optH.value = item.h;
-    optH.textContent = `${item.h} (${item.r}) — Hiragana`;
+    optH.textContent = `${item.h} (${item.r}) — Hiragana (ひらがな)`;
     sel.appendChild(optH);
   });
   pool.forEach(item => {
     const optK = document.createElement('option');
     optK.value = item.k;
-    optK.textContent = `${item.k} (${item.r}) — Katakana`;
+    optK.textContent = `${item.k} (${item.r}) — Katakana (カタカナ)`;
     sel.appendChild(optK);
   });
 }
