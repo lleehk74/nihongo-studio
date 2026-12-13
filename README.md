@@ -4,8 +4,8 @@ An interactive, zero-dependency Japanese learning web app built with vanilla HTM
 
 ## Features
 
-- **Kana Chart (仮名):** Interactive Hiragana and Katakana tables (46 basic characters + 25 dakuten/handakuten) with 2-way script toggles, row filters, Japanese Web Speech audio pronunciation, visual mnemonics, look-alike confusable groups, dynamic example words drawn from active vocabulary packs, and learned-progress tracking.
-- **Flashcards & Modular JSON Packs (単語):** Lazy-loaded modular JSON vocabulary packs in `data/` (`manifest.json` + 5 built-in packs totaling 188 words and 376 example sentences across JLPT N5, Katakana loanwords, and JLPT N4), toggleable pack chips, custom JSON pack import (`Import JSON`), multi-sentence rotation (`Another`), furigana/romaji toggles, and spaced-repetition grading.
+- **Kana Chart (仮名):** Interactive Hiragana and Katakana tables (46 basic characters + 25 dakuten/handakuten) with 2-way script toggles, row filters, Standard Tokyo (`ja-JP`) voice selection & speed control (`0.5x`–`1.15x`), visual mnemonics, look-alike confusable groups, dynamic example words drawn from active vocabulary packs, and learned-progress tracking.
+- **Flashcards & Modular JSON Packs (単語):** Lazy-loaded modular JSON vocabulary packs in `data/` (`manifest.json` + 5 built-in packs totaling 188 words with Standard Tokyo pitch-accent patterns and 376 example sentences across JLPT N5, Katakana loanwords, and JLPT N4), toggleable pack chips, custom JSON pack import (`Import JSON`), Prev/Flip/Next navigation + swipe/keyboard shortcuts, multi-sentence rotation (`Another`), furigana/romaji/pitch-accent toggles, and spaced-repetition grading.
 - **Quiz (クイズ):** 10-question multiple-choice rounds for Kana (Hiragana, Katakana, Listening, Look-Alikes with row/weak-spot scopes) and Vocabulary (Japanese ↔ English scoped by active pack, category, or unmastered words).
 - **Writing & Grammar (練習):** HTML5 `<canvas>` Kana stroke-tracing pad with row filter, stroke-order hints, and 1-second memory mode, plus clickable JLPT N5 particle and grammar cards.
 - **Light & Dark Mode + Local Progress:** Automatic theme detection with manual toggle, and XP/mastery/pack settings persisted in `localStorage`.
@@ -61,3 +61,7 @@ npx serve .
 1. Go to **Settings → Pages** in your GitHub repository.
 2. Under **Build and deployment**, select **Deploy from a branch**, choose `main` and `/ (root)`, and click **Save**.
 3. Your app will be live at `https://lleehk74.github.io/nihongo-studio/`.
+
+## Attribution
+
+- Standard Tokyo pitch-accent numbers are derived in part from [Kanjium](https://github.com/mifunetoshiro/kanjium) (CC BY-SA 4.0): *"The pitch accent notation, verb particle data, phonetics, homonyms and other additions or modifications to EDICT, KANJIDIC or KRADFILE were provided by Uros O. through his free database."*

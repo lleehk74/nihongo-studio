@@ -16,6 +16,7 @@
       "jp": "家族",
       "reading": "かぞく",
       "romaji": "kazoku",
+      "pitch": 1,
       "en": "Family",
       "examples": [
         { "jp": "私の家族は四人です。", "reading": "わたしのかぞくはよにんです。", "romaji": "Watashi no kazoku wa yonin desu.", "en": "There are four people in my family." },
@@ -28,6 +29,7 @@
       "jp": "友達",
       "reading": "ともだち",
       "romaji": "tomodachi",
+      "pitch": 0,
       "en": "Friend",
       "examples": [
         { "jp": "駅の近くで友達に会いました。", "reading": "えきのちかくでともだちにあいました。", "romaji": "Eki no chikaku de tomodachi ni aimashita.", "en": "I met my friend near the station." },
@@ -40,6 +42,7 @@
       "jp": "先生",
       "reading": "せんせい",
       "romaji": "sensei",
+      "pitch": 3,
       "en": "Teacher / Instructor",
       "examples": [
         { "jp": "田中先生はとても親切です。", "reading": "たなかせんせいはとてもしんせつです。", "romaji": "Tanaka-sensei wa totemo shinsetsu desu.", "en": "Teacher Tanaka is very kind." },
@@ -52,6 +55,7 @@
       "jp": "学生",
       "reading": "がくせい",
       "romaji": "gakusei",
+      "pitch": 0,
       "en": "Student",
       "examples": [
         { "jp": "私は大学の学生です。", "reading": "わたしはだいがくのがくせいです。", "romaji": "Watashi wa daigaku no gakusei desu.", "en": "I am a university student." },
@@ -64,6 +68,7 @@
       "jp": "父",
       "reading": "ちち",
       "romaji": "chichi",
+      "pitch": 2,
       "en": "Father (my father)",
       "examples": [
         { "jp": "父は東京の会社で働いています。", "reading": "ちちはとうきょうのかいしゃではたらいています。", "romaji": "Chichi wa Tōkyō no kaisha de hataraite imasu.", "en": "My father works at a company in Tokyo." },
@@ -76,6 +81,7 @@
       "jp": "母",
       "reading": "はは",
       "romaji": "haha",
+      "pitch": 1,
       "en": "Mother (my mother)",
       "examples": [
         { "jp": "母は料理を作るのが上手です。", "reading": "はははりょうりをつくるのがじょうずです。", "romaji": "Haha wa ryōri o tsukuru no ga jōzu desu.", "en": "My mother is good at cooking." },
@@ -88,6 +94,7 @@
       "jp": "兄",
       "reading": "あに",
       "romaji": "ani",
+      "pitch": 1,
       "en": "Older brother (my older brother)",
       "examples": [
         { "jp": "兄は大阪に住んでいます。", "reading": "あにはおおさかにすんでいます。", "romaji": "Ani wa Ōsaka ni sunde imasu.", "en": "My older brother lives in Osaka." },
@@ -100,6 +107,7 @@
       "jp": "姉",
       "reading": "あね",
       "romaji": "ane",
+      "pitch": 0,
       "en": "Older sister (my older sister)",
       "examples": [
         { "jp": "姉は病院で働いています。", "reading": "あねはびょういんではたらいています。", "romaji": "Ane wa byōin de hataraite imasu.", "en": "My older sister works at a hospital." },
@@ -112,6 +120,7 @@
       "jp": "子供",
       "reading": "こども",
       "romaji": "kodomo",
+      "pitch": 0,
       "en": "Child / Children",
       "examples": [
         { "jp": "公園で子供たちが遊んでいます。", "reading": "こうえんでこどもたちがあそんでいます。", "romaji": "Kōen de kodomotachi ga asonde imasu.", "en": "Children are playing in the park." },
@@ -124,6 +133,7 @@
       "jp": "人",
       "reading": "ひと",
       "romaji": "hito",
+      "pitch": 0,
       "en": "Person",
       "examples": [
         { "jp": "あの背が高い人は誰ですか。", "reading": "あのせがたかいひとはだれですか。", "romaji": "Ano se ga takai hito wa dare desu ka.", "en": "Who is that tall person?" },
@@ -136,6 +146,7 @@
       "jp": "学校",
       "reading": "がっこう",
       "romaji": "gakkō",
+      "pitch": 0,
       "en": "School",
       "examples": [
         { "jp": "毎朝八時に学校へ行きます。", "reading": "まいあさはちじにがっこうへいきます。", "romaji": "Maiasa hachiji ni gakkō e ikimasu.", "en": "I go to school at eight o'clock every morning." },
@@ -148,6 +159,7 @@
       "jp": "大学",
       "reading": "だいがく",
       "romaji": "daigaku",
+      "pitch": 0,
       "en": "University / College",
       "examples": [
         { "jp": "大学で日本の歴史を勉強しています。", "reading": "だいがくでにほんのれきしをべんきょうしています。", "romaji": "Daigaku de nihon no rekishi o benkyō shite imasu.", "en": "I am studying Japanese history at university." },
@@ -160,6 +172,7 @@
       "jp": "会社",
       "reading": "かいしゃ",
       "romaji": "kaisha",
+      "pitch": 0,
       "en": "Company / Office",
       "examples": [
         { "jp": "駅から会社まで歩いて十分です。", "reading": "えきからかいしゃまであるいてじゅっぷんです。", "romaji": "Eki kara kaisha made aruite juppun desu.", "en": "It is a ten-minute walk from the station to the office." },
@@ -172,6 +185,7 @@
       "jp": "仕事",
       "reading": "しごと",
       "romaji": "shigoto",
+      "pitch": 0,
       "en": "Work / Job",
       "examples": [
         { "jp": "今日の仕事は五時に終わります。", "reading": "きょうのしごとはごじにおわります。", "romaji": "Kyō no shigoto wa goji ni owarimasu.", "en": "Today's work finishes at five o'clock." },
@@ -184,6 +198,7 @@
       "jp": "教室",
       "reading": "きょうしつ",
       "romaji": "kyōshitsu",
+      "pitch": 0,
       "en": "Classroom",
       "examples": [
         { "jp": "教室に新しい時計があります。", "reading": "きょうしつにあたらしいとけいがあります。", "romaji": "Kyōshitsu ni atarashii tokei ga arimasu.", "en": "There is a new clock in the classroom." },
@@ -196,6 +211,7 @@
       "jp": "図書館",
       "reading": "としょかん",
       "romaji": "toshokan",
+      "pitch": 2,
       "en": "Library",
       "examples": [
         { "jp": "図書館で日本の小説を借りました。", "reading": "としょかんでにほんのしょうせつをかりました。", "romaji": "Toshokan de nihon no shōsetsu o karimashita.", "en": "I borrowed a Japanese novel from the library." },
@@ -208,6 +224,7 @@
       "jp": "宿題",
       "reading": "しゅくだい",
       "romaji": "shukudai",
+      "pitch": 0,
       "en": "Homework",
       "examples": [
         { "jp": "晩ご飯の前に宿題をします。", "reading": "ばんごはんのまえにしゅくだいをします。", "romaji": "Bangohan no mae ni shukudai o shimasu.", "en": "I do my homework before dinner." },
@@ -220,6 +237,7 @@
       "jp": "試験",
       "reading": "しけん",
       "romaji": "shiken",
+      "pitch": 2,
       "en": "Exam / Test",
       "examples": [
         { "jp": "来週の月曜日に漢字の試験があります。", "reading": "らいしゅうのげつようびにかんじのしけんがあります。", "romaji": "Raishū no getsuyōbi ni kanji no shiken ga arimasu.", "en": "There is a kanji exam next Monday." },
@@ -232,6 +250,7 @@
       "jp": "辞書",
       "reading": "じしょ",
       "romaji": "jisho",
+      "pitch": 1,
       "en": "Dictionary",
       "examples": [
         { "jp": "新しい言葉を辞書で調べます。", "reading": "あたらしいことばをじしょでしらべます。", "romaji": "Atarashii kotoba o jisho de shirabemasu.", "en": "I look up new words in a dictionary." },
@@ -244,6 +263,7 @@
       "jp": "鉛筆",
       "reading": "えんぴつ",
       "romaji": "enpitsu",
+      "pitch": 0,
       "en": "Pencil",
       "examples": [
         { "jp": "鉛筆で名前を書いてください。", "reading": "えんぴつでなまえをかいてください。", "romaji": "Enpitsu de namae o kaite kudasai.", "en": "Please write your name with a pencil." },
@@ -256,6 +276,7 @@
       "jp": "大きい",
       "reading": "おおきい",
       "romaji": "ōkii",
+      "pitch": 3,
       "en": "Big / Large",
       "examples": [
         { "jp": "駅の隣に大きい建物があります。", "reading": "えきのとなりにおおきいたてものがあります。", "romaji": "Eki no tonari ni ōkii tatemono ga arimasu.", "en": "There is a big building next to the station." },
@@ -268,6 +289,7 @@
       "jp": "小さい",
       "reading": "ちいさい",
       "romaji": "chiisai",
+      "pitch": 3,
       "en": "Small / Little",
       "examples": [
         { "jp": "木の枝に小さい鳥がいます。", "reading": "きのえだにちいさいとりがいます。", "romaji": "Ki no eda ni chiisai tori ga imasu.", "en": "There is a small bird on the tree branch." },
@@ -280,6 +302,7 @@
       "jp": "新しい",
       "reading": "あたらしい",
       "romaji": "atarashii",
+      "pitch": 4,
       "en": "New",
       "examples": [
         { "jp": "昨日、新しい靴を買いました。", "reading": "きのう、あたらしいくつをかいました。", "romaji": "Kinō, atarashii kutsu o kaimashita.", "en": "I bought new shoes yesterday." },
@@ -292,6 +315,7 @@
       "jp": "古い",
       "reading": "ふるい",
       "romaji": "furui",
+      "pitch": 2,
       "en": "Old (for things)",
       "examples": [
         { "jp": "京都には古いお寺がたくさんあります。", "reading": "きょうとにはふるいおてらがたくさんあります。", "romaji": "Kyōto ni wa furui otera ga takusan arimasu.", "en": "Kyoto has many old temples." },
@@ -304,6 +328,7 @@
       "jp": "高い",
       "reading": "たかい",
       "romaji": "takai",
+      "pitch": 2,
       "en": "High / Tall / Expensive",
       "examples": [
         { "jp": "あの山は日本で一番高いです。", "reading": "あのやまはにほんでいちばんたかいです。", "romaji": "Ano yama wa nihon de ichiban takai desu.", "en": "That mountain is the tallest in Japan." },
@@ -316,6 +341,7 @@
       "jp": "安い",
       "reading": "やすい",
       "romaji": "yasui",
+      "pitch": 2,
       "en": "Cheap / Inexpensive",
       "examples": [
         { "jp": "近くのスーパーは野菜がとても安いです。", "reading": "ちかくのスーパーはやさいがとてもやすいです。", "romaji": "Chikaku no sūpā wa yasai ga totemo yasui desu.", "en": "Vegetables at the nearby supermarket are very cheap." },
@@ -328,6 +354,7 @@
       "jp": "暑い",
       "reading": "あつい",
       "romaji": "atsui",
+      "pitch": 2,
       "en": "Hot (weather)",
       "examples": [
         { "jp": "日本の夏はとても暑いです。", "reading": "にほんのなつはとてもあついです。", "romaji": "Nihon no natsu wa totemo atsui desu.", "en": "Summer in Japan is very hot." },
@@ -340,6 +367,7 @@
       "jp": "寒い",
       "reading": "さむい",
       "romaji": "samui",
+      "pitch": 2,
       "en": "Cold (weather)",
       "examples": [
         { "jp": "今朝は昨日よりずっと寒いです。", "reading": "けさはきのうよりずっとさむいです。", "romaji": "Kesa wa kinō yori zutto samui desu.", "en": "This morning is much colder than yesterday." },
@@ -352,6 +380,7 @@
       "jp": "楽しい",
       "reading": "たのしい",
       "romaji": "tanoshii",
+      "pitch": 3,
       "en": "Fun / Enjoyable",
       "examples": [
         { "jp": "友達との旅行はとても楽しかったです。", "reading": "ともだちとのりょこうはとてもたのしかったです。", "romaji": "Tomodachi to no ryokō wa totemo tanoshikatta desu.", "en": "The trip with my friends was very fun." },
@@ -364,6 +393,7 @@
       "jp": "忙しい",
       "reading": "いそがしい",
       "romaji": "isogashii",
+      "pitch": 4,
       "en": "Busy",
       "examples": [
         { "jp": "月曜日の朝はいつも忙しいです。", "reading": "げつようびのあさはいつもいそがしいです。", "romaji": "Getsuyōbi no asa wa itsumo isogashii desu.", "en": "Monday mornings are always busy." },
@@ -376,6 +406,7 @@
       "jp": "起きる",
       "reading": "おきる",
       "romaji": "okiru",
+      "pitch": 2,
       "en": "To wake up / get up",
       "examples": [
         { "jp": "平日は毎朝六時半に起きます。", "reading": "へいじつはまいあさろくじはんにおきます。", "romaji": "Heijitsu wa maiasa rokujihan ni okimasu.", "en": "On weekdays I wake up at 6:30 every morning." },
@@ -388,6 +419,7 @@
       "jp": "寝る",
       "reading": "ねる",
       "romaji": "neru",
+      "pitch": 0,
       "en": "To sleep / go to bed",
       "examples": [
         { "jp": "夜は十一時前に寝るようにしています。", "reading": "よるはじゅういちじまえにねるようにしています。", "romaji": "Yoru wa jūichiji mae ni neru yō ni shite imasu.", "en": "I try to go to bed before eleven o'clock at night." },
@@ -400,6 +432,7 @@
       "jp": "買う",
       "reading": "かう",
       "romaji": "kau",
+      "pitch": 0,
       "en": "To buy",
       "examples": [
         { "jp": "帰りにパンと牛乳を買います。", "reading": "かえりにパンとぎゅうにゅうをかいます。", "romaji": "Kaeri ni pan to gyūnyū o kaimasu.", "en": "I will buy bread and milk on the way home." },
@@ -412,6 +445,7 @@
       "jp": "書く",
       "reading": "かく",
       "romaji": "kaku",
+      "pitch": 1,
       "en": "To write",
       "examples": [
         { "jp": "ノートに今日の単語を書きます。", "reading": "ノートにきょうのたんごをかきます。", "romaji": "Nōto ni kyō no tango o kakimasu.", "en": "I write today's vocabulary words in my notebook." },
@@ -424,6 +458,7 @@
       "jp": "読む",
       "reading": "よむ",
       "romaji": "yomu",
+      "pitch": 1,
       "en": "To read",
       "examples": [
         { "jp": "電車の中でいつも本を読みます。", "reading": "でんしゃのなかでいつもほんをよみます。", "romaji": "Densha no naka de itsumo hon o yomimasu.", "en": "I always read a book on the train." },
@@ -436,6 +471,7 @@
       "jp": "作る",
       "reading": "つくる",
       "romaji": "tsukuru",
+      "pitch": 2,
       "en": "To make / cook",
       "examples": [
         { "jp": "今晩はカレーを作ろうと思います。", "reading": "こんばんはカレーをつくろうとおもいます。", "romaji": "Konban wa karē o tsukurō to omoimasu.", "en": "I am thinking of making curry tonight." },
@@ -448,6 +484,7 @@
       "jp": "歩く",
       "reading": "あるく",
       "romaji": "aruku",
+      "pitch": 2,
       "en": "To walk",
       "examples": [
         { "jp": "健康のために毎日三十分歩きます。", "reading": "けんこうのためにまいにちさんじゅっぷんあるきます。", "romaji": "Kenkō no tame ni mainichi sanjuppun arukimasu.", "en": "I walk thirty minutes every day for my health." },
@@ -460,6 +497,7 @@
       "jp": "待つ",
       "reading": "まつ",
       "romaji": "matsu",
+      "pitch": 1,
       "en": "To wait",
       "examples": [
         { "jp": "駅の出口の前で少し待ってください。", "reading": "えきのでぐちのまえですこしまってください。", "romaji": "Eki no deguchi no mae de sukoshi matte kudasai.", "en": "Please wait a moment in front of the station exit." },
@@ -472,6 +510,7 @@
       "jp": "会う",
       "reading": "あう",
       "romaji": "au",
+      "pitch": 1,
       "en": "To meet",
       "examples": [
         { "jp": "土曜日に高校の友達に会います。", "reading": "どようびにこうこうのともだちにあいます。", "romaji": "Doyōbi ni kōkō no tomodachi ni aimasu.", "en": "I am meeting a high school friend on Saturday." },
@@ -484,6 +523,7 @@
       "jp": "休む",
       "reading": "やすむ",
       "romaji": "yasumu",
+      "pitch": 2,
       "en": "To rest / take a day off",
       "examples": [
         { "jp": "疲れたときは少し部屋で休みます。", "reading": "つかれたときはすこしへやでやすみます。", "romaji": "Tsukareta toki wa sukoshi heya de yasumimasu.", "en": "When I am tired, I rest in my room for a bit." },

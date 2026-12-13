@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nihongo Studio — Interactive Japanese Learning Web App</title>
   <meta name="description" content="Learn Japanese interactively with Hiragana and Katakana charts, audio pronunciation, spaced-repetition flashcards, quizzes, N5 grammar notes, and a kana drawing pad." />
-  <link rel="stylesheet" href="styles.css?v=20261213-fcnav" />
+  <link rel="stylesheet" href="styles.css?v=20261213-pitch" />
 </head>
 <body>
   <div class="app-shell">
@@ -36,10 +36,17 @@
         <label class="speed-control" for="select-speech-rate" title="Pronunciation speed / 音声の再生速度">
           <span class="stat-label">Speed (速度)</span>
           <select id="select-speech-rate" class="select-input select-sm" aria-label="Pronunciation speed">
-            <option value="0.5" selected>0.5x</option>
+            <option value="0.5">0.5x</option>
             <option value="0.75">0.75x</option>
             <option value="0.9">0.9x</option>
+            <option value="1" selected>1.0x</option>
             <option value="1.15">1.15x</option>
+          </select>
+        </label>
+        <label class="speed-control voice-control" for="select-speech-voice" title="Japanese pronunciation voice / 日本語音声">
+          <span class="stat-label">Voice (音声)</span>
+          <select id="select-speech-voice" class="select-input select-sm voice-select" aria-label="Japanese pronunciation voice">
+            <option value="auto">Auto (System ja-JP)</option>
           </select>
         </label>
         <button id="btn-theme-toggle" type="button" class="btn-secondary btn-sm" title="Toggle light/dark theme / テーマ切り替え">Theme (テーマ)</button>
@@ -197,6 +204,10 @@
               <input id="fc-show-kana" type="checkbox" checked />
               Show Reading (読み仮名)
             </label>
+            <label class="checkbox-label">
+              <input id="fc-show-pitch" type="checkbox" checked />
+              Show Pitch (アクセント)
+            </label>
             <span id="fc-progress" class="mono-counter">Card 1 / 32 (カード 1 / 32)</span>
             <span id="fc-due-badge" class="srs-pill">Due (復習): 32</span>
           </div>
@@ -217,6 +228,7 @@
                   <div class="face-center">
                     <div id="fc-kanji" class="fc-kanji">ありがとう</div>
                     <div id="fc-reading" class="fc-reading">ありがとう</div>
+                    <div id="fc-pitch-meta" class="fc-pitch-meta hidden"></div>
                     <div id="fc-romaji" class="fc-romaji">arigatō</div>
                     <div class="example-sentence-box fc-front-example">
                       <div class="example-box-header">
@@ -380,7 +392,7 @@
 
   </div>
 
-  <script src="data.js?v=20261213-fcnav"></script>
-  <script src="app.js?v=20261213-fcnav"></script>
+  <script src="data.js?v=20261213-pitch"></script>
+  <script src="app.js?v=20261213-pitch"></script>
 </body>
 </html>
