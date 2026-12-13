@@ -316,6 +316,13 @@ function renderKanaGrid() {
   });
 }
 
+function getKanaExamples(item) {
+  return [
+    { ex: item.ex, exR: item.exR, exEn: item.exEn },
+    ...(item.moreEx || [])
+  ];
+}
+
 function renderInspector() {
   const item = state.selectedKana || KANA_BASIC[0];
   const isLearned = isKanaLearned(item);
@@ -326,8 +333,33 @@ function renderInspector() {
   document.getElementById('insp-romaji').textContent = item.r;
   document.getElementById('insp-tip').textContent = item.tip;
   document.getElementById('insp-mnemonic').textContent = item.mn;
-  document.getElementById('insp-word').textContent = `${item.ex} (${item.exR})`;
-  document.getElementById('insp-word-meaning').textContent = item.exEn;
+
+  const examplesContainer = document.getElementById('insp-examples');
+  examplesContainer.innerHTML = '';
+  getKanaExamples(item).forEach((entry) => {
+    const box = document.createElement('div');
+    box.className = 'example-box';
+
+    const info = document.createElement('div');
+    const wordEl = document.createElement('span');
+    wordEl.className = 'example-word';
+    wordEl.textContent = `${entry.ex} (${entry.exR})`;
+    const meaningEl = document.createElement('span');
+    meaningEl.className = 'example-meaning';
+    meaningEl.textContent = entry.exEn;
+    info.appendChild(wordEl);
+    info.appendChild(meaningEl);
+
+    const sayBtn = document.createElement('button');
+    sayBtn.type = 'button';
+    sayBtn.className = 'btn-outline btn-xs';
+    sayBtn.textContent = 'Say (発音)';
+    sayBtn.addEventListener('click', () => speakJP(entry.ex));
+
+    box.appendChild(info);
+    box.appendChild(sayBtn);
+    examplesContainer.appendChild(box);
+  });
 
   const toggleBtn = document.getElementById('btn-toggle-learned');
   if (isLearned) {
@@ -370,9 +402,6 @@ document.getElementById('btn-group-dakuten').addEventListener('click', () => {
 });
 document.getElementById('btn-insp-speak').addEventListener('click', () => {
   speakJP(state.selectedKana.h);
-});
-document.getElementById('btn-insp-word-speak').addEventListener('click', () => {
-  speakJP(state.selectedKana.ex);
 });
 document.getElementById('btn-toggle-learned').addEventListener('click', () => {
   const item = state.selectedKana;
