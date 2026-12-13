@@ -608,6 +608,18 @@ button {
   border-radius: 0.25rem;
 }
 
+.example-kanji {
+  display: inline-block;
+  margin-left: 0.25rem;
+  padding: 0.05rem 0.35rem;
+  border-radius: 0.25rem;
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
 .example-meaning {
   display: block;
   font-size: 0.75rem;
@@ -1107,17 +1119,36 @@ button {
 }
 
 .grammar-ex {
-  font-size: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.8125rem;
   padding-top: 0.25rem;
 }
 
 .grammar-ex-jp {
-  font-weight: 500;
+  font-weight: 600;
+}
+
+.grammar-ex-reading {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.grammar-ex-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+}
+
+.grammar-ex-romaji {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--primary);
 }
 
 .grammar-ex-en {
   color: var(--muted);
-  margin-left: 0.375rem;
 }
 
 /* Speech Character Highlighting */

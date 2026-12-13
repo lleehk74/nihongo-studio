@@ -425,7 +425,7 @@ function renderKanaGrid() {
 
 function getKanaExamples(item) {
   return [
-    { ex: item.ex, exR: item.exR, exEn: item.exEn },
+    { ex: item.ex, exK: item.exK, exR: item.exR, exEn: item.exEn },
     ...(item.moreEx || [])
   ];
 }
@@ -466,6 +466,13 @@ function renderInspector() {
     const wordEl = document.createElement('span');
     wordEl.className = 'example-word';
     appendHighlightedWord(wordEl, entry.ex, item);
+    if (entry.exK) {
+      const kanjiEl = document.createElement('span');
+      kanjiEl.className = 'example-kanji';
+      kanjiEl.title = 'Kanji (漢字)';
+      kanjiEl.textContent = entry.exK;
+      wordEl.appendChild(kanjiEl);
+    }
     wordEl.appendChild(document.createTextNode(` (${entry.exR})`));
     const meaningEl = document.createElement('span');
     meaningEl.className = 'example-meaning';
@@ -884,6 +891,7 @@ function buildQuiz() {
     picks.forEach(item => {
       const prompt = isHira ? item.h : item.k;
       const distractors = pickUniqueDistractors(pool, item, p => p.r, 3);
+      const exLabel = item.exK ? `${item.ex}【${item.exK}】` : item.ex;
       quizQuestions.push({
         label: `What is the reading of this ${isHira ? 'Hiragana' : 'Katakana'}? (${isHira ? 'このひらがなの読み方は？' : 'このカタカナの読み方は？'})`,
         prompt,
@@ -891,7 +899,7 @@ function buildQuiz() {
         answer: item.r,
         kanaKey: getKanaKey(item),
         options: shuffle([item.r, ...distractors]),
-        note: `${prompt} = "${item.r}" (e.g. ${item.ex} — ${item.exEn})`
+        note: `${prompt} = "${item.r}" (e.g. ${exLabel} — ${item.exEn})`
       });
     });
     const weakInPool = pool.filter(isKanaWeak).length;
@@ -903,6 +911,7 @@ function buildQuiz() {
     picks.forEach(item => {
       const answer = isHira ? item.h : item.k;
       const distractors = pickUniqueDistractors(pool, item, p => (isHira ? p.h : p.k), 3);
+      const exLabel = item.exK ? `${item.ex}【${item.exK}】` : item.ex;
       quizQuestions.push({
         label: `Listen and pick the matching ${isHira ? 'Hiragana' : 'Katakana'} (音声を聞いて文字を選択)`,
         prompt: '🔊',
@@ -913,7 +922,7 @@ function buildQuiz() {
         largeOptions: true,
         kanaKey: getKanaKey(item),
         options: shuffle([answer, ...distractors]),
-        note: `${answer} (${item.r}) — e.g. ${item.ex} (${item.exEn})`
+        note: `${answer} (${item.r}) — e.g. ${exLabel} (${item.exEn})`
       });
     });
     const weakInPool = pool.filter(isKanaWeak).length;
@@ -975,26 +984,28 @@ function buildQuiz() {
     const picks = shuffle(VOCAB).slice(0, 10);
     picks.forEach(item => {
       const distractors = shuffle(VOCAB.filter(v => v.id !== item.id)).slice(0, 3).map(v => v.en);
+      const readingPart = item.jp !== item.reading ? `${item.reading} / ${item.romaji}` : item.romaji;
       quizQuestions.push({
         label: 'What does this Japanese word mean? (この日本語の意味は？)',
         prompt: item.jp,
         speak: item.reading,
         answer: item.en,
         options: shuffle([item.en, ...distractors]),
-        note: `${item.jp} (${item.romaji}) = ${item.en}`
+        note: `${item.jp} (${readingPart}) = ${item.en}`
       });
     });
   } else {
     const picks = shuffle(VOCAB).slice(0, 10);
     picks.forEach(item => {
       const distractors = shuffle(VOCAB.filter(v => v.id !== item.id)).slice(0, 3).map(v => v.jp);
+      const readingPart = item.jp !== item.reading ? `${item.reading} / ${item.romaji}` : item.romaji;
       quizQuestions.push({
         label: 'Select the Japanese word for: (次の意味に合う日本語を選択)',
         prompt: item.en,
         speak: item.reading,
         answer: item.jp,
         options: shuffle([item.jp, ...distractors]),
-        note: `"${item.en}" = ${item.jp} (${item.romaji})`
+        note: `"${item.en}" = ${item.jp} (${readingPart})`
       });
     });
   }
@@ -1431,8 +1442,12 @@ function renderGrammar() {
       </div>
       <p class="grammar-desc">${escapeHTML(item.desc)}</p>
       <div class="grammar-ex">
-        <span class="grammar-ex-jp">${escapeHTML(item.exJp)}</span>
-        <span class="grammar-ex-en">— ${escapeHTML(item.exEn)}</span>
+        <div class="grammar-ex-jp">${escapeHTML(item.exJp)}</div>
+        ${item.exReading ? `<div class="grammar-ex-reading">${escapeHTML(item.exReading)}</div>` : ''}
+        <div class="grammar-ex-meta">
+          ${item.exRomaji ? `<span class="grammar-ex-romaji">${escapeHTML(item.exRomaji)}</span>` : ''}
+          <span class="grammar-ex-en">— ${escapeHTML(item.exEn)}</span>
+        </div>
       </div>
     `;
     card.addEventListener('click', () => speakJP(item.exJp));
