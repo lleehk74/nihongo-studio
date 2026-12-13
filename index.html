@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nihongo Studio — Interactive Japanese Learning Web App</title>
   <meta name="description" content="Learn Japanese interactively with Hiragana and Katakana charts, audio pronunciation, spaced-repetition flashcards, quizzes, N5 grammar notes, and a kana drawing pad." />
-  <link rel="stylesheet" href="styles.css?v=20261213-script" />
+  <link rel="stylesheet" href="styles.css?v=20261213-script2" />
 </head>
 <body>
   <div class="app-shell">
@@ -59,10 +59,9 @@
       <section id="panel-kana" class="tab-panel">
         <div class="toolbar">
           <div class="segmented-group">
-            <div class="segmented" role="group" aria-label="Script display mode">
-              <button id="btn-script-hiragana" type="button" class="seg-btn" aria-pressed="false">Hiragana (ひらがな)</button>
-              <button id="btn-script-katakana" type="button" class="seg-btn" aria-pressed="false">Katakana (カタカナ)</button>
-              <button id="btn-script-both" type="button" class="seg-btn active" aria-pressed="true">Both (両方)</button>
+            <div class="segmented" role="group" aria-label="Script display toggles">
+              <button id="btn-script-hiragana" type="button" class="seg-btn seg-toggle active" aria-pressed="true"><span class="seg-check" aria-hidden="true"></span>Hiragana (ひらがな)</button>
+              <button id="btn-script-katakana" type="button" class="seg-btn seg-toggle active" aria-pressed="true"><span class="seg-check" aria-hidden="true"></span>Katakana (カタカナ)</button>
             </div>
             <div class="segmented" role="group" aria-label="Kana group">
               <button id="btn-group-basic" type="button" class="seg-btn active" aria-pressed="true">Basic (清音 46)</button>
@@ -351,7 +350,7 @@
 
   </div>
 
-  <script src="data.js?v=20261213-script"></script>
-  <script src="app.js?v=20261213-script"></script>
+  <script src="data.js?v=20261213-script2"></script>
+  <script src="app.js?v=20261213-script2"></script>
 </body>
 </html>

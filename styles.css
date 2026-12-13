@@ -213,6 +213,7 @@ body {
 .segmented {
   display: inline-flex;
   flex-wrap: wrap;
+  gap: 0.25rem;
   max-width: 100%;
   padding: 0.25rem;
   border-radius: 0.5rem;
@@ -234,6 +235,30 @@ body {
 .seg-btn.active {
   background: var(--primary);
   color: var(--primary-fg);
+}
+
+.seg-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.seg-check {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 0.2rem;
+  border: 1.5px solid currentColor;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.625rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.seg-btn.active .seg-check::before {
+  content: "✓";
+  font-weight: 700;
 }
 
 .helper-text {

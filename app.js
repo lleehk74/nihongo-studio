@@ -493,23 +493,27 @@ function renderKanaRowChips() {
 }
 
 function renderKanaControls() {
+  const showHira = state.kanaScript !== 'katakana';
+  const showKata = state.kanaScript !== 'hiragana';
   const hiraBtn = document.getElementById('btn-script-hiragana');
   const kataBtn = document.getElementById('btn-script-katakana');
-  const bothBtn = document.getElementById('btn-script-both');
   if (hiraBtn) {
-    const isHira = state.kanaScript === 'hiragana';
-    hiraBtn.classList.toggle('active', isHira);
-    hiraBtn.setAttribute('aria-pressed', String(isHira));
+    hiraBtn.classList.toggle('active', showHira);
+    hiraBtn.setAttribute('aria-pressed', String(showHira));
+    hiraBtn.title = showHira
+      ? (showKata
+        ? 'Click to hide Hiragana (クリックしてひらがなを非表示)'
+        : 'At least one script must stay visible (少なくとも1つは表示されます)')
+      : 'Click to show Hiragana (クリックしてひらがなを表示)';
   }
   if (kataBtn) {
-    const isKata = state.kanaScript === 'katakana';
-    kataBtn.classList.toggle('active', isKata);
-    kataBtn.setAttribute('aria-pressed', String(isKata));
-  }
-  if (bothBtn) {
-    const isBoth = state.kanaScript === 'both';
-    bothBtn.classList.toggle('active', isBoth);
-    bothBtn.setAttribute('aria-pressed', String(isBoth));
+    kataBtn.classList.toggle('active', showKata);
+    kataBtn.setAttribute('aria-pressed', String(showKata));
+    kataBtn.title = showKata
+      ? (showHira
+        ? 'Click to hide Katakana (クリックしてカタカナを非表示)'
+        : 'At least one script must stay visible (少なくとも1つは表示されます)')
+      : 'Click to show Katakana (クリックしてカタカナを表示)';
   }
 
   const basicBtn = document.getElementById('btn-group-basic');
@@ -748,18 +752,25 @@ function openDrawPractice(char) {
   clearDrawingCanvas();
 }
 
-function setKanaScript(script) {
-  if (script !== 'hiragana' && script !== 'katakana' && script !== 'both') return;
+function toggleKanaScript(script) {
+  if (script !== 'hiragana' && script !== 'katakana') return;
+  let next = state.kanaScript;
+  if (state.kanaScript === 'both') {
+    next = script === 'hiragana' ? 'katakana' : 'hiragana';
+  } else if (state.kanaScript !== script) {
+    next = 'both';
+  } else {
+    return;
+  }
   clearSpeechHighlights();
-  state.kanaScript = script;
+  state.kanaScript = next;
   saveState();
   renderKanaGrid();
   renderInspector();
 }
 
-document.getElementById('btn-script-hiragana').addEventListener('click', () => setKanaScript('hiragana'));
-document.getElementById('btn-script-katakana').addEventListener('click', () => setKanaScript('katakana'));
-document.getElementById('btn-script-both').addEventListener('click', () => setKanaScript('both'));
+document.getElementById('btn-script-hiragana').addEventListener('click', () => toggleKanaScript('hiragana'));
+document.getElementById('btn-script-katakana').addEventListener('click', () => toggleKanaScript('katakana'));
 document.getElementById('btn-group-basic').addEventListener('click', () => {
   clearSpeechHighlights();
   state.kanaGroup = 'basic';
