@@ -8,7 +8,8 @@ let state = {
   learnedKana: [],
   masteredVocab: [],
   xp: 0,
-  theme: 'light'
+  theme: 'light',
+  speechRate: 0.9
 };
 
 function loadState() {
@@ -19,6 +20,9 @@ function loadState() {
       state.learnedKana = Array.isArray(parsed.learnedKana) ? parsed.learnedKana : [];
       state.masteredVocab = Array.isArray(parsed.masteredVocab) ? parsed.masteredVocab : [];
       state.xp = typeof parsed.xp === 'number' ? parsed.xp : 0;
+      if (typeof parsed.speechRate === 'number' && parsed.speechRate >= 0.4 && parsed.speechRate <= 1.5) {
+        state.speechRate = parsed.speechRate;
+      }
       if (parsed.theme === 'dark' || parsed.theme === 'light') {
         state.theme = parsed.theme;
       } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
@@ -29,6 +33,8 @@ function loadState() {
     }
   } catch (_) {}
   applyTheme();
+  const rateSelect = document.getElementById('select-speech-rate');
+  if (rateSelect) rateSelect.value = String(state.speechRate);
 }
 
 function saveState() {
@@ -37,7 +43,8 @@ function saveState() {
       learnedKana: state.learnedKana,
       masteredVocab: state.masteredVocab,
       xp: state.xp,
-      theme: state.theme
+      theme: state.theme,
+      speechRate: state.speechRate
     }));
   } catch (_) {}
   updateHeaderStats();
@@ -65,12 +72,20 @@ function speakJP(text) {
   window.speechSynthesis.cancel();
   const utter = new SpeechSynthesisUtterance(text);
   utter.lang = 'ja-JP';
-  utter.rate = 0.88;
+  utter.rate = state.speechRate;
   const voices = window.speechSynthesis.getVoices();
   const jpVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ja'));
   if (jpVoice) utter.voice = jpVoice;
   window.speechSynthesis.speak(utter);
 }
+
+document.getElementById('select-speech-rate').addEventListener('change', (e) => {
+  const val = parseFloat(e.target.value);
+  if (!Number.isNaN(val)) {
+    state.speechRate = val;
+    saveState();
+  }
+});
 
 // =========================================================================
 // TABS
