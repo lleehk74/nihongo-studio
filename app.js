@@ -1,0 +1,629 @@
+const STORAGE_KEY = 'nihongo_studio_state_v1';
+
+let state = {
+  activeTab: 'kana',
+  kanaScript: 'hiragana',
+  kanaGroup: 'basic',
+  selectedKana: KANA_BASIC[0],
+  learnedKana: [],
+  masteredVocab: [],
+  xp: 0,
+  theme: 'light'
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state.learnedKana = Array.isArray(parsed.learnedKana) ? parsed.learnedKana : [];
+      state.masteredVocab = Array.isArray(parsed.masteredVocab) ? parsed.masteredVocab : [];
+      state.xp = typeof parsed.xp === 'number' ? parsed.xp : 0;
+      if (parsed.theme === 'dark' || parsed.theme === 'light') {
+        state.theme = parsed.theme;
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        state.theme = 'dark';
+      }
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      state.theme = 'dark';
+    }
+  } catch (_) {}
+  applyTheme();
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      learnedKana: state.learnedKana,
+      masteredVocab: state.masteredVocab,
+      xp: state.xp,
+      theme: state.theme
+    }));
+  } catch (_) {}
+  updateHeaderStats();
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', state.theme);
+  const btn = document.getElementById('btn-theme-toggle');
+  if (btn) btn.textContent = state.theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+}
+
+function addXP(amount) {
+  state.xp += amount;
+  saveState();
+}
+
+function updateHeaderStats() {
+  document.getElementById('stat-kana').textContent = `${state.learnedKana.length} / 92`;
+  document.getElementById('stat-vocab').textContent = `${state.masteredVocab.length} / ${VOCAB.length}`;
+  document.getElementById('stat-xp').textContent = `${state.xp}`;
+}
+
+function speakJP(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'ja-JP';
+  utter.rate = 0.88;
+  const voices = window.speechSynthesis.getVoices();
+  const jpVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ja'));
+  if (jpVoice) utter.voice = jpVoice;
+  window.speechSynthesis.speak(utter);
+}
+
+// =========================================================================
+// TABS
+// =========================================================================
+function switchTab(tabName) {
+  state.activeTab = tabName;
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === tabName);
+  });
+  document.querySelectorAll('.tab-panel').forEach(panel => {
+    panel.classList.toggle('hidden', panel.id !== `panel-${tabName}`);
+  });
+  if (tabName === 'practice') {
+    redrawCanvas();
+  }
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  applyTheme();
+  saveState();
+  redrawCanvas();
+});
+
+// =========================================================================
+// KANA CHART
+// =========================================================================
+function getKanaKey(item) {
+  return `${state.kanaScript}:${item.r}:${item.h}`;
+}
+
+function renderKanaControls() {
+  document.getElementById('btn-script-hiragana').classList.toggle('active', state.kanaScript === 'hiragana');
+  document.getElementById('btn-script-katakana').classList.toggle('active', state.kanaScript === 'katakana');
+  document.getElementById('btn-group-basic').classList.toggle('active', state.kanaGroup === 'basic');
+  document.getElementById('btn-group-dakuten').classList.toggle('active', state.kanaGroup === 'dakuten');
+}
+
+function renderKanaGrid() {
+  renderKanaControls();
+  const list = state.kanaGroup === 'basic' ? KANA_BASIC : KANA_DAKUTEN;
+  const grid = document.getElementById('kana-grid');
+  grid.innerHTML = '';
+
+  list.forEach(item => {
+    if (!item) {
+      const empty = document.createElement('div');
+      empty.className = 'kana-cell-empty';
+      grid.appendChild(empty);
+      return;
+    }
+    const char = state.kanaScript === 'hiragana' ? item.h : item.k;
+    const isSelected = state.selectedKana && state.selectedKana.h === item.h;
+    const isLearned = state.learnedKana.includes(getKanaKey(item));
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `kana-cell${isSelected ? ' selected' : ''}`;
+    btn.innerHTML = `
+      <span class="kana-char">${char}</span>
+      <span class="kana-romaji">${item.r}</span>
+      ${isLearned ? '<span class="kana-dot" title="Learned"></span>' : ''}
+    `;
+
+    btn.addEventListener('click', () => {
+      state.selectedKana = item;
+      renderKanaGrid();
+      renderInspector();
+      speakJP(char);
+    });
+    grid.appendChild(btn);
+  });
+}
+
+function renderInspector() {
+  const item = state.selectedKana || KANA_BASIC[0];
+  const char = state.kanaScript === 'hiragana' ? item.h : item.k;
+  const isLearned = state.learnedKana.includes(getKanaKey(item));
+
+  document.getElementById('insp-script-label').textContent = state.kanaScript === 'hiragana' ? 'Hiragana' : 'Katakana';
+  document.getElementById('insp-char').textContent = char;
+  document.getElementById('insp-romaji').textContent = item.r;
+  document.getElementById('insp-tip').textContent = item.tip;
+  document.getElementById('insp-mnemonic').textContent = item.mn;
+  document.getElementById('insp-word').textContent = `${item.ex} (${item.exR})`;
+  document.getElementById('insp-word-meaning').textContent = item.exEn;
+
+  const toggleBtn = document.getElementById('btn-toggle-learned');
+  if (isLearned) {
+    toggleBtn.textContent = 'Learned ✓ (Click to unmark)';
+    toggleBtn.className = 'btn-outline btn-learned flex-1';
+  } else {
+    toggleBtn.textContent = 'Mark as Learned (+5 XP)';
+    toggleBtn.className = 'btn-primary flex-1';
+  }
+}
+
+document.getElementById('btn-script-hiragana').addEventListener('click', () => {
+  state.kanaScript = 'hiragana';
+  renderKanaGrid();
+  renderInspector();
+});
+document.getElementById('btn-script-katakana').addEventListener('click', () => {
+  state.kanaScript = 'katakana';
+  renderKanaGrid();
+  renderInspector();
+});
+document.getElementById('btn-group-basic').addEventListener('click', () => {
+  state.kanaGroup = 'basic';
+  state.selectedKana = KANA_BASIC[0];
+  renderKanaGrid();
+  renderInspector();
+});
+document.getElementById('btn-group-dakuten').addEventListener('click', () => {
+  state.kanaGroup = 'dakuten';
+  state.selectedKana = KANA_DAKUTEN[0];
+  renderKanaGrid();
+  renderInspector();
+});
+document.getElementById('btn-insp-speak').addEventListener('click', () => {
+  const item = state.selectedKana;
+  speakJP(state.kanaScript === 'hiragana' ? item.h : item.k);
+});
+document.getElementById('btn-insp-word-speak').addEventListener('click', () => {
+  speakJP(state.selectedKana.ex);
+});
+document.getElementById('btn-toggle-learned').addEventListener('click', () => {
+  const key = getKanaKey(state.selectedKana);
+  const idx = state.learnedKana.indexOf(key);
+  if (idx === -1) {
+    state.learnedKana.push(key);
+    addXP(5);
+  } else {
+    state.learnedKana.splice(idx, 1);
+    saveState();
+  }
+  renderKanaGrid();
+  renderInspector();
+});
+document.getElementById('btn-practice-this-kana').addEventListener('click', () => {
+  const char = state.kanaScript === 'hiragana' ? state.selectedKana.h : state.selectedKana.k;
+  const sel = document.getElementById('draw-char-select');
+  for (let i = 0; i < sel.options.length; i++) {
+    if (sel.options[i].value === char) {
+      sel.selectedIndex = i;
+      break;
+    }
+  }
+  switchTab('practice');
+  clearDrawingCanvas();
+});
+
+// =========================================================================
+// FLASHCARDS
+// =========================================================================
+let fcDeck = [...VOCAB];
+let fcIndex = 0;
+let fcFlipped = false;
+
+function filterFlashcards() {
+  const cat = document.getElementById('fc-category').value;
+  fcDeck = cat === 'all' ? [...VOCAB] : VOCAB.filter(v => v.cat === cat);
+  fcIndex = 0;
+  fcFlipped = false;
+  renderFlashcard();
+}
+
+function renderFlashcard() {
+  const card = fcDeck[fcIndex];
+  if (!card) return;
+  document.getElementById('flashcard-inner').classList.toggle('flipped', fcFlipped);
+
+  document.getElementById('fc-badge-cat').textContent = card.cat.charAt(0).toUpperCase() + card.cat.slice(1);
+  document.getElementById('fc-kanji').textContent = card.jp;
+  document.getElementById('fc-reading').textContent = card.reading;
+  document.getElementById('fc-romaji').textContent = card.romaji;
+  document.getElementById('fc-meaning').textContent = card.en;
+  document.getElementById('fc-example-jp').textContent = card.exJp;
+  document.getElementById('fc-example-en').textContent = card.exEn;
+
+  const showRomaji = document.getElementById('fc-show-romaji').checked;
+  const showKana = document.getElementById('fc-show-kana').checked;
+  document.getElementById('fc-romaji').classList.toggle('hidden', !showRomaji);
+  document.getElementById('fc-reading').classList.toggle('hidden', !showKana || card.jp === card.reading);
+
+  document.getElementById('fc-progress').textContent = `Card ${fcIndex + 1} / ${fcDeck.length}`;
+}
+
+document.getElementById('flashcard-inner').addEventListener('click', (e) => {
+  if (e.target.closest('button')) return;
+  fcFlipped = !fcFlipped;
+  renderFlashcard();
+});
+document.getElementById('btn-fc-speak-front').addEventListener('click', (e) => {
+  e.stopPropagation();
+  speakJP(fcDeck[fcIndex].reading);
+});
+document.getElementById('btn-fc-speak-back').addEventListener('click', (e) => {
+  e.stopPropagation();
+  speakJP(fcDeck[fcIndex].exJp);
+});
+document.getElementById('fc-category').addEventListener('change', filterFlashcards);
+document.getElementById('fc-show-romaji').addEventListener('change', renderFlashcard);
+document.getElementById('fc-show-kana').addEventListener('change', renderFlashcard);
+
+function advanceFlashcard(action) {
+  const current = fcDeck[fcIndex];
+  if (action === 'again') {
+    if (fcDeck.length > 2) {
+      fcDeck.splice(fcIndex, 1);
+      const target = Math.min(fcIndex + 2, fcDeck.length);
+      fcDeck.splice(target, 0, current);
+      if (fcIndex >= fcDeck.length) fcIndex = 0;
+    } else {
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+    }
+  } else {
+    if (action === 'good') addXP(5);
+    if (action === 'easy') {
+      if (!state.masteredVocab.includes(current.id)) {
+        state.masteredVocab.push(current.id);
+      }
+      addXP(10);
+    }
+    fcIndex = (fcIndex + 1) % fcDeck.length;
+  }
+  fcFlipped = false;
+  renderFlashcard();
+}
+
+document.getElementById('btn-fc-again').addEventListener('click', () => advanceFlashcard('again'));
+document.getElementById('btn-fc-good').addEventListener('click', () => advanceFlashcard('good'));
+document.getElementById('btn-fc-easy').addEventListener('click', () => advanceFlashcard('easy'));
+
+// =========================================================================
+// QUIZ
+// =========================================================================
+let quizQuestions = [];
+let quizIdx = 0;
+let quizScore = 0;
+let quizAnswered = false;
+
+function shuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function buildQuiz() {
+  const mode = document.getElementById('quiz-mode').value;
+  quizQuestions = [];
+  quizIdx = 0;
+  quizScore = 0;
+  quizAnswered = false;
+
+  if (mode === 'hiragana' || mode === 'katakana') {
+    const pool = KANA_BASIC.filter(Boolean);
+    const picks = shuffle(pool).slice(0, 10);
+    picks.forEach(item => {
+      const prompt = mode === 'hiragana' ? item.h : item.k;
+      const distractors = shuffle(pool.filter(p => p.r !== item.r)).slice(0, 3).map(p => p.r);
+      quizQuestions.push({
+        label: `What is the reading of this ${mode === 'hiragana' ? 'Hiragana' : 'Katakana'}?`,
+        prompt,
+        speak: prompt,
+        answer: item.r,
+        options: shuffle([item.r, ...distractors]),
+        note: `${prompt} = "${item.r}" (e.g. ${item.ex} — ${item.exEn})`
+      });
+    });
+  } else if (mode === 'vocab') {
+    const picks = shuffle(VOCAB).slice(0, 10);
+    picks.forEach(item => {
+      const distractors = shuffle(VOCAB.filter(v => v.id !== item.id)).slice(0, 3).map(v => v.en);
+      quizQuestions.push({
+        label: 'What does this Japanese word mean?',
+        prompt: item.jp,
+        speak: item.reading,
+        answer: item.en,
+        options: shuffle([item.en, ...distractors]),
+        note: `${item.jp} (${item.romaji}) = ${item.en}`
+      });
+    });
+  } else {
+    const picks = shuffle(VOCAB).slice(0, 10);
+    picks.forEach(item => {
+      const distractors = shuffle(VOCAB.filter(v => v.id !== item.id)).slice(0, 3).map(v => v.jp);
+      quizQuestions.push({
+        label: 'Select the Japanese word for:',
+        prompt: item.en,
+        speak: item.reading,
+        answer: item.jp,
+        options: shuffle([item.jp, ...distractors]),
+        note: `"${item.en}" = ${item.jp} (${item.romaji})`
+      });
+    });
+  }
+
+  document.getElementById('quiz-active-view').classList.remove('hidden');
+  document.getElementById('quiz-summary-view').classList.add('hidden');
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  const q = quizQuestions[quizIdx];
+  quizAnswered = false;
+  document.getElementById('quiz-counter').textContent = `Question ${quizIdx + 1} / ${quizQuestions.length}`;
+  document.getElementById('quiz-score').textContent = `Score: ${quizScore}`;
+  document.getElementById('quiz-prompt-label').textContent = q.label;
+  document.getElementById('quiz-question').textContent = q.prompt;
+  document.getElementById('quiz-feedback').classList.add('hidden');
+
+  const optsEl = document.getElementById('quiz-options');
+  optsEl.innerHTML = '';
+  q.options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'quiz-opt-btn';
+    btn.textContent = opt;
+    btn.addEventListener('click', () => handleQuizAnswer(btn, opt, q));
+    optsEl.appendChild(btn);
+  });
+}
+
+function handleQuizAnswer(clickedBtn, chosen, q) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const isCorrect = chosen === q.answer;
+  if (isCorrect) {
+    quizScore += 1;
+    addXP(10);
+  }
+
+  document.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+    btn.disabled = true;
+    if (btn.textContent === q.answer) {
+      btn.classList.add('correct');
+    } else if (btn === clickedBtn && !isCorrect) {
+      btn.classList.add('wrong');
+    } else {
+      btn.classList.add('dimmed');
+    }
+  });
+
+  const fb = document.getElementById('quiz-feedback');
+  const fbText = document.getElementById('quiz-feedback-text');
+  fb.className = `quiz-feedback ${isCorrect ? 'correct' : 'wrong'}`;
+  fbText.textContent = isCorrect ? `Correct! ${q.note}` : `Not quite — ${q.note}`;
+
+  document.getElementById('quiz-score').textContent = `Score: ${quizScore}`;
+  document.getElementById('btn-quiz-next').textContent = quizIdx === quizQuestions.length - 1 ? 'Finish' : 'Next';
+}
+
+document.getElementById('btn-quiz-speak').addEventListener('click', () => {
+  if (quizQuestions[quizIdx]) speakJP(quizQuestions[quizIdx].speak);
+});
+document.getElementById('btn-quiz-next').addEventListener('click', () => {
+  if (quizIdx < quizQuestions.length - 1) {
+    quizIdx += 1;
+    renderQuizQuestion();
+  } else {
+    document.getElementById('quiz-active-view').classList.add('hidden');
+    document.getElementById('quiz-summary-view').classList.remove('hidden');
+    document.getElementById('quiz-final-score').textContent = `${quizScore} / ${quizQuestions.length}`;
+    const msg = quizScore >= 8
+      ? 'Excellent work! Your Japanese recall is getting sharp.'
+      : quizScore >= 5
+        ? 'Solid effort! Review the Kana or Flashcards tab and try again.'
+        : 'Good warm-up! Spend a few minutes on the Kana chart and try another round.';
+    document.getElementById('quiz-final-msg').textContent = msg;
+  }
+});
+document.getElementById('quiz-mode').addEventListener('change', buildQuiz);
+document.getElementById('btn-quiz-restart').addEventListener('click', buildQuiz);
+document.getElementById('btn-quiz-play-again').addEventListener('click', buildQuiz);
+
+// =========================================================================
+// WRITING PAD & GRAMMAR
+// =========================================================================
+const canvas = document.getElementById('draw-canvas');
+const ctx = canvas.getContext('2d');
+let isDrawing = false;
+let strokes = [];
+let currentStroke = [];
+
+function initDrawSelect() {
+  const sel = document.getElementById('draw-char-select');
+  const pool = KANA_BASIC.filter(Boolean);
+  pool.forEach(item => {
+    const optH = document.createElement('option');
+    optH.value = item.h;
+    optH.textContent = `${item.h} (${item.r}) — Hiragana`;
+    sel.appendChild(optH);
+  });
+  pool.forEach(item => {
+    const optK = document.createElement('option');
+    optK.value = item.k;
+    optK.textContent = `${item.k} (${item.r}) — Katakana`;
+    sel.appendChild(optK);
+  });
+}
+
+function getThemeColors() {
+  const styles = getComputedStyle(document.documentElement);
+  return {
+    fg: styles.getPropertyValue('--text').trim() || '#0f172a',
+    muted: styles.getPropertyValue('--muted').trim() || '#64748b',
+    border: styles.getPropertyValue('--border').trim() || '#e2e8f0'
+  };
+}
+
+function redrawCanvas() {
+  const { fg, muted, border } = getThemeColors();
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  ctx.save();
+  ctx.strokeStyle = border;
+  ctx.lineWidth = 1;
+  ctx.setLineDash([4, 4]);
+  ctx.beginPath();
+  ctx.moveTo(canvas.width / 2, 0);
+  ctx.lineTo(canvas.width / 2, canvas.height);
+  ctx.moveTo(0, canvas.height / 2);
+  ctx.lineTo(canvas.width, canvas.height / 2);
+  ctx.stroke();
+  ctx.restore();
+
+  if (document.getElementById('draw-show-guide').checked) {
+    const ch = document.getElementById('draw-char-select').value || 'あ';
+    ctx.save();
+    ctx.fillStyle = muted;
+    ctx.globalAlpha = 0.22;
+    ctx.font = '200px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(ch, canvas.width / 2, canvas.height / 2 + 8);
+    ctx.restore();
+  }
+
+  ctx.save();
+  ctx.strokeStyle = fg;
+  ctx.lineWidth = 8;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  const allStrokes = currentStroke.length ? [...strokes, currentStroke] : strokes;
+  allStrokes.forEach(stroke => {
+    if (stroke.length < 2) return;
+    ctx.beginPath();
+    ctx.moveTo(stroke[0].x, stroke[0].y);
+    for (let i = 1; i < stroke.length; i++) {
+      ctx.lineTo(stroke[i].x, stroke[i].y);
+    }
+    ctx.stroke();
+  });
+  ctx.restore();
+}
+
+function clearDrawingCanvas() {
+  strokes = [];
+  currentStroke = [];
+  redrawCanvas();
+}
+
+function getCanvasPoint(e) {
+  const rect = canvas.getBoundingClientRect();
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+  return {
+    x: ((clientX - rect.left) / rect.width) * canvas.width,
+    y: ((clientY - rect.top) / rect.height) * canvas.height
+  };
+}
+
+function startDraw(e) {
+  isDrawing = true;
+  currentStroke = [getCanvasPoint(e)];
+  redrawCanvas();
+}
+function moveDraw(e) {
+  if (!isDrawing) return;
+  if (e.cancelable) e.preventDefault();
+  currentStroke.push(getCanvasPoint(e));
+  redrawCanvas();
+}
+function endDraw() {
+  if (!isDrawing) return;
+  isDrawing = false;
+  if (currentStroke.length > 1) {
+    strokes.push(currentStroke);
+  }
+  currentStroke = [];
+  redrawCanvas();
+}
+
+canvas.addEventListener('mousedown', startDraw);
+canvas.addEventListener('mousemove', moveDraw);
+window.addEventListener('mouseup', endDraw);
+canvas.addEventListener('touchstart', startDraw, { passive: true });
+canvas.addEventListener('touchmove', moveDraw, { passive: false });
+window.addEventListener('touchend', endDraw);
+
+document.getElementById('draw-char-select').addEventListener('change', clearDrawingCanvas);
+document.getElementById('draw-show-guide').addEventListener('change', redrawCanvas);
+document.getElementById('btn-draw-clear').addEventListener('click', clearDrawingCanvas);
+document.getElementById('btn-draw-say').addEventListener('click', () => {
+  speakJP(document.getElementById('draw-char-select').value);
+});
+document.getElementById('btn-draw-next').addEventListener('click', () => {
+  const sel = document.getElementById('draw-char-select');
+  sel.selectedIndex = (sel.selectedIndex + 1) % sel.options.length;
+  clearDrawingCanvas();
+});
+
+function renderGrammar() {
+  const container = document.getElementById('grammar-list');
+  container.innerHTML = '';
+  GRAMMAR.forEach(item => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'grammar-item';
+    card.innerHTML = `
+      <div class="grammar-top">
+        <span class="grammar-pat">${item.pat}</span>
+        <span class="grammar-title">${item.title}</span>
+      </div>
+      <p class="grammar-desc">${item.desc}</p>
+      <div class="grammar-ex">
+        <span class="grammar-ex-jp">${item.exJp}</span>
+        <span class="grammar-ex-en">— ${item.exEn}</span>
+      </div>
+    `;
+    card.addEventListener('click', () => speakJP(item.exJp));
+    container.appendChild(card);
+  });
+}
+
+// =========================================================================
+// INIT
+// =========================================================================
+loadState();
+updateHeaderStats();
+switchTab('kana');
+renderKanaGrid();
+renderInspector();
+filterFlashcards();
+buildQuiz();
+initDrawSelect();
+redrawCanvas();
+renderGrammar();
