@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nihongo Studio — Interactive Japanese Learning Web App</title>
   <meta name="description" content="Learn Japanese interactively with Hiragana and Katakana charts, audio pronunciation, spaced-repetition flashcards, quizzes, N5 grammar notes, and a kana drawing pad." />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261213-rows" />
 </head>
 <body>
   <div class="app-shell">
@@ -73,7 +73,14 @@
         </div>
 
         <div class="kana-layout">
-          <div class="card">
+          <div class="card kana-chart-card">
+            <div class="kana-row-bar">
+              <div class="kana-row-bar-header">
+                <span class="detail-label">Rows — pick one or more (表示する行・複数選択可)</span>
+                <span id="kana-row-summary" class="helper-text mono-counter"></span>
+              </div>
+              <div id="kana-row-chips" class="kana-row-chips" role="group" aria-label="Choose kana rows to display"></div>
+            </div>
             <div id="kana-grid" class="kana-grid"></div>
           </div>
 
@@ -339,7 +346,7 @@
 
   </div>
 
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="data.js?v=20261213-rows"></script>
+  <script src="app.js?v=20261213-rows"></script>
 </body>
 </html>

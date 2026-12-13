@@ -3,6 +3,7 @@ const STORAGE_KEY = 'nihongo_studio_state_v1';
 let state = {
   activeTab: 'kana',
   kanaGroup: 'basic',
+  kanaRowFilter: { basic: [], dakuten: [] },
   selectedKana: KANA_BASIC[0],
   learnedKana: [],
   masteredVocab: [],
@@ -13,11 +14,25 @@ let state = {
   speechRate: 0.5
 };
 
+function sanitizeKanaRowFilter(raw) {
+  const out = { basic: [], dakuten: [] };
+  if (!raw || typeof raw !== 'object') return out;
+  ['basic', 'dakuten'].forEach(group => {
+    const defs = KANA_CHART_ROWS[group] || [];
+    const validIds = new Set(defs.map(d => d.id));
+    const list = Array.isArray(raw[group]) ? raw[group] : [];
+    const filtered = [...new Set(list.filter(id => typeof id === 'string' && validIds.has(id)))];
+    out[group] = filtered.length >= defs.length ? [] : filtered;
+  });
+  return out;
+}
+
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
+      state.kanaRowFilter = sanitizeKanaRowFilter(parsed.kanaRowFilter);
       const rawLearned = Array.isArray(parsed.learnedKana) ? parsed.learnedKana : [];
       state.learnedKana = [...new Set(rawLearned.map(k => {
         if (typeof k !== 'string') return null;
@@ -49,6 +64,7 @@ function loadState() {
 function saveState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      kanaRowFilter: state.kanaRowFilter,
       learnedKana: state.learnedKana,
       masteredVocab: state.masteredVocab,
       kanaStats: state.kanaStats,
@@ -370,14 +386,116 @@ function appendHighlightedWord(parentEl, word, item) {
   });
 }
 
+function getKanaGroupList(group = state.kanaGroup) {
+  return group === 'dakuten' ? KANA_DAKUTEN : KANA_BASIC;
+}
+
+function getActiveChartRows(group = state.kanaGroup) {
+  const defs = KANA_CHART_ROWS[group] || [];
+  const selectedIds = state.kanaRowFilter[group] || [];
+  if (!selectedIds.length) return defs;
+  const selectedSet = new Set(selectedIds);
+  const matching = defs.filter(row => selectedSet.has(row.id));
+  return matching.length ? matching : defs;
+}
+
+function getVisibleKanaSlots(group = state.kanaGroup) {
+  const source = getKanaGroupList(group);
+  const rows = getActiveChartRows(group);
+  const slots = [];
+  rows.forEach(row => {
+    slots.push(...source.slice(row.start, row.start + 5));
+  });
+  return slots;
+}
+
+function findChartRowForKana(item, group = state.kanaGroup) {
+  if (!item) return null;
+  const source = getKanaGroupList(group);
+  const defs = KANA_CHART_ROWS[group] || [];
+  return defs.find(row => source.slice(row.start, row.start + 5).some(cell => cell && cell.h === item.h)) || null;
+}
+
+function ensureSelectedKanaVisible() {
+  const visibleItems = getVisibleKanaSlots(state.kanaGroup).filter(Boolean);
+  if (!visibleItems.length) return;
+  const current = state.selectedKana;
+  if (!current || !visibleItems.some(item => item.h === current.h)) {
+    state.selectedKana = visibleItems[0];
+  }
+}
+
+function toggleKanaChartRow(rowId) {
+  clearSpeechHighlights();
+  const group = state.kanaGroup;
+  const defs = KANA_CHART_ROWS[group] || [];
+  if (rowId === 'all') {
+    state.kanaRowFilter[group] = [];
+  } else {
+    const current = state.kanaRowFilter[group] || [];
+    const next = current.includes(rowId)
+      ? current.filter(id => id !== rowId)
+      : [...current, rowId];
+    state.kanaRowFilter[group] = (next.length === 0 || next.length >= defs.length) ? [] : next;
+  }
+  saveState();
+  ensureSelectedKanaVisible();
+  renderKanaGrid();
+  renderInspector();
+}
+
+function renderKanaRowChips() {
+  const group = state.kanaGroup;
+  const defs = KANA_CHART_ROWS[group] || [];
+  const selectedIds = state.kanaRowFilter[group] || [];
+  const isAll = selectedIds.length === 0;
+  const activeRows = getActiveChartRows(group);
+  const visibleCount = getVisibleKanaSlots(group).filter(Boolean).length;
+
+  const summaryEl = document.getElementById('kana-row-summary');
+  if (summaryEl) {
+    summaryEl.textContent = isAll
+      ? `All ${defs.length} rows · ${visibleCount} kana (全${defs.length}行・${visibleCount}文字)`
+      : `${activeRows.length} / ${defs.length} rows · ${visibleCount} kana (${activeRows.length} / ${defs.length}行・${visibleCount}文字)`;
+  }
+
+  const chipsEl = document.getElementById('kana-row-chips');
+  if (!chipsEl) return;
+  chipsEl.innerHTML = '';
+
+  const allBtn = document.createElement('button');
+  allBtn.type = 'button';
+  allBtn.className = `kana-row-chip${isAll ? ' active' : ''}`;
+  allBtn.dataset.rowId = 'all';
+  allBtn.setAttribute('aria-pressed', String(isAll));
+  allBtn.textContent = 'All (全行)';
+  allBtn.addEventListener('click', () => toggleKanaChartRow('all'));
+  chipsEl.appendChild(allBtn);
+
+  defs.forEach(row => {
+    const isActive = !isAll && selectedIds.includes(row.id);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `kana-row-chip${isActive ? ' active' : ''}`;
+    btn.dataset.rowId = row.id;
+    btn.setAttribute('aria-pressed', String(isActive));
+    btn.title = row.label;
+    btn.innerHTML = `<span class="kana-row-chip-kana">${escapeHTML(row.kana)}</span><span class="kana-row-chip-romaji">${escapeHTML(row.romaji)}</span>`;
+    btn.addEventListener('click', () => toggleKanaChartRow(row.id));
+    chipsEl.appendChild(btn);
+  });
+}
+
 function renderKanaControls() {
   document.getElementById('btn-group-basic').classList.toggle('active', state.kanaGroup === 'basic');
   document.getElementById('btn-group-dakuten').classList.toggle('active', state.kanaGroup === 'dakuten');
+  renderKanaRowChips();
 }
 
 function renderKanaGrid() {
+  ensureSelectedKanaVisible();
   renderKanaControls();
-  const list = state.kanaGroup === 'basic' ? KANA_BASIC : KANA_DAKUTEN;
+  const list = getVisibleKanaSlots(state.kanaGroup);
   const grid = document.getElementById('kana-grid');
   grid.innerHTML = '';
 
@@ -512,7 +630,18 @@ function renderInspector() {
         chip.className = `confusable-chip${isCurrent ? ' current' : ''}`;
         chip.textContent = `${ch} (${match.r})`;
         chip.addEventListener('click', () => {
-          state.kanaGroup = KANA_DAKUTEN.includes(match) ? 'dakuten' : 'basic';
+          const targetGroup = KANA_DAKUTEN.includes(match) ? 'dakuten' : 'basic';
+          state.kanaGroup = targetGroup;
+          const activeFilter = state.kanaRowFilter[targetGroup] || [];
+          if (activeFilter.length > 0) {
+            const targetRow = findChartRowForKana(match, targetGroup);
+            if (targetRow && !activeFilter.includes(targetRow.id)) {
+              const defs = KANA_CHART_ROWS[targetGroup] || [];
+              const next = [...activeFilter, targetRow.id];
+              state.kanaRowFilter[targetGroup] = next.length >= defs.length ? [] : next;
+              saveState();
+            }
+          }
           state.selectedKana = match;
           renderKanaGrid();
           renderInspector();
@@ -567,14 +696,14 @@ function openDrawPractice(char) {
 document.getElementById('btn-group-basic').addEventListener('click', () => {
   clearSpeechHighlights();
   state.kanaGroup = 'basic';
-  state.selectedKana = KANA_BASIC[0];
+  state.selectedKana = getVisibleKanaSlots('basic').filter(Boolean)[0] || KANA_BASIC[0];
   renderKanaGrid();
   renderInspector();
 });
 document.getElementById('btn-group-dakuten').addEventListener('click', () => {
   clearSpeechHighlights();
   state.kanaGroup = 'dakuten';
-  state.selectedKana = KANA_DAKUTEN[0];
+  state.selectedKana = getVisibleKanaSlots('dakuten').filter(Boolean)[0] || KANA_DAKUTEN[0];
   renderKanaGrid();
   renderInspector();
 });
@@ -1459,6 +1588,7 @@ function renderGrammar() {
 // INIT
 // =========================================================================
 loadState();
+ensureSelectedKanaVisible();
 updateHeaderStats();
 populateScopeSelect(document.getElementById('quiz-scope'));
 populateScopeSelect(document.getElementById('draw-row-filter'));

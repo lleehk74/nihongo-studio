@@ -95,6 +95,29 @@ const KANA_DAKUTEN = [
   { h: 'ぽ', k: 'ポ', r: 'po', tip: 'P + o. / 清音「ほ」の半濁音「ぽ」。', mn: 'Ho + handakuten. / 「ほ」に半濁点（゜）をつけた文字。', ex: 'さんぽ', exK: '散歩', exR: 'sanpo', exEn: 'stroll / walk', moreEx: [{ ex: 'ポスト', exR: 'posuto', exEn: 'mailbox / postbox' }, { ex: 'たんぽぽ', exK: '蒲公英', exR: 'tanpopo', exEn: 'dandelion' }] }
 ];
 
+const KANA_CHART_ROWS = {
+  basic: [
+    { id: 'a', kana: 'あ', romaji: 'a', label: 'A-row: あ〜お (あ行)', start: 0 },
+    { id: 'k', kana: 'か', romaji: 'ka', label: 'K-row: か〜こ (か行)', start: 5 },
+    { id: 's', kana: 'さ', romaji: 'sa', label: 'S-row: さ〜そ (さ行)', start: 10 },
+    { id: 't', kana: 'た', romaji: 'ta', label: 'T-row: た〜と (た行)', start: 15 },
+    { id: 'n', kana: 'な', romaji: 'na', label: 'N-row: な〜の (な行)', start: 20 },
+    { id: 'h', kana: 'は', romaji: 'ha', label: 'H-row: は〜ほ (は行)', start: 25 },
+    { id: 'm', kana: 'ま', romaji: 'ma', label: 'M-row: ま〜も (ま行)', start: 30 },
+    { id: 'y', kana: 'や', romaji: 'ya', label: 'Y-row: や・ゆ・よ (や行)', start: 35 },
+    { id: 'r', kana: 'ら', romaji: 'ra', label: 'R-row: ら〜ろ (ら行)', start: 40 },
+    { id: 'w', kana: 'わ', romaji: 'wa', label: 'W-row: わ・を (わ行)', start: 45 },
+    { id: 'nn', kana: 'ん', romaji: 'n', label: 'N: ん (ん)', start: 50 }
+  ],
+  dakuten: [
+    { id: 'g', kana: 'が', romaji: 'ga', label: 'G-row: が〜ご (が行)', start: 0 },
+    { id: 'z', kana: 'ざ', romaji: 'za', label: 'Z-row: ざ〜ぞ (ざ行)', start: 5 },
+    { id: 'd', kana: 'だ', romaji: 'da', label: 'D-row: だ〜ど (だ行)', start: 10 },
+    { id: 'b', kana: 'ば', romaji: 'ba', label: 'B-row: ば〜ぼ (ば行)', start: 15 },
+    { id: 'p', kana: 'ぱ', romaji: 'pa', label: 'P-row: ぱ〜ぽ (ぱ行)', start: 20 }
+  ]
+};
+
 const KANA_ROW_DEFS = [
   { id: 'all', label: 'All Basic (基本46文字)', mode: 'basic' },
   { id: 'a', label: 'Vowels: あ・ア (あ行 5)', h: ['あ', 'い', 'う', 'え', 'お'] },

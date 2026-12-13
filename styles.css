@@ -353,6 +353,75 @@ button {
   }
 }
 
+.kana-chart-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.kana-row-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.kana-row-bar-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.375rem 0.75rem;
+}
+
+.kana-row-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.kana-row-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  padding: 0.3125rem 0.625rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.kana-row-chip:hover {
+  border-color: var(--primary);
+}
+
+.kana-row-chip.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-fg);
+}
+
+.kana-row-chip-kana {
+  font-weight: 600;
+}
+
+.kana-row-chip-romaji {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+
+.kana-row-chip.active .kana-row-chip-romaji {
+  color: var(--primary-fg);
+  opacity: 0.9;
+}
+
 .kana-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
