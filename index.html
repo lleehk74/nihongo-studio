@@ -23,7 +23,7 @@
       <div class="stats-row">
         <div class="stat-pill">
           <span class="stat-label">Kana Learned</span>
-          <span id="stat-kana" class="stat-value">0 / 92</span>
+          <span id="stat-kana" class="stat-value">0 / 71</span>
         </div>
         <div class="stat-pill">
           <span class="stat-label">Words Mastered</span>
@@ -60,15 +60,11 @@
         <div class="toolbar">
           <div class="segmented-group">
             <div class="segmented">
-              <button id="btn-script-hiragana" type="button" class="seg-btn active">Hiragana (ひらがな)</button>
-              <button id="btn-script-katakana" type="button" class="seg-btn">Katakana (カタカナ)</button>
-            </div>
-            <div class="segmented">
               <button id="btn-group-basic" type="button" class="seg-btn active">Basic (46)</button>
               <button id="btn-group-dakuten" type="button" class="seg-btn">Dakuten (25)</button>
             </div>
           </div>
-          <p class="helper-text">Click any character to hear pronunciation, inspect mnemonics, and mark as learned.</p>
+          <p class="helper-text">Click any cell to hear pronunciation, inspect mnemonics, and mark as learned.</p>
         </div>
 
         <div class="kana-layout">
@@ -79,9 +75,11 @@
           <aside id="kana-inspector" class="card inspector-card">
             <div class="inspector-top">
               <div>
-                <span id="insp-script-label" class="eyebrow">Hiragana</span>
+                <span id="insp-script-label" class="eyebrow">Hiragana / Katakana</span>
                 <div class="inspector-char-row">
                   <span id="insp-char" class="inspector-char">あ</span>
+                  <span class="inspector-char-sep" aria-hidden="true">/</span>
+                  <span id="insp-char-katakana" class="inspector-char">ア</span>
                   <span id="insp-romaji" class="inspector-romaji">a</span>
                 </div>
               </div>
@@ -111,7 +109,8 @@
 
             <div class="inspector-actions">
               <button id="btn-toggle-learned" type="button" class="btn-primary flex-1">Mark as Learned (+5 XP)</button>
-              <button id="btn-practice-this-kana" type="button" class="btn-secondary">Draw</button>
+              <button id="btn-practice-this-kana" type="button" class="btn-secondary">Draw あ</button>
+              <button id="btn-practice-katakana" type="button" class="btn-secondary">Draw ア</button>
             </div>
           </aside>
         </div>

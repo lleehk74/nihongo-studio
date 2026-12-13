@@ -2,7 +2,6 @@ const STORAGE_KEY = 'nihongo_studio_state_v1';
 
 let state = {
   activeTab: 'kana',
-  kanaScript: 'hiragana',
   kanaGroup: 'basic',
   selectedKana: KANA_BASIC[0],
   learnedKana: [],
@@ -17,7 +16,13 @@ function loadState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      state.learnedKana = Array.isArray(parsed.learnedKana) ? parsed.learnedKana : [];
+      const rawLearned = Array.isArray(parsed.learnedKana) ? parsed.learnedKana : [];
+      state.learnedKana = [...new Set(rawLearned.map(k => {
+        if (typeof k !== 'string') return null;
+        if (k.startsWith('hiragana:')) return `kana:${k.slice('hiragana:'.length)}`;
+        if (k.startsWith('katakana:')) return `kana:${k.slice('katakana:'.length)}`;
+        return k;
+      }).filter(Boolean))];
       state.masteredVocab = Array.isArray(parsed.masteredVocab) ? parsed.masteredVocab : [];
       state.xp = typeof parsed.xp === 'number' ? parsed.xp : 0;
       if (typeof parsed.speechRate === 'number' && parsed.speechRate >= 0.4 && parsed.speechRate <= 1.5) {
@@ -62,7 +67,8 @@ function addXP(amount) {
 }
 
 function updateHeaderStats() {
-  document.getElementById('stat-kana').textContent = `${state.learnedKana.length} / 92`;
+  const totalKana = KANA_BASIC.filter(Boolean).length + KANA_DAKUTEN.filter(Boolean).length;
+  document.getElementById('stat-kana').textContent = `${state.learnedKana.length} / ${totalKana}`;
   document.getElementById('stat-vocab').textContent = `${state.masteredVocab.length} / ${VOCAB.length}`;
   document.getElementById('stat-xp').textContent = `${state.xp}`;
 }
@@ -118,12 +124,17 @@ document.getElementById('btn-theme-toggle').addEventListener('click', () => {
 // KANA CHART
 // =========================================================================
 function getKanaKey(item) {
-  return `${state.kanaScript}:${item.r}:${item.h}`;
+  return `kana:${item.r}:${item.h}`;
+}
+
+function isKanaLearned(item) {
+  const key = getKanaKey(item);
+  return state.learnedKana.includes(key) ||
+    state.learnedKana.includes(`hiragana:${item.r}:${item.h}`) ||
+    state.learnedKana.includes(`katakana:${item.r}:${item.h}`);
 }
 
 function renderKanaControls() {
-  document.getElementById('btn-script-hiragana').classList.toggle('active', state.kanaScript === 'hiragana');
-  document.getElementById('btn-script-katakana').classList.toggle('active', state.kanaScript === 'katakana');
   document.getElementById('btn-group-basic').classList.toggle('active', state.kanaGroup === 'basic');
   document.getElementById('btn-group-dakuten').classList.toggle('active', state.kanaGroup === 'dakuten');
 }
@@ -141,15 +152,18 @@ function renderKanaGrid() {
       grid.appendChild(empty);
       return;
     }
-    const char = state.kanaScript === 'hiragana' ? item.h : item.k;
     const isSelected = state.selectedKana && state.selectedKana.h === item.h;
-    const isLearned = state.learnedKana.includes(getKanaKey(item));
+    const isLearned = isKanaLearned(item);
 
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `kana-cell${isSelected ? ' selected' : ''}`;
     btn.innerHTML = `
-      <span class="kana-char">${char}</span>
+      <div class="kana-chars">
+        <span class="kana-char" title="Hiragana">${item.h}</span>
+        <span class="kana-char-sep" aria-hidden="true">・</span>
+        <span class="kana-char kana-char-k" title="Katakana">${item.k}</span>
+      </div>
       <span class="kana-romaji">${item.r}</span>
       ${isLearned ? '<span class="kana-dot" title="Learned"></span>' : ''}
     `;
@@ -158,7 +172,7 @@ function renderKanaGrid() {
       state.selectedKana = item;
       renderKanaGrid();
       renderInspector();
-      speakJP(char);
+      speakJP(item.h);
     });
     grid.appendChild(btn);
   });
@@ -166,11 +180,11 @@ function renderKanaGrid() {
 
 function renderInspector() {
   const item = state.selectedKana || KANA_BASIC[0];
-  const char = state.kanaScript === 'hiragana' ? item.h : item.k;
-  const isLearned = state.learnedKana.includes(getKanaKey(item));
+  const isLearned = isKanaLearned(item);
 
-  document.getElementById('insp-script-label').textContent = state.kanaScript === 'hiragana' ? 'Hiragana' : 'Katakana';
-  document.getElementById('insp-char').textContent = char;
+  document.getElementById('insp-script-label').textContent = 'Hiragana / Katakana';
+  document.getElementById('insp-char').textContent = item.h;
+  document.getElementById('insp-char-katakana').textContent = item.k;
   document.getElementById('insp-romaji').textContent = item.r;
   document.getElementById('insp-tip').textContent = item.tip;
   document.getElementById('insp-mnemonic').textContent = item.mn;
@@ -185,18 +199,23 @@ function renderInspector() {
     toggleBtn.textContent = 'Mark as Learned (+5 XP)';
     toggleBtn.className = 'btn-primary flex-1';
   }
+
+  document.getElementById('btn-practice-this-kana').textContent = `Draw ${item.h}`;
+  document.getElementById('btn-practice-katakana').textContent = `Draw ${item.k}`;
 }
 
-document.getElementById('btn-script-hiragana').addEventListener('click', () => {
-  state.kanaScript = 'hiragana';
-  renderKanaGrid();
-  renderInspector();
-});
-document.getElementById('btn-script-katakana').addEventListener('click', () => {
-  state.kanaScript = 'katakana';
-  renderKanaGrid();
-  renderInspector();
-});
+function openDrawPractice(char) {
+  const sel = document.getElementById('draw-char-select');
+  for (let i = 0; i < sel.options.length; i++) {
+    if (sel.options[i].value === char) {
+      sel.selectedIndex = i;
+      break;
+    }
+  }
+  switchTab('practice');
+  clearDrawingCanvas();
+}
+
 document.getElementById('btn-group-basic').addEventListener('click', () => {
   state.kanaGroup = 'basic';
   state.selectedKana = KANA_BASIC[0];
@@ -210,36 +229,30 @@ document.getElementById('btn-group-dakuten').addEventListener('click', () => {
   renderInspector();
 });
 document.getElementById('btn-insp-speak').addEventListener('click', () => {
-  const item = state.selectedKana;
-  speakJP(state.kanaScript === 'hiragana' ? item.h : item.k);
+  speakJP(state.selectedKana.h);
 });
 document.getElementById('btn-insp-word-speak').addEventListener('click', () => {
   speakJP(state.selectedKana.ex);
 });
 document.getElementById('btn-toggle-learned').addEventListener('click', () => {
-  const key = getKanaKey(state.selectedKana);
-  const idx = state.learnedKana.indexOf(key);
-  if (idx === -1) {
+  const item = state.selectedKana;
+  const key = getKanaKey(item);
+  const legacyKeys = [`hiragana:${item.r}:${item.h}`, `katakana:${item.r}:${item.h}`];
+  if (isKanaLearned(item)) {
+    state.learnedKana = state.learnedKana.filter(k => k !== key && !legacyKeys.includes(k));
+    saveState();
+  } else {
     state.learnedKana.push(key);
     addXP(5);
-  } else {
-    state.learnedKana.splice(idx, 1);
-    saveState();
   }
   renderKanaGrid();
   renderInspector();
 });
 document.getElementById('btn-practice-this-kana').addEventListener('click', () => {
-  const char = state.kanaScript === 'hiragana' ? state.selectedKana.h : state.selectedKana.k;
-  const sel = document.getElementById('draw-char-select');
-  for (let i = 0; i < sel.options.length; i++) {
-    if (sel.options[i].value === char) {
-      sel.selectedIndex = i;
-      break;
-    }
-  }
-  switchTab('practice');
-  clearDrawingCanvas();
+  openDrawPractice(state.selectedKana.h);
+});
+document.getElementById('btn-practice-katakana').addEventListener('click', () => {
+  openDrawPractice(state.selectedKana.k);
 });
 
 // =========================================================================

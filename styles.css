@@ -358,7 +358,7 @@ button {
 }
 
 .kana-cell {
-  height: 3.75rem;
+  height: 4.25rem;
   border-radius: 0.5rem;
   border: 1px solid var(--border);
   background: var(--bg);
@@ -369,6 +369,7 @@ button {
   justify-content: center;
   position: relative;
   cursor: pointer;
+  padding: 0 0.25rem;
   transition: transform 0.14s ease, border-color 0.14s ease;
 }
 
@@ -384,13 +385,47 @@ button {
 }
 
 .kana-cell-empty {
-  height: 3.75rem;
+  height: 4.25rem;
+}
+
+.kana-chars {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.125rem;
 }
 
 .kana-char {
-  font-size: 1.25rem;
+  font-size: 1.0625rem;
   font-weight: 500;
   line-height: 1;
+}
+
+.kana-char-sep {
+  font-size: 0.75rem;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.kana-char-k {
+  color: var(--text);
+  opacity: 0.88;
+}
+
+@media (min-width: 560px) {
+  .kana-chars {
+    gap: 0.25rem;
+  }
+
+  .kana-char {
+    font-size: 1.2rem;
+  }
+}
+
+.kana-cell.selected .kana-char-sep,
+.kana-cell.selected .kana-char-k {
+  color: var(--primary-fg);
+  opacity: 0.9;
 }
 
 .kana-romaji {
@@ -435,20 +470,27 @@ button {
 .inspector-char-row {
   display: flex;
   align-items: baseline;
-  gap: 0.75rem;
+  gap: 0.5rem;
   margin-top: 0.25rem;
 }
 
 .inspector-char {
-  font-size: 3rem;
+  font-size: 2.75rem;
   font-weight: 600;
   line-height: 1.1;
+}
+
+.inspector-char-sep {
+  font-size: 1.75rem;
+  color: var(--muted);
+  font-weight: 400;
 }
 
 .inspector-romaji {
   font-size: 1.25rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   color: var(--primary);
+  margin-left: 0.25rem;
 }
 
 .inspector-details {
@@ -497,6 +539,7 @@ button {
 
 .inspector-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
   padding-top: 0.25rem;
