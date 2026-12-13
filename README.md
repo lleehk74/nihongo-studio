@@ -27,6 +27,7 @@ nihongo-studio/
 │       ├── katakana-loanwords.json
 │       └── n4-essential.json
 ├── scripts/
+│   ├── enrich-pitch.js         # Auto-fills "pitch" from Kanjium (`node scripts/enrich-pitch.js`)
 │   └── validate-packs.js       # Zero-dependency pack validator (`node scripts/validate-packs.js`)
 └── README.md                   # Setup and usage instructions
 ```
@@ -61,6 +62,28 @@ npx serve .
 1. Go to **Settings → Pages** in your GitHub repository.
 2. Under **Build and deployment**, select **Deploy from a branch**, choose `main` and `/ (root)`, and click **Save**.
 3. Your app will be live at `https://lleehk74.github.io/nihongo-studio/`.
+
+## Adding New Vocabulary & Auto-Filling Pitch Accents
+
+When you add new words to `data/packs/*.json` or prepare a custom JSON pack to load with **Import JSON**, you can automatically attach Standard Tokyo pitch-accent values (`pitch`) from Kanjium:
+
+- **Fill missing `pitch` across all built-in packs** (reads `data/manifest.json`):
+  ```bash
+  node scripts/enrich-pitch.js
+  ```
+- **Enrich a custom pack JSON file** before importing it into Flashcards:
+  ```bash
+  node scripts/enrich-pitch.js path/to/my-pack.json
+  ```
+- **Useful options:**
+  - `--dry-run` — preview changes without modifying files
+  - `--force` — re-lookup and overwrite existing `pitch` values too
+  - `--strict` — exit non-zero if any word cannot be matched
+  - `--accents <file>` — read a local copy of Kanjium `accents.txt` instead of downloading/caching
+- **Validate all packs afterward:**
+  ```bash
+  node scripts/validate-packs.js
+  ```
 
 ## Attribution
 
