@@ -8,7 +8,7 @@ let state = {
   masteredVocab: [],
   xp: 0,
   theme: 'light',
-  speechRate: 0.9
+  speechRate: 0.5
 };
 
 function loadState() {
@@ -141,7 +141,7 @@ function speakJP(text, targetElements = []) {
     if (!targets.length || totalChars === 0) return;
 
     const baseMs = totalChars <= 4 ? 220 : 155;
-    const charMs = Math.max(70, Math.round(baseMs / (state.speechRate || 0.9)));
+    const charMs = Math.max(70, Math.round(baseMs / (state.speechRate || 0.5)));
 
     for (let i = startIdx; i < totalChars; i++) {
       const delay = (i - startIdx) * charMs;
