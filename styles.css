@@ -924,6 +924,48 @@ button {
   gap: 1rem;
 }
 
+.flashcard-swipe-wrap {
+  touch-action: pan-y;
+  user-select: none;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  will-change: transform;
+}
+
+.flashcard-swipe-wrap.dragging {
+  transition: none;
+  cursor: grabbing;
+}
+
+@keyframes fcSlideInNext {
+  from {
+    opacity: 0.4;
+    transform: translateX(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fcSlideInPrev {
+  from {
+    opacity: 0.4;
+    transform: translateX(-36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.flashcard-swipe-wrap.slide-next {
+  animation: fcSlideInNext 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flashcard-swipe-wrap.slide-prev {
+  animation: fcSlideInPrev 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .perspective {
   perspective: 1000px;
 }
@@ -954,6 +996,11 @@ button {
 
 .flashcard-back {
   transform: rotateY(180deg);
+}
+
+.flashcard-inner:not(.flipped) .flashcard-back,
+.flashcard-inner.flipped .flashcard-front {
+  pointer-events: none;
 }
 
 .face-top {
@@ -1083,6 +1130,27 @@ button {
   text-align: center;
   font-size: 0.75rem;
   color: var(--muted);
+}
+
+.fc-nav-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.625rem;
+}
+
+.fc-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+@media (min-width: 560px) {
+  .fc-nav-btn {
+    padding: 0.5rem 0.875rem;
+    font-size: 0.8125rem;
+  }
 }
 
 .fc-actions {

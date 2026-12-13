@@ -1577,6 +1577,9 @@ function renderFlashcard() {
   if (!card) {
     document.getElementById('fc-due-badge').textContent = 'Due (復習): 0';
     document.getElementById('fc-progress').textContent = 'Card 0 / 0 (カード 0 / 0)';
+    document.getElementById('btn-fc-prev').disabled = true;
+    document.getElementById('btn-fc-flip').disabled = true;
+    document.getElementById('btn-fc-next').disabled = true;
     return;
   }
   document.getElementById('flashcard-inner').classList.toggle('flipped', fcFlipped);
@@ -1648,6 +1651,45 @@ function renderFlashcard() {
   document.getElementById('fc-example-reading').classList.toggle('hidden', hideExReading);
 
   document.getElementById('fc-progress').textContent = `Card ${fcIndex + 1} / ${fcDeck.length} (カード ${fcIndex + 1} / ${fcDeck.length})`;
+  const canSwap = fcDeck.length > 1;
+  document.getElementById('btn-fc-prev').disabled = !canSwap;
+  document.getElementById('btn-fc-next').disabled = !canSwap;
+  document.getElementById('btn-fc-flip').disabled = fcDeck.length === 0;
+}
+
+let fcSlideTimer = null;
+let fcSuppressNextClick = false;
+let fcSuppressTimer = null;
+
+function triggerFlashcardSlide(direction) {
+  const wrap = document.getElementById('flashcard-swipe-wrap');
+  if (!wrap) return;
+  wrap.classList.remove('slide-next', 'slide-prev');
+  if (fcSlideTimer) {
+    clearTimeout(fcSlideTimer);
+    fcSlideTimer = null;
+  }
+  void wrap.offsetWidth;
+  wrap.classList.add(direction === 'prev' ? 'slide-prev' : 'slide-next');
+  fcSlideTimer = setTimeout(() => {
+    wrap.classList.remove('slide-next', 'slide-prev');
+    fcSlideTimer = null;
+  }, 220);
+}
+
+function navigateFlashcard(delta) {
+  if (!fcDeck.length) return;
+  fcIndex = ((fcIndex + delta) % fcDeck.length + fcDeck.length) % fcDeck.length;
+  fcFlipped = false;
+  fcExampleIdx = 0;
+  renderFlashcard();
+  triggerFlashcardSlide(delta >= 0 ? 'next' : 'prev');
+}
+
+function flipFlashcard() {
+  if (!fcDeck.length) return;
+  fcFlipped = !fcFlipped;
+  renderFlashcard();
 }
 
 function cycleFlashcardExample(e) {
@@ -1661,9 +1703,16 @@ function cycleFlashcardExample(e) {
 }
 
 document.getElementById('flashcard-inner').addEventListener('click', (e) => {
+  if (fcSuppressNextClick) {
+    fcSuppressNextClick = false;
+    if (fcSuppressTimer) {
+      clearTimeout(fcSuppressTimer);
+      fcSuppressTimer = null;
+    }
+    return;
+  }
   if (e.target.closest('button')) return;
-  fcFlipped = !fcFlipped;
-  renderFlashcard();
+  flipFlashcard();
 });
 document.getElementById('btn-fc-speak-front').addEventListener('click', (e) => {
   e.stopPropagation();
@@ -1750,9 +1799,130 @@ function advanceFlashcard(action) {
   renderFlashcard();
 }
 
+document.getElementById('btn-fc-prev').addEventListener('click', () => navigateFlashcard(-1));
+document.getElementById('btn-fc-flip').addEventListener('click', () => flipFlashcard());
+document.getElementById('btn-fc-next').addEventListener('click', () => navigateFlashcard(1));
 document.getElementById('btn-fc-again').addEventListener('click', () => advanceFlashcard('again'));
 document.getElementById('btn-fc-good').addEventListener('click', () => advanceFlashcard('good'));
 document.getElementById('btn-fc-easy').addEventListener('click', () => advanceFlashcard('easy'));
+
+(() => {
+  const wrap = document.getElementById('flashcard-swipe-wrap');
+  if (!wrap) return;
+  let drag = null;
+
+  wrap.addEventListener('click', (e) => {
+    if (!fcSuppressNextClick) return;
+    fcSuppressNextClick = false;
+    if (fcSuppressTimer) {
+      clearTimeout(fcSuppressTimer);
+      fcSuppressTimer = null;
+    }
+    e.stopPropagation();
+    e.preventDefault();
+  }, true);
+
+  wrap.addEventListener('dragstart', (e) => e.preventDefault());
+
+  function endDrag(e, isCancel) {
+    if (!drag || e.pointerId !== drag.pointerId) return;
+    const wasHorizontal = drag.axis === 'x';
+    const dx = wasHorizontal ? (e.clientX - drag.startX) : 0;
+    const pointerId = drag.pointerId;
+    drag = null;
+
+    wrap.classList.remove('dragging');
+    wrap.style.transform = '';
+    wrap.style.opacity = '';
+    try {
+      if (wrap.hasPointerCapture && wrap.hasPointerCapture(pointerId)) {
+        wrap.releasePointerCapture(pointerId);
+      }
+    } catch (_) {}
+
+    if (wasHorizontal) {
+      fcSuppressNextClick = true;
+      if (fcSuppressTimer) clearTimeout(fcSuppressTimer);
+      fcSuppressTimer = setTimeout(() => {
+        fcSuppressNextClick = false;
+        fcSuppressTimer = null;
+      }, 120);
+
+      if (!isCancel && Math.abs(dx) >= 50) {
+        navigateFlashcard(dx < 0 ? 1 : -1);
+      }
+    }
+  }
+
+  wrap.addEventListener('pointerdown', (e) => {
+    if (!e.isPrimary) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (e.target.closest('button')) return;
+    if (fcDeck.length <= 1) return;
+
+    drag = {
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      axis: null
+    };
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.pointerId) return;
+    const dx = e.clientX - drag.startX;
+    const dy = e.clientY - drag.startY;
+
+    if (drag.axis === null) {
+      if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+        drag.axis = 'x';
+        wrap.classList.remove('slide-next', 'slide-prev');
+        wrap.classList.add('dragging');
+        if (window.getSelection) {
+          const sel = window.getSelection();
+          if (sel && sel.rangeCount) sel.removeAllRanges();
+        }
+        try {
+          wrap.setPointerCapture(e.pointerId);
+        } catch (_) {}
+      } else if (Math.abs(dy) > 8 && Math.abs(dy) >= Math.abs(dx)) {
+        drag.axis = 'y';
+      }
+    }
+
+    if (drag.axis === 'x') {
+      const clamped = Math.max(-140, Math.min(140, dx));
+      const rot = (clamped / 140) * 3.5;
+      const opacity = Math.max(0.72, 1 - Math.abs(clamped) / 480);
+      wrap.style.transform = `translateX(${clamped}px) rotate(${rot.toFixed(2)}deg)`;
+      wrap.style.opacity = opacity.toFixed(3);
+    }
+  });
+
+  window.addEventListener('pointerup', (e) => endDrag(e, false));
+  window.addEventListener('pointercancel', (e) => endDrag(e, true));
+})();
+
+document.addEventListener('keydown', (e) => {
+  if (state.activeTab !== 'flashcards') return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const activeEl = document.activeElement;
+  if (activeEl) {
+    const tag = activeEl.tagName;
+    if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || activeEl.isContentEditable) return;
+    if (e.key === ' ' && tag === 'BUTTON') return;
+  }
+  if (e.key === 'ArrowLeft') {
+    e.preventDefault();
+    navigateFlashcard(-1);
+  } else if (e.key === 'ArrowRight') {
+    e.preventDefault();
+    navigateFlashcard(1);
+  } else if (e.key === ' ') {
+    e.preventDefault();
+    flipFlashcard();
+  }
+});
 
 // =========================================================================
 // QUIZ (ROW SCOPE, LISTENING, LOOK-ALIKES, WEAK SPOT PRIORITIZATION)

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nihongo Studio — Interactive Japanese Learning Web App</title>
   <meta name="description" content="Learn Japanese interactively with Hiragana and Katakana charts, audio pronunciation, spaced-repetition flashcards, quizzes, N5 grammar notes, and a kana drawing pad." />
-  <link rel="stylesheet" href="styles.css?v=20261213-packs" />
+  <link rel="stylesheet" href="styles.css?v=20261213-fcnav" />
 </head>
 <body>
   <div class="app-shell">
@@ -203,58 +203,66 @@
         </div>
 
         <div class="flashcard-stage">
-          <div class="perspective">
-            <div id="flashcard-inner" class="flashcard-inner">
-              <div class="flashcard-face card">
-                <div class="face-top">
-                  <div class="face-badges">
-                    <span id="fc-badge-cat" class="badge">Greetings (挨拶)</span>
-                    <span id="fc-srs-badge" class="badge srs-badge">New (新規)</span>
+          <div id="flashcard-swipe-wrap" class="flashcard-swipe-wrap">
+            <div class="perspective">
+              <div id="flashcard-inner" class="flashcard-inner">
+                <div class="flashcard-face flashcard-front card">
+                  <div class="face-top">
+                    <div class="face-badges">
+                      <span id="fc-badge-cat" class="badge">Greetings (挨拶)</span>
+                      <span id="fc-srs-badge" class="badge srs-badge">New (新規)</span>
+                    </div>
+                    <button id="btn-fc-speak-front" type="button" class="btn-secondary btn-sm">Pronounce (発音)</button>
                   </div>
-                  <button id="btn-fc-speak-front" type="button" class="btn-secondary btn-sm">Pronounce (発音)</button>
-                </div>
-                <div class="face-center">
-                  <div id="fc-kanji" class="fc-kanji">ありがとう</div>
-                  <div id="fc-reading" class="fc-reading">ありがとう</div>
-                  <div id="fc-romaji" class="fc-romaji">arigatō</div>
-                  <div class="example-sentence-box fc-front-example">
-                    <div class="example-box-header">
-                      <span id="fc-front-example-label" class="detail-label">Example Sentence (例文)</span>
-                      <div class="example-box-actions">
-                        <button id="btn-fc-next-example-front" type="button" class="btn-outline btn-xs hidden">Another (別の例文)</button>
-                        <button id="btn-fc-speak-example-front" type="button" class="btn-outline btn-xs">Say Example (例文を聞く)</button>
+                  <div class="face-center">
+                    <div id="fc-kanji" class="fc-kanji">ありがとう</div>
+                    <div id="fc-reading" class="fc-reading">ありがとう</div>
+                    <div id="fc-romaji" class="fc-romaji">arigatō</div>
+                    <div class="example-sentence-box fc-front-example">
+                      <div class="example-box-header">
+                        <span id="fc-front-example-label" class="detail-label">Example Sentence (例文)</span>
+                        <div class="example-box-actions">
+                          <button id="btn-fc-next-example-front" type="button" class="btn-outline btn-xs hidden">Another (別の例文)</button>
+                          <button id="btn-fc-speak-example-front" type="button" class="btn-outline btn-xs">Say Example (例文を聞く)</button>
+                        </div>
                       </div>
+                      <div id="fc-front-example-jp" class="example-jp">先生、おはようございます。</div>
+                      <div id="fc-front-example-reading" class="example-reading">せんせい、おはようございます。</div>
+                      <div id="fc-front-example-romaji" class="example-romaji">Sensei, ohayō gozaimasu.</div>
+                      <div id="fc-front-example-en" class="example-en">Good morning, teacher.</div>
                     </div>
-                    <div id="fc-front-example-jp" class="example-jp">先生、おはようございます。</div>
-                    <div id="fc-front-example-reading" class="example-reading">せんせい、おはようございます。</div>
-                    <div id="fc-front-example-romaji" class="example-romaji">Sensei, ohayō gozaimasu.</div>
-                    <div id="fc-front-example-en" class="example-en">Good morning, teacher.</div>
                   </div>
+                  <p class="face-hint">Click or Space to flip · Swipe or ← / → to switch cards (クリック・Spaceで裏返し・スワイプや←/→で前後移動)</p>
                 </div>
-                <p class="face-hint">Click card to reveal word meaning (クリックして単語の意味を表示)</p>
-              </div>
 
-              <div class="flashcard-face flashcard-back card">
-                <div class="face-top">
-                  <span class="detail-label">Meaning &amp; Context (意味と例文)</span>
-                  <button id="btn-fc-speak-back" type="button" class="btn-secondary btn-sm">Say Example (例文を聞く)</button>
-                </div>
-                <div class="face-center">
-                  <div id="fc-meaning" class="fc-meaning">Thank you</div>
-                  <div class="example-sentence-box">
-                    <div class="example-box-header">
-                      <span id="fc-back-example-label" class="detail-label">Example Sentence (例文)</span>
-                      <button id="btn-fc-next-example-back" type="button" class="btn-outline btn-xs hidden">Another (別の例文)</button>
-                    </div>
-                    <div id="fc-example-jp" class="example-jp">先生、おはようございます。</div>
-                    <div id="fc-example-reading" class="example-reading">せんせい、おはようございます。</div>
-                    <div id="fc-example-romaji" class="example-romaji">Sensei, ohayō gozaimasu.</div>
-                    <div id="fc-example-en" class="example-en">Good morning, teacher.</div>
+                <div class="flashcard-face flashcard-back card">
+                  <div class="face-top">
+                    <span class="detail-label">Meaning &amp; Context (意味と例文)</span>
+                    <button id="btn-fc-speak-back" type="button" class="btn-secondary btn-sm">Say Example (例文を聞く)</button>
                   </div>
+                  <div class="face-center">
+                    <div id="fc-meaning" class="fc-meaning">Thank you</div>
+                    <div class="example-sentence-box">
+                      <div class="example-box-header">
+                        <span id="fc-back-example-label" class="detail-label">Example Sentence (例文)</span>
+                        <button id="btn-fc-next-example-back" type="button" class="btn-outline btn-xs hidden">Another (別の例文)</button>
+                      </div>
+                      <div id="fc-example-jp" class="example-jp">先生、おはようございます。</div>
+                      <div id="fc-example-reading" class="example-reading">せんせい、おはようございます。</div>
+                      <div id="fc-example-romaji" class="example-romaji">Sensei, ohayō gozaimasu.</div>
+                      <div id="fc-example-en" class="example-en">Good morning, teacher.</div>
+                    </div>
+                  </div>
+                  <p class="face-hint">Click or Space to flip back · Swipe or ← / → to switch cards (クリック・Spaceで表に戻る・スワイプや←/→で前後移動)</p>
                 </div>
-                <p class="face-hint">Click card to flip back (クリックして表面に戻る)</p>
               </div>
             </div>
+          </div>
+
+          <div class="fc-nav-row">
+            <button id="btn-fc-prev" type="button" class="btn-secondary fc-nav-btn" title="Previous card (←) / 前のカード">← Prev (前へ)</button>
+            <button id="btn-fc-flip" type="button" class="btn-outline fc-nav-btn" title="Flip card (Space) / カードを裏返す">Flip (裏返す)</button>
+            <button id="btn-fc-next" type="button" class="btn-secondary fc-nav-btn" title="Next card (→) / 次のカード">Next (次へ) →</button>
           </div>
 
           <div class="fc-actions">
@@ -372,7 +380,7 @@
 
   </div>
 
-  <script src="data.js?v=20261213-packs"></script>
-  <script src="app.js?v=20261213-packs"></script>
+  <script src="data.js?v=20261213-fcnav"></script>
+  <script src="app.js?v=20261213-fcnav"></script>
 </body>
 </html>
