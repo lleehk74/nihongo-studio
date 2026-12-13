@@ -1,0 +1,399 @@
+{
+  "id": "n5-core",
+  "title": "JLPT N5 Core",
+  "titleJa": "JLPT N5 基本",
+  "level": "N5",
+  "categories": {
+    "greetings": "Greetings & Basics (挨拶・基本)",
+    "numbers": "Numbers & Time (数字・時間)",
+    "food": "Food & Drink (食事・飲み物)",
+    "travel": "Travel & Places (旅行・場所)",
+    "verbs": "Daily Verbs (日常の動詞)"
+  },
+  "words": [
+    {
+      "id": "v1",
+      "cat": "greetings",
+      "jp": "おはようございます",
+      "reading": "おはようございます",
+      "romaji": "ohayō gozaimasu",
+      "en": "Good morning (polite)",
+      "examples": [
+        { "jp": "先生、おはようございます。", "reading": "せんせい、おはようございます。", "romaji": "Sensei, ohayō gozaimasu.", "en": "Good morning, teacher." },
+        { "jp": "おはようございます、今日もよろしくお願いします。", "reading": "おはようございます、きょうもよろしくおねがいします。", "romaji": "Ohayō gozaimasu, kyō mo yoroshiku onegai shimasu.", "en": "Good morning, let's have another good day today." }
+      ]
+    },
+    {
+      "id": "v2",
+      "cat": "greetings",
+      "jp": "こんにちは",
+      "reading": "こんにちは",
+      "romaji": "konnichiwa",
+      "en": "Hello / Good afternoon",
+      "examples": [
+        { "jp": "こんにちは、お元気ですか。", "reading": "こんにちは、おげんきですか。", "romaji": "Konnichiwa, ogenki desu ka.", "en": "Hello, how are you?" },
+        { "jp": "隣の人に「こんにちは」と挨拶しました。", "reading": "となりのひとに「こんにちは」とあいさつしました。", "romaji": "Tonari no hito ni \"konnichiwa\" to aisatsu shimashita.", "en": "I greeted my neighbor with \"hello\"." }
+      ]
+    },
+    {
+      "id": "v3",
+      "cat": "greetings",
+      "jp": "こんばんは",
+      "reading": "こんばんは",
+      "romaji": "konbanwa",
+      "en": "Good evening",
+      "examples": [
+        { "jp": "こんばんは、星が綺麗ですね。", "reading": "こんばんは、ほしがきれいですね。", "romaji": "Konbanwa, hoshi ga kirei desu ne.", "en": "Good evening, the stars are pretty." },
+        { "jp": "夜に店へ入るとき「こんばんは」と言います。", "reading": "よるにみせへはいるとき「こんばんは」といいます。", "romaji": "Yoru ni mise e hairu toki \"konbanwa\" to iimasu.", "en": "When entering a shop at night, you say \"good evening\"." }
+      ]
+    },
+    {
+      "id": "v4",
+      "cat": "greetings",
+      "jp": "ありがとうございます",
+      "reading": "ありがとうございます",
+      "romaji": "arigatō gozaimasu",
+      "en": "Thank you very much",
+      "examples": [
+        { "jp": "いつも本当にありがとうございます。", "reading": "いつもほんとうにありがとうございます。", "romaji": "Itsumo hontō ni arigatō gozaimasu.", "en": "Thank you very much as always." },
+        { "jp": "手伝ってくれてありがとうございます。", "reading": "てつだってくれてありがとうございます。", "romaji": "Tetsudatte kurete arigatō gozaimasu.", "en": "Thank you very much for helping me." }
+      ]
+    },
+    {
+      "id": "v5",
+      "cat": "greetings",
+      "jp": "すみません",
+      "reading": "すみません",
+      "romaji": "sumimasen",
+      "en": "Excuse me / I'm sorry",
+      "examples": [
+        { "jp": "すみません、駅はどこですか。", "reading": "すみません、えきはどこですか。", "romaji": "Sumimasen, eki wa doko desu ka.", "en": "Excuse me, where is the station?" },
+        { "jp": "すみません、もう一度お願いします。", "reading": "すみません、もういちどおねがいします。", "romaji": "Sumimasen, mō ichido onegai shimasu.", "en": "Excuse me, one more time please." }
+      ]
+    },
+    {
+      "id": "v6",
+      "cat": "greetings",
+      "jp": "お願いします",
+      "reading": "おねがいします",
+      "romaji": "onegai shimasu",
+      "en": "Please (requesting)",
+      "examples": [
+        { "jp": "お水をお願いします。", "reading": "おみずをおねがいします。", "romaji": "Omizu o onegai shimasu.", "en": "Water, please." },
+        { "jp": "お会計をお願いします。", "reading": "おかいけいをおねがいします。", "romaji": "Okaikei o onegai shimasu.", "en": "The bill, please." }
+      ]
+    },
+    {
+      "id": "v7",
+      "cat": "greetings",
+      "jp": "さようなら",
+      "reading": "さようなら",
+      "romaji": "sayōnara",
+      "en": "Goodbye",
+      "examples": [
+        { "jp": "また明日、さようなら。", "reading": "またあした、さようなら。", "romaji": "Mata ashita, sayōnara.", "en": "See you tomorrow, goodbye." },
+        { "jp": "生徒たちは先生に「さようなら」と言いました。", "reading": "せいとたちはせんせいに「さようなら」といいました。", "romaji": "Seitotachi wa sensei ni \"sayōnara\" to iimashita.", "en": "The students said \"goodbye\" to the teacher." }
+      ]
+    },
+    {
+      "id": "v8",
+      "cat": "numbers",
+      "jp": "一 / 二 / 三",
+      "reading": "いち / に / さん",
+      "romaji": "ichi / ni / san",
+      "en": "One / Two / Three",
+      "examples": [
+        { "jp": "りんごを三つください。", "reading": "りんごをみっつください。", "romaji": "Ringo o mittsu kudasai.", "en": "Please give me three apples." },
+        { "jp": "一、二、三と日本語で数えます。", "reading": "いち、に、さんとにほんごでかぞえます。", "romaji": "Ichi, ni, san to nihongo de kazoemasu.", "en": "Count one, two, three in Japanese." }
+      ]
+    },
+    {
+      "id": "v9",
+      "cat": "numbers",
+      "jp": "今日",
+      "reading": "きょう",
+      "romaji": "kyō",
+      "en": "Today",
+      "examples": [
+        { "jp": "今日はいい天気ですね。", "reading": "きょうはいいてんきですね。", "romaji": "Kyō wa ii tenki desu ne.", "en": "Today is nice weather, isn't it?" },
+        { "jp": "今日は友達と晩ご飯を食べます。", "reading": "きょうはともだちとばんごはんをたべます。", "romaji": "Kyō wa tomodachi to bangohan o tabemasu.", "en": "Today I am having dinner with a friend." }
+      ]
+    },
+    {
+      "id": "v10",
+      "cat": "numbers",
+      "jp": "明日",
+      "reading": "あした",
+      "romaji": "ashita",
+      "en": "Tomorrow",
+      "examples": [
+        { "jp": "明日は仕事があります。", "reading": "あしたはしごとがあります。", "romaji": "Ashita wa shigoto ga arimasu.", "en": "I have work tomorrow." },
+        { "jp": "明日の朝、六時に起きます。", "reading": "あしたのあさ、ろくじにおきます。", "romaji": "Ashita no asa, rokuji ni okimasu.", "en": "Tomorrow morning I will wake up at six o'clock." }
+      ]
+    },
+    {
+      "id": "v11",
+      "cat": "numbers",
+      "jp": "昨日",
+      "reading": "きのう",
+      "romaji": "kinō",
+      "en": "Yesterday",
+      "examples": [
+        { "jp": "昨日、映画を見ました。", "reading": "きのう、えいがをみました。", "romaji": "Kinō, eiga o mimashita.", "en": "I watched a movie yesterday." },
+        { "jp": "昨日の夜は雨が降りました。", "reading": "きのうのよるはあめがふりました。", "romaji": "Kinō no yoru wa ame ga furimashita.", "en": "It rained last night." }
+      ]
+    },
+    {
+      "id": "v12",
+      "cat": "numbers",
+      "jp": "時間",
+      "reading": "じかん",
+      "romaji": "jikan",
+      "en": "Time / Hour",
+      "examples": [
+        { "jp": "今、時間がありますか。", "reading": "いま、じかんがありますか。", "romaji": "Ima, jikan ga arimasu ka.", "en": "Do you have time right now?" },
+        { "jp": "家から学校まで一時間かかります。", "reading": "いえからがっこうまでいちじかんかかります。", "romaji": "Ie kara gakkō made ichijikan kakarimasu.", "en": "It takes one hour from home to school." }
+      ]
+    },
+    {
+      "id": "v13",
+      "cat": "numbers",
+      "jp": "今",
+      "reading": "いま",
+      "romaji": "ima",
+      "en": "Now",
+      "examples": [
+        { "jp": "今、何時ですか。", "reading": "いま、なんじですか。", "romaji": "Ima, nanji desu ka.", "en": "What time is it now?" },
+        { "jp": "今、駅に向かって歩いています。", "reading": "いま、えきにむかってあるいています。", "romaji": "Ima, eki ni mukatte aruite imasu.", "en": "I am walking toward the station right now." }
+      ]
+    },
+    {
+      "id": "v14",
+      "cat": "food",
+      "jp": "水",
+      "reading": "みず",
+      "romaji": "mizu",
+      "en": "Water",
+      "examples": [
+        { "jp": "冷たい水を飲みます。", "reading": "つめたいみずをのみます。", "romaji": "Tsumetai mizu o nomimasu.", "en": "I drink cold water." },
+        { "jp": "走ったあとで水をたくさん飲みました。", "reading": "はしったあとでみずをたくさんのみました。", "romaji": "Hashitta ato de mizu o takusan nomimashita.", "en": "I drank a lot of water after running." }
+      ]
+    },
+    {
+      "id": "v15",
+      "cat": "food",
+      "jp": "お茶",
+      "reading": "おちゃ",
+      "romaji": "ocha",
+      "en": "Green tea / Tea",
+      "examples": [
+        { "jp": "温かいお茶はいかがですか。", "reading": "あたたかいおちゃはいかがですか。", "romaji": "Atatakai ocha wa ikaga desu ka.", "en": "Would you like some hot tea?" },
+        { "jp": "食後に日本のお茶を飲みます。", "reading": "しょくごににほんのおちゃをのみます。", "romaji": "Shokugo ni nihon no ocha o nomimasu.", "en": "I drink Japanese tea after meals." }
+      ]
+    },
+    {
+      "id": "v16",
+      "cat": "food",
+      "jp": "ご飯",
+      "reading": "ごはん",
+      "romaji": "gohan",
+      "en": "Rice / Meal",
+      "examples": [
+        { "jp": "朝ご飯を食べましたか。", "reading": "あさごはんをたべましたか。", "romaji": "Asagohan o tabemashita ka.", "en": "Did you eat breakfast?" },
+        { "jp": "白いご飯と味噌汁が大好きです。", "reading": "しろいごはんとみそしるがだいすきです。", "romaji": "Shiroi gohan to misoshiru ga daisuki desu.", "en": "I love white rice and miso soup." }
+      ]
+    },
+    {
+      "id": "v17",
+      "cat": "food",
+      "jp": "美味しい",
+      "reading": "おいしい",
+      "romaji": "oishii",
+      "en": "Delicious",
+      "examples": [
+        { "jp": "このラーメンはとても美味しいです。", "reading": "このラーメンはとてもおいしいです。", "romaji": "Kono rāmen wa totemo oishii desu.", "en": "This ramen is very delicious." },
+        { "jp": "母が作った料理はいつも美味しいです。", "reading": "ははがつくったりょうりはいつもおいしいです。", "romaji": "Haha ga tsukutta ryōri wa itsumo oishii desu.", "en": "The food my mother makes is always delicious." }
+      ]
+    },
+    {
+      "id": "v18",
+      "cat": "food",
+      "jp": "コーヒー",
+      "reading": "コーヒー",
+      "romaji": "kōhī",
+      "en": "Coffee",
+      "examples": [
+        { "jp": "毎朝コーヒーを飲みます。", "reading": "まいあさコーヒーをのみます。", "romaji": "Maiasa kōhī o nomimasu.", "en": "I drink coffee every morning." },
+        { "jp": "カフェで熱いコーヒーを買いました。", "reading": "カフェであついコーヒーをかいました。", "romaji": "Kafe de atsui kōhī o kaimashita.", "en": "I bought hot coffee at a cafe." }
+      ]
+    },
+    {
+      "id": "v19",
+      "cat": "food",
+      "jp": "魚",
+      "reading": "さかな",
+      "romaji": "sakana",
+      "en": "Fish",
+      "examples": [
+        { "jp": "日本の魚は新鮮です。", "reading": "にほんのさかなはしんせんです。", "romaji": "Nihon no sakana wa shinsen desu.", "en": "Japanese fish is fresh." },
+        { "jp": "池の中で赤い魚が泳いでいます。", "reading": "いけのなかであかいさかながおよいでいます。", "romaji": "Ike no naka de akai sakana ga oyoide imasu.", "en": "Red fish are swimming in the pond." }
+      ]
+    },
+    {
+      "id": "v20",
+      "cat": "travel",
+      "jp": "駅",
+      "reading": "えき",
+      "romaji": "eki",
+      "en": "Train station",
+      "examples": [
+        { "jp": "東京駅で降ります。", "reading": "とうきょうえきでおります。", "romaji": "Tōkyō-eki de orimasu.", "en": "I get off at Tokyo Station." },
+        { "jp": "駅の近くで友達と待ち合わせます。", "reading": "えきのちかくでともだちとまちあわせます。", "romaji": "Eki no chikaku de tomodachi to machiawasemasu.", "en": "I will meet my friend near the station." }
+      ]
+    },
+    {
+      "id": "v21",
+      "cat": "travel",
+      "jp": "電車",
+      "reading": "でんしゃ",
+      "romaji": "densha",
+      "en": "Train",
+      "examples": [
+        { "jp": "電車で会社に行きます。", "reading": "でんしゃでかいしゃにいきます。", "romaji": "Densha de kaisha ni ikimasu.", "en": "I go to the office by train." },
+        { "jp": "朝の電車はとても混んでいます。", "reading": "あさのでんしゃはとてもこんでいます。", "romaji": "Asa no densha wa totemo konde imasu.", "en": "The morning train is very crowded." }
+      ]
+    },
+    {
+      "id": "v22",
+      "cat": "travel",
+      "jp": "空港",
+      "reading": "くうこう",
+      "romaji": "kūkō",
+      "en": "Airport",
+      "examples": [
+        { "jp": "空港までバスで行きます。", "reading": "くうこうまでバスでいきます。", "romaji": "Kūkō made basu de ikimasu.", "en": "I go to the airport by bus." },
+        { "jp": "空港で友達を見送りました。", "reading": "くうこうでともだちをみおくりました。", "romaji": "Kūkō de tomodachi o miokurimashita.", "en": "I saw my friend off at the airport." }
+      ]
+    },
+    {
+      "id": "v23",
+      "cat": "travel",
+      "jp": "右 / 左",
+      "reading": "みぎ / ひだり",
+      "romaji": "migi / hidari",
+      "en": "Right / Left",
+      "examples": [
+        { "jp": "次の角を右に曲がってください。", "reading": "つぎのかどをみぎにまがってください。", "romaji": "Tsugi no kado o migi ni magatte kudasai.", "en": "Please turn right at the next corner." },
+        { "jp": "銀行は通りの左側にあります。", "reading": "ぎんこうはとおりのひだりがわにあります。", "romaji": "Ginkō wa tōri no hidarigawa ni arimasu.", "en": "The bank is on the left side of the street." }
+      ]
+    },
+    {
+      "id": "v24",
+      "cat": "travel",
+      "jp": "ホテル",
+      "reading": "ホテル",
+      "romaji": "hoteru",
+      "en": "Hotel",
+      "examples": [
+        { "jp": "ホテルの予約をしました。", "reading": "ホテルのよやくをしました。", "romaji": "Hoteru no yoyaku o shimashita.", "en": "I made a hotel reservation." },
+        { "jp": "駅から歩いて五分のホテルに泊まります。", "reading": "えきからあるいてごふんのホテルにとまります。", "romaji": "Eki kara aruite gofun no hoteru ni tomarimasu.", "en": "I am staying at a hotel five minutes on foot from the station." }
+      ]
+    },
+    {
+      "id": "v25",
+      "cat": "travel",
+      "jp": "地図",
+      "reading": "ちず",
+      "romaji": "chizu",
+      "en": "Map",
+      "examples": [
+        { "jp": "地図を見ながら歩きます。", "reading": "ちずをみながらあるきます。", "romaji": "Chizu o minagara arukimasu.", "en": "I walk while looking at the map." },
+        { "jp": "スマホで駅の地図を調べました。", "reading": "スマホでえきのちずをしらべました。", "romaji": "Sumaho de eki no chizu o shirabemashita.", "en": "I looked up a map of the station on my smartphone." }
+      ]
+    },
+    {
+      "id": "v26",
+      "cat": "verbs",
+      "jp": "食べる",
+      "reading": "たべる",
+      "romaji": "taberu",
+      "en": "To eat",
+      "examples": [
+        { "jp": "野菜をたくさん食べます。", "reading": "やさいをたくさんたべます。", "romaji": "Yasai o takusan tabemasu.", "en": "I eat a lot of vegetables." },
+        { "jp": "昼休みに食堂で昼ご飯を食べます。", "reading": "ひるやすみにしょくどうでひるごはんをたべます。", "romaji": "Hiruyasumi ni shokudō de hirugohan o tabemasu.", "en": "I eat lunch in the cafeteria during lunch break." }
+      ]
+    },
+    {
+      "id": "v27",
+      "cat": "verbs",
+      "jp": "飲む",
+      "reading": "のむ",
+      "romaji": "nomu",
+      "en": "To drink",
+      "examples": [
+        { "jp": "牛乳を飲みましょう。", "reading": "ぎゅうにゅうをのみましょう。", "romaji": "Gyūnyū o nomimashō.", "en": "Let's drink milk." },
+        { "jp": "風邪をひいたので薬を飲みました。", "reading": "かぜをひいたのでくすりをのみました。", "romaji": "Kaze o hiita node kusuri o nomimashita.", "en": "I took medicine because I caught a cold." }
+      ]
+    },
+    {
+      "id": "v28",
+      "cat": "verbs",
+      "jp": "行く",
+      "reading": "いく",
+      "romaji": "iku",
+      "en": "To go",
+      "examples": [
+        { "jp": "週末に京都へ行きます。", "reading": "しゅうまつにきょうとへいきます。", "romaji": "Shūmatsu ni Kyōto e ikimasu.", "en": "I am going to Kyoto on the weekend." },
+        { "jp": "午後から郵便局へ行く予定です。", "reading": "ごごからゆうびんきょくへいくよていです。", "romaji": "Gogo kara yūbinkyoku e iku yotei desu.", "en": "I plan to go to the post office in the afternoon." }
+      ]
+    },
+    {
+      "id": "v29",
+      "cat": "verbs",
+      "jp": "見る",
+      "reading": "みる",
+      "romaji": "miru",
+      "en": "To see / watch",
+      "examples": [
+        { "jp": "日本のアニメを見ます。", "reading": "にほんのアニメをみます。", "romaji": "Nihon no anime o mimasu.", "en": "I watch Japanese anime." },
+        { "jp": "春には公園で桜の花を見ます。", "reading": "はるにはこうえんでさくらのはなをみます。", "romaji": "Haru ni wa kōen de sakura no hana o mimasu.", "en": "In spring, we look at cherry blossoms in the park." }
+      ]
+    },
+    {
+      "id": "v30",
+      "cat": "verbs",
+      "jp": "聞く",
+      "reading": "きく",
+      "romaji": "kiku",
+      "en": "To listen / ask",
+      "examples": [
+        { "jp": "音楽を聞くのが好きです。", "reading": "おんがくをきくのがすきです。", "romaji": "Ongaku o kiku no ga suki desu.", "en": "I like listening to music." },
+        { "jp": "分からないことは先生に聞きます。", "reading": "わからないことはせんせいにききます。", "romaji": "Wakaranai koto wa sensei ni kikimasu.", "en": "I ask the teacher about things I don't understand." }
+      ]
+    },
+    {
+      "id": "v31",
+      "cat": "verbs",
+      "jp": "話す",
+      "reading": "はなす",
+      "romaji": "hanasu",
+      "en": "To speak / talk",
+      "examples": [
+        { "jp": "日本語を少しずつ話します。", "reading": "にほんごをすこしずつはなします。", "romaji": "Nihongo o sukoshizutsu hanashimasu.", "en": "I speak Japanese little by little." },
+        { "jp": "週末の計画について友達と話しました。", "reading": "しゅうまつのけいかくについてともだちとはなしました。", "romaji": "Shūmatsu no keikaku ni tsuite tomodachi to hanashimashita.", "en": "I talked with my friend about weekend plans." }
+      ]
+    },
+    {
+      "id": "v32",
+      "cat": "verbs",
+      "jp": "勉強する",
+      "reading": "べんきょうする",
+      "romaji": "benkyō suru",
+      "en": "To study",
+      "examples": [
+        { "jp": "毎日日本語を勉強しています。", "reading": "まいにちにほんごをべんきょうしています。", "romaji": "Mainichi nihongo o benkyō shite imasu.", "en": "I study Japanese every day." },
+        { "jp": "静かな図書館で漢字を勉強します。", "reading": "しずかなとしょかんでかんじをべんきょうします。", "romaji": "Shizuka na toshokan de kanji o benkyō shimasu.", "en": "I study kanji in a quiet library." }
+      ]
+    }
+  ]
+}

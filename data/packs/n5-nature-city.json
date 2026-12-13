@@ -1,0 +1,494 @@
+{
+  "id": "n5-nature-city",
+  "title": "N5 Nature & City",
+  "titleJa": "N5 自然・町・持ち物",
+  "level": "N5",
+  "categories": {
+    "nature": "Weather & Nature (天気・自然)",
+    "places": "City & Places (町・場所)",
+    "body": "Body & Health (体・健康)",
+    "objects": "Everyday Items (身の回りの物)"
+  },
+  "words": [
+    {
+      "id": "n5n-1",
+      "cat": "nature",
+      "jp": "天気",
+      "reading": "てんき",
+      "romaji": "tenki",
+      "en": "Weather",
+      "examples": [
+        { "jp": "明日の天気予報を見ましたか。", "reading": "あしたのてんきよほうをみましたか。", "romaji": "Ashita no tenki yohō o mimashita ka.", "en": "Did you check tomorrow's weather forecast?" },
+        { "jp": "日曜日は天気が良さそうなので出かけます。", "reading": "にちようびはてんきがよさそうなのででかけます。", "romaji": "Nichiyōbi wa tenki ga yosasō na node dekakemasu.", "en": "Since the weather looks nice on Sunday, I will go out." }
+      ]
+    },
+    {
+      "id": "n5n-2",
+      "cat": "nature",
+      "jp": "雨",
+      "reading": "あめ",
+      "romaji": "ame",
+      "en": "Rain",
+      "examples": [
+        { "jp": "朝からずっと雨が降っています。", "reading": "あさからずっとあめがふっています。", "romaji": "Asa kara zutto ame ga futte imasu.", "en": "It has been raining continuously since morning." },
+        { "jp": "雨がやんだら散歩に行きましょう。", "reading": "あめがやんだらさんぽにいきましょう。", "romaji": "Ame ga yandara sanpo ni ikimashō.", "en": "Let's go for a walk once the rain stops." }
+      ]
+    },
+    {
+      "id": "n5n-3",
+      "cat": "nature",
+      "jp": "雪",
+      "reading": "ゆき",
+      "romaji": "yuki",
+      "en": "Snow",
+      "examples": [
+        { "jp": "冬になると北の町では雪がたくさん降ります。", "reading": "ふゆになるときたのまちではゆきがたくさんふります。", "romaji": "Fuyu ni naru to kita no machi de wa yuki ga takusan furimasu.", "en": "When winter comes, it snows a lot in northern towns." },
+        { "jp": "白い雪で町がとても綺麗です。", "reading": "しろいゆきでまちがとてもきれいです。", "romaji": "Shiroi yuki de machi ga totemo kirei desu.", "en": "The town is very pretty with the white snow." }
+      ]
+    },
+    {
+      "id": "n5n-4",
+      "cat": "nature",
+      "jp": "風",
+      "reading": "かぜ",
+      "romaji": "kaze",
+      "en": "Wind",
+      "examples": [
+        { "jp": "今日は海からの風が強いです。", "reading": "きょうはうみからのかぜがつよいです。", "romaji": "Kyō wa umi kara no kaze ga tsuyoi desu.", "en": "The wind from the sea is strong today." },
+        { "jp": "涼しい風が部屋に入ってきました。", "reading": "すずしいかぜがへやにはいってきました。", "romaji": "Suzushii kaze ga heya ni haitte kimashita.", "en": "A cool breeze came into the room." }
+      ]
+    },
+    {
+      "id": "n5n-5",
+      "cat": "nature",
+      "jp": "空",
+      "reading": "そら",
+      "romaji": "sora",
+      "en": "Sky",
+      "examples": [
+        { "jp": "今日の空は雲一つなくて真っ青です。", "reading": "きょうのそらはくもひとつなくてまっさおです。", "romaji": "Kyō no sora wa kumo hitotsu nakute massao desu.", "en": "Today's sky is deep blue without a single cloud." },
+        { "jp": "夕方になると空が赤くなります。", "reading": "ゆうがたになるとそらがあかくなります。", "romaji": "Yūgata ni naru to sora ga akaku narimasu.", "en": "In the evening, the sky turns red." }
+      ]
+    },
+    {
+      "id": "n5n-6",
+      "cat": "nature",
+      "jp": "山",
+      "reading": "やま",
+      "romaji": "yama",
+      "en": "Mountain",
+      "examples": [
+        { "jp": "秋に家族と近くの山へ登りました。", "reading": "あきにかぞくとちかくのやまへのぼりました。", "romaji": "Aki ni kazoku to chikaku no yama e noborimashita.", "en": "In autumn I climbed a nearby mountain with my family." },
+        { "jp": "電車の窓から富士山が見えました。", "reading": "でんしゃのまどからふじさんがみえました。", "romaji": "Densha no mado kara Fujisan ga miemashita.", "en": "Mount Fuji was visible from the train window." }
+      ]
+    },
+    {
+      "id": "n5n-7",
+      "cat": "nature",
+      "jp": "海",
+      "reading": "うみ",
+      "romaji": "umi",
+      "en": "Sea / Ocean",
+      "examples": [
+        { "jp": "夏休みに青い海で泳ぎました。", "reading": "なつやすみにあおいうみでおよぎました。", "romaji": "Natsuyasumi ni aoi umi de oyogimashita.", "en": "I swam in the blue sea during summer vacation." },
+        { "jp": "海が見えるレストランで昼ご飯を食べました。", "reading": "うみがみえるレストランでひるごはんをたべました。", "romaji": "Umi ga mieru resutoran de hirugohan o tabemashita.", "en": "I ate lunch at a restaurant with an ocean view." }
+      ]
+    },
+    {
+      "id": "n5n-8",
+      "cat": "nature",
+      "jp": "川",
+      "reading": "かわ",
+      "romaji": "kawa",
+      "en": "River",
+      "examples": [
+        { "jp": "町の真ん中を大きな川が流れています。", "reading": "まちのまんなかをおおきなかわがながれています。", "romaji": "Machi no mannaka o ōkina kawa ga nagarete imasu.", "en": "A big river flows through the middle of the town." },
+        { "jp": "朝は川沿いの道を走る人が多いです。", "reading": "あさはかわぞいのみちをはしるひとがおおいです。", "romaji": "Asa wa kawazoi no michi o hashiru hito ga ōi desu.", "en": "In the morning many people run along the river path." }
+      ]
+    },
+    {
+      "id": "n5n-9",
+      "cat": "nature",
+      "jp": "花",
+      "reading": "はな",
+      "romaji": "hana",
+      "en": "Flower",
+      "examples": [
+        { "jp": "母の誕生日に綺麗な花を買いました。", "reading": "ははのたんじょうびにきれいなはなをかいました。", "romaji": "Haha no tanjōbi ni kirei na hana o kaimashita.", "en": "I bought pretty flowers for my mother's birthday." },
+        { "jp": "庭に赤い花がたくさん咲いています。", "reading": "にわにあかいはながたくさんさいています。", "romaji": "Niwa ni akai hana ga takusan saite imasu.", "en": "Many red flowers are blooming in the garden." }
+      ]
+    },
+    {
+      "id": "n5n-10",
+      "cat": "nature",
+      "jp": "桜",
+      "reading": "さくら",
+      "romaji": "sakura",
+      "en": "Cherry blossom",
+      "examples": [
+        { "jp": "四月になると日本のあちこちで桜が咲きます。", "reading": "しがつになるとにほんのあちこちでさくらがさきます。", "romaji": "Shigatsu ni naru to nihon no achikochi de sakura ga sakimasu.", "en": "In April, cherry blossoms bloom all over Japan." },
+        { "jp": "川沿いの桜の下で写真を撮りました。", "reading": "かわぞいのさくらのしたでしゃしんをとりました。", "romaji": "Kawazoi no sakura no shita de shashin o torimashita.", "en": "I took photos under the cherry blossoms along the river." }
+      ]
+    },
+    {
+      "id": "n5n-11",
+      "cat": "places",
+      "jp": "病院",
+      "reading": "びょういん",
+      "romaji": "byōin",
+      "en": "Hospital / Clinic",
+      "examples": [
+        { "jp": "おなかが痛いので病院へ行きました。", "reading": "おなかがいたいのでびょういんへいきました。", "romaji": "Onaka ga itai node byōin e ikimashita.", "en": "I went to the hospital because my stomach hurt." },
+        { "jp": "新しい病院は駅の北口にあります。", "reading": "あたらしいびょういんはえきのきたぐちにあります。", "romaji": "Atarashii byōin wa eki no kitaguchi ni arimasu.", "en": "The new hospital is at the north exit of the station." }
+      ]
+    },
+    {
+      "id": "n5n-12",
+      "cat": "places",
+      "jp": "銀行",
+      "reading": "ぎんこう",
+      "romaji": "ginkō",
+      "en": "Bank",
+      "examples": [
+        { "jp": "昼休みに銀行でお金をおろします。", "reading": "ひるやすみにぎんこうでおかねをおろします。", "romaji": "Hiruyasumi ni ginkō de okane o oroshimasu.", "en": "I will withdraw money at the bank during lunch break." },
+        { "jp": "銀行は午後三時に閉まります。", "reading": "ぎんこうはごごさんじにしまります。", "romaji": "Ginkō wa gogo sanji ni shimarimasu.", "en": "The bank closes at three in the afternoon." }
+      ]
+    },
+    {
+      "id": "n5n-13",
+      "cat": "places",
+      "jp": "郵便局",
+      "reading": "ゆうびんきょく",
+      "romaji": "yūbinkyoku",
+      "en": "Post office",
+      "examples": [
+        { "jp": "郵便局で切手を五枚買いました。", "reading": "ゆうびんきょくできってをごまいかいました。", "romaji": "Yūbinkyoku de kitte o gomai kaimashita.", "en": "I bought five postage stamps at the post office." },
+        { "jp": "この郵便局は公園の向かいにあります。", "reading": "このゆうびんきょくはこうえんのむかいにあります。", "romaji": "Kono yūbinkyoku wa kōen no mukai ni arimasu.", "en": "This post office is across from the park." }
+      ]
+    },
+    {
+      "id": "n5n-14",
+      "cat": "places",
+      "jp": "公園",
+      "reading": "こうえん",
+      "romaji": "kōen",
+      "en": "Park",
+      "examples": [
+        { "jp": "毎朝、犬と一緒に公園を散歩します。", "reading": "まいあさ、いぬといっしょにこうえんをさんぽします。", "romaji": "Maiasa, inu to issho ni kōen o sanpo shimasu.", "en": "Every morning I walk in the park with my dog." },
+        { "jp": "この公園には大きな木がたくさんあります。", "reading": "このこうえんにはおおきなきがたくさんあります。", "romaji": "Kono kōen ni wa ōkina ki ga takusan arimasu.", "en": "There are many big trees in this park." }
+      ]
+    },
+    {
+      "id": "n5n-15",
+      "cat": "places",
+      "jp": "店",
+      "reading": "みせ",
+      "romaji": "mise",
+      "en": "Shop / Store",
+      "examples": [
+        { "jp": "あの角の店は朝七時から開いています。", "reading": "あのかどのみせはあさしちじからあいています。", "romaji": "Ano kado no mise wa asa shichiji kara aite imasu.", "en": "That shop on the corner is open from 7 a.m." },
+        { "jp": "この店でよく野菜と果物を買います。", "reading": "このみせでよくやさいとくだものをかいます。", "romaji": "Kono mise de yoku yasai to kudamono o kaimasu.", "en": "I often buy vegetables and fruit at this store." }
+      ]
+    },
+    {
+      "id": "n5n-16",
+      "cat": "places",
+      "jp": "部屋",
+      "reading": "へや",
+      "romaji": "heya",
+      "en": "Room",
+      "examples": [
+        { "jp": "私の部屋は二階にあって日当たりがいいです。", "reading": "わたしのへやはにかいにあってひあたりがいいです。", "romaji": "Watashi no heya wa nikai ni atte hiatari ga ii desu.", "en": "My room is on the second floor and gets good sunlight." },
+        { "jp": "部屋を出てから電気を消しました。", "reading": "へやをでてからでんきをけしました。", "romaji": "Heya o dete kara denki o keshimashita.", "en": "I turned off the lights after leaving the room." }
+      ]
+    },
+    {
+      "id": "n5n-17",
+      "cat": "places",
+      "jp": "家",
+      "reading": "いえ",
+      "romaji": "ie",
+      "en": "House / Home",
+      "examples": [
+        { "jp": "今日は夕方六時に家へ帰ります。", "reading": "きょうはゆうがたろくじにいえへかえります。", "romaji": "Kyō wa yūgata rokuji ni ie e kaerimasu.", "en": "Today I will go home at six in the evening." },
+        { "jp": "友達の家は駅にとても近いです。", "reading": "ともだちのいえはえきにとてもちかいです。", "romaji": "Tomodachi no ie wa eki ni totemo chikai desu.", "en": "My friend's house is very close to the station." }
+      ]
+    },
+    {
+      "id": "n5n-18",
+      "cat": "places",
+      "jp": "出口",
+      "reading": "でぐち",
+      "romaji": "deguchi",
+      "en": "Exit",
+      "examples": [
+        { "jp": "西の出口を出るとすぐバス停があります。", "reading": "にしのでぐちをでるとすぐバスていがあります。", "romaji": "Nishi no deguchi o deru to sugu basutei ga arimasu.", "en": "Right outside the west exit, there is a bus stop." },
+        { "jp": "すみません、駅の出口はどちらですか。", "reading": "すみません、えきのでぐちはどちらですか。", "romaji": "Sumimasen, eki no deguchi wa dochira desu ka.", "en": "Excuse me, which way is the station exit?" }
+      ]
+    },
+    {
+      "id": "n5n-19",
+      "cat": "places",
+      "jp": "入口",
+      "reading": "いりぐち",
+      "romaji": "iriguchi",
+      "en": "Entrance",
+      "examples": [
+        { "jp": "デパートの入口で傘を借りました。", "reading": "デパートのいりぐちでかさをかりました。", "romaji": "Depāto no iriguchi de kasa o karimashita.", "en": "I borrowed an umbrella at the department store entrance." },
+        { "jp": "図書館の入口の前に自転車を止めないでください。", "reading": "としょかんのいりぐちのまえにじてんしゃをとめないでください。", "romaji": "Toshokan no iriguchi no mae ni jitensha o tomenaide kudasai.", "en": "Please do not park bicycles in front of the library entrance." }
+      ]
+    },
+    {
+      "id": "n5n-20",
+      "cat": "places",
+      "jp": "橋",
+      "reading": "はし",
+      "romaji": "hashi",
+      "en": "Bridge",
+      "examples": [
+        { "jp": "この古い橋を渡ると学校が見えます。", "reading": "このふるいはしをわたるとがっこうがみえます。", "romaji": "Kono furui hashi o wataru to gakkō ga miemasu.", "en": "When you cross this old bridge, you can see the school." },
+        { "jp": "川にかかる長い橋の上を歩きました。", "reading": "かわにかかるながいはしのうえをあるきました。", "romaji": "Kawa ni kakaru nagai hashi no ue o arukimashita.", "en": "I walked across the long bridge spanning the river." }
+      ]
+    },
+    {
+      "id": "n5n-21",
+      "cat": "body",
+      "jp": "頭",
+      "reading": "あたま",
+      "romaji": "atama",
+      "en": "Head",
+      "examples": [
+        { "jp": "昨日から少し頭が痛いです。", "reading": "きのうからすこしあたまがいたいです。", "romaji": "Kinō kara sukoshi atama ga itai desu.", "en": "My head has hurt a little since yesterday." },
+        { "jp": "寒い日は頭まで暖かい帽子をかぶります。", "reading": "さむいひはあたままであたたかいぼうしをかぶります。", "romaji": "Samui hi wa atama made atatakai bōshi o kaburimasu.", "en": "On cold days I wear a warm hat over my head." }
+      ]
+    },
+    {
+      "id": "n5n-22",
+      "cat": "body",
+      "jp": "目",
+      "reading": "め",
+      "romaji": "me",
+      "en": "Eye",
+      "examples": [
+        { "jp": "パソコンを長く見たので目が疲れました。", "reading": "パソコンをながくみたのでめがつかれました。", "romaji": "Pasokon o nagaku mita node me ga tsukaremashita.", "en": "My eyes got tired because I looked at the PC for a long time." },
+        { "jp": "この猫は大きくて丸い目をしています。", "reading": "このねこはおおきくてまるいめをしています。", "romaji": "Kono neko wa ōkikute marui me o shite imasu.", "en": "This cat has big round eyes." }
+      ]
+    },
+    {
+      "id": "n5n-23",
+      "cat": "body",
+      "jp": "耳",
+      "reading": "みみ",
+      "romaji": "mimi",
+      "en": "Ear",
+      "examples": [
+        { "jp": "うさぎは長い耳が特徴です。", "reading": "うさぎはながいみみがとくちょうです。", "romaji": "Usagi wa nagai mimi ga tokuchō desu.", "en": "Rabbits are characterized by their long ears." },
+        { "jp": "毎日日本語を聞いて耳を慣らします。", "reading": "まいにちにほんごをきいてみみをならします。", "romaji": "Mainichi nihongo o kiite mimi o narashimasu.", "en": "I train my ears by listening to Japanese every day." }
+      ]
+    },
+    {
+      "id": "n5n-24",
+      "cat": "body",
+      "jp": "口",
+      "reading": "くち",
+      "romaji": "kuchi",
+      "en": "Mouth",
+      "examples": [
+        { "jp": "歯医者さんで「口を開けてください」と言われました。", "reading": "はいしゃさんで「くちをあけてください」といわれました。", "romaji": "Haisha-san de \"kuchi o akete kudasai\" to iwaremashita.", "en": "At the dentist, I was told, \"Please open your mouth.\"" },
+        { "jp": "熱い飲み物ですから口を火傷しないでね。", "reading": "あついのみものですからくちをやけどしないでね。", "romaji": "Atsui nomimono desu kara kuchi o yakedo shinaide ne.", "en": "It's a hot drink, so don't burn your mouth." }
+      ]
+    },
+    {
+      "id": "n5n-25",
+      "cat": "body",
+      "jp": "手",
+      "reading": "て",
+      "romaji": "te",
+      "en": "Hand",
+      "examples": [
+        { "jp": "食事の前に石鹸で手を洗います。", "reading": "しょくじのまえにせっけんでてをあらいます。", "romaji": "Shokuji no mae ni sekken de te o araimasu.", "en": "I wash my hands with soap before meals." },
+        { "jp": "右の手に大きな荷物を持っています。", "reading": "みぎのてにおおきなにもつをもっています。", "romaji": "Migi no te ni ōkina nimotsu o motte imasu.", "en": "I am carrying heavy luggage in my right hand." }
+      ]
+    },
+    {
+      "id": "n5n-26",
+      "cat": "body",
+      "jp": "足",
+      "reading": "あし",
+      "romaji": "ashi",
+      "en": "Foot / Leg",
+      "examples": [
+        { "jp": "山をたくさん歩いたので足が痛いです。", "reading": "やまをたくさんあるいたのであしがいたいです。", "romaji": "Yama o takusan aruita node ashi ga itai desu.", "en": "My feet hurt because I walked a lot in the mountains." },
+        { "jp": "このテーブルは足が四本あります。", "reading": "このテーブルはあしがよんほんあります。", "romaji": "Kono tēburu wa ashi ga yonhon arimasu.", "en": "This table has four legs." }
+      ]
+    },
+    {
+      "id": "n5n-27",
+      "cat": "body",
+      "jp": "薬",
+      "reading": "くすり",
+      "romaji": "kusuri",
+      "en": "Medicine",
+      "examples": [
+        { "jp": "ご飯を食べたあとでこの薬を飲みます。", "reading": "ごはんをたべたあとでこのくすりをのみます。", "romaji": "Gohan o tabeta ato de kono kusuri o nomimasu.", "en": "I take this medicine after eating a meal." },
+        { "jp": "薬局で頭痛の薬を買いました。", "reading": "やっきょくでずつうのくすりをかいました。", "romaji": "Yakkyoku de zutsū no kusuri o kaimashita.", "en": "I bought headache medicine at the pharmacy." }
+      ]
+    },
+    {
+      "id": "n5n-28",
+      "cat": "body",
+      "jp": "病気",
+      "reading": "びょうき",
+      "romaji": "byōki",
+      "en": "Illness / Sickness",
+      "examples": [
+        { "jp": "友達が病気なので見舞いに行きました。", "reading": "ともだちがびょうきなのでみまいにいきました。", "romaji": "Tomodachi ga byōki na node mimai ni ikimashita.", "en": "Since my friend is sick, I went to visit them." },
+        { "jp": "よく寝て食べれば、病気になりにくいです。", "reading": "よくねてたべれば、びょうきになりにくいです。", "romaji": "Yoku nete tabereba, byōki ni narinikui desu.", "en": "If you sleep and eat well, you are less likely to get sick." }
+      ]
+    },
+    {
+      "id": "n5n-29",
+      "cat": "body",
+      "jp": "元気",
+      "reading": "げんき",
+      "romaji": "genki",
+      "en": "Healthy / Energetic / Well",
+      "examples": [
+        { "jp": "祖父は八十歳ですが毎日元気です。", "reading": "そふははちじゅっさいですがまいにちげんきです。", "romaji": "Sofu wa hachijussai desu ga mainichi genki desu.", "en": "My grandfather is eighty, yet energetic every day." },
+        { "jp": "お元気でまた会いましょう。", "reading": "おげんきでまたあいましょう。", "romaji": "Ogenki de mata aimashō.", "en": "Take care and let's meet again." }
+      ]
+    },
+    {
+      "id": "n5n-30",
+      "cat": "body",
+      "jp": "熱",
+      "reading": "ねつ",
+      "romaji": "netsu",
+      "en": "Fever / Heat",
+      "examples": [
+        { "jp": "朝から少し熱があるので家で休みます。", "reading": "あさからすこしねつがあるのでいえでやすみます。", "romaji": "Asa kara sukoshi netsu ga aru node ie de yasumimasu.", "en": "Since I have a slight fever since morning, I will rest at home." },
+        { "jp": "薬を飲んで寝たら熱が下がりました。", "reading": "くすりをのんでねたらねつがさがりました。", "romaji": "Kusuri o nonde netara netsu ga sagarimashita.", "en": "My fever went down after taking medicine and sleeping." }
+      ]
+    },
+    {
+      "id": "n5n-31",
+      "cat": "objects",
+      "jp": "本",
+      "reading": "ほん",
+      "romaji": "hon",
+      "en": "Book",
+      "examples": [
+        { "jp": "本屋で面白い日本の本を買いました。", "reading": "ほんやでおもしろいにほんのほんをかいました。", "romaji": "Hon'ya de omoshiroi nihon no hon o kaimashita.", "en": "I bought an interesting Japanese book at the bookstore." },
+        { "jp": "机の上に読みたい本が三冊あります。", "reading": "つくえのうえによみたいほんがさんさつあります。", "romaji": "Tsukue no ue ni yomitai hon ga sansatsu arimasu.", "en": "There are three books I want to read on my desk." }
+      ]
+    },
+    {
+      "id": "n5n-32",
+      "cat": "objects",
+      "jp": "時計",
+      "reading": "とけい",
+      "romaji": "tokei",
+      "en": "Clock / Watch",
+      "examples": [
+        { "jp": "父から大切な時計をもらいました。", "reading": "ちちからたいせつなとけいをもらいました。", "romaji": "Chichi kara taisetsu na tokei o moraimashita.", "en": "I received a treasured watch from my father." },
+        { "jp": "この部屋の壁の時計は五分進んでいます。", "reading": "このへやのかべのとけいはごふんすすんでいます。", "romaji": "Kono heya no kabe no tokei wa gofun susunde imasu.", "en": "The wall clock in this room is five minutes fast." }
+      ]
+    },
+    {
+      "id": "n5n-33",
+      "cat": "objects",
+      "jp": "傘",
+      "reading": "かさ",
+      "romaji": "kasa",
+      "en": "Umbrella",
+      "examples": [
+        { "jp": "雨が降りそうだから傘を持って行きます。", "reading": "あめがふりそうだからかさをもっていきます。", "romaji": "Ame ga furisō da kara kasa o motte ikimasu.", "en": "It looks like it might rain, so I will take an umbrella." },
+        { "jp": "電車の中に青い傘を忘れてしまいました。", "reading": "でんしゃのなかにあおいかさをわすれてしまいました。", "romaji": "Densha no naka ni aoi kasa o wasurete shimaimashita.", "en": "I accidentally left my blue umbrella on the train." }
+      ]
+    },
+    {
+      "id": "n5n-34",
+      "cat": "objects",
+      "jp": "鞄",
+      "reading": "かばん",
+      "romaji": "kaban",
+      "en": "Bag / Briefcase",
+      "examples": [
+        { "jp": "鞄の中にパソコンとノートが入っています。", "reading": "かばんのなかにパソコンとノートがはいっています。", "romaji": "Kaban no naka ni pasokon to nōto ga haitte imasu.", "en": "There is a laptop and notebook inside my bag." },
+        { "jp": "軽くて丈夫な新しい鞄を探しています。", "reading": "かるくてじょうぶなあたらしいかばんをさがしています。", "romaji": "Karukute jōbu na atarashii kaban o sagashite imasu.", "en": "I am looking for a light and sturdy new bag." }
+      ]
+    },
+    {
+      "id": "n5n-35",
+      "cat": "objects",
+      "jp": "靴",
+      "reading": "くつ",
+      "romaji": "kutsu",
+      "en": "Shoes",
+      "examples": [
+        { "jp": "日本の家に入るときは玄関で靴を脱ぎます。", "reading": "にほんのいえにはいるときはげんかんでくつをぬぎます。", "romaji": "Nihon no ie ni hairu toki wa genkan de kutsu o nugimasu.", "en": "When entering a Japanese home, you take off your shoes at the entryway." },
+        { "jp": "歩きやすい白い靴を買いたいです。", "reading": "あるきやすいしろいくつをかいたいです。", "romaji": "Arukiyasui shiroi kutsu o kaitai desu.", "en": "I want to buy comfortable white shoes for walking." }
+      ]
+    },
+    {
+      "id": "n5n-36",
+      "cat": "objects",
+      "jp": "鍵",
+      "reading": "かぎ",
+      "romaji": "kagi",
+      "en": "Key",
+      "examples": [
+        { "jp": "出かける前にドアの鍵を閉めました。", "reading": "でかけるまえにドアのかぎをしめました。", "romaji": "Dekakeru mae ni doa no kagi o shimemashita.", "en": "I locked the door key before going out." },
+        { "jp": "テーブルの上にあるのが家の鍵です。", "reading": "テーブルのうえにあるのがいえのかぎです。", "romaji": "Tēburu no ue ni aru no ga ie no kagi desu.", "en": "The one on the table is the house key." }
+      ]
+    },
+    {
+      "id": "n5n-37",
+      "cat": "objects",
+      "jp": "電話",
+      "reading": "でんわ",
+      "romaji": "denwa",
+      "en": "Telephone / Phone call",
+      "examples": [
+        { "jp": "仕事が終わったら母に電話をかけます。", "reading": "しごとがおわったらははにでんわをかけます。", "romaji": "Shigoto ga owattara haha ni denwa o kakemasu.", "en": "I will call my mother after work finishes." },
+        { "jp": "ホテルに電話してチェックインの時間を確認しました。", "reading": "ホテルにでんわしてチェックインのじかんをかくにんしました。", "romaji": "Hoteru ni denwa shite chekkuin no jikan o kakunin shimashita.", "en": "I called the hotel and confirmed the check-in time." }
+      ]
+    },
+    {
+      "id": "n5n-38",
+      "cat": "objects",
+      "jp": "眼鏡",
+      "reading": "めがね",
+      "romaji": "megane",
+      "en": "Glasses / Eyeglasses",
+      "examples": [
+        { "jp": "本を読むときだけ眼鏡をかけます。", "reading": "ほんをよむときだけめがねをかけます。", "romaji": "Hon o yomu toki dake megane o kakemasu.", "en": "I wear glasses only when reading books." },
+        { "jp": "眼鏡をどこに置いたか忘れてしまいました。", "reading": "めがねをどこにおいたかわすれてしまいました。", "romaji": "Megane o doko ni oita ka wasurete shimaimashita.", "en": "I forgot where I put my glasses." }
+      ]
+    },
+    {
+      "id": "n5n-39",
+      "cat": "objects",
+      "jp": "お金",
+      "reading": "おかね",
+      "romaji": "okane",
+      "en": "Money",
+      "examples": [
+        { "jp": "旅行のためにお金を貯めています。", "reading": "りょこうのためにおかねをためています。", "romaji": "Ryokō no tame ni okane o tamete imasu.", "en": "I am saving money for a trip." },
+        { "jp": "すみません、小さいお金がありません。", "reading": "すみません、ちいさいおかねがありません。", "romaji": "Sumimasen, chiisai okane ga arimasen.", "en": "Excuse me, I don't have small change." }
+      ]
+    },
+    {
+      "id": "n5n-40",
+      "cat": "objects",
+      "jp": "手紙",
+      "reading": "てがみ",
+      "romaji": "tegami",
+      "en": "Letter",
+      "examples": [
+        { "jp": "大阪にいる友達から長い手紙が届きました。", "reading": "おおさかにいるともだちからながいてがみがとどきました。", "romaji": "Ōsaka ni iru tomodachi kara nagai tegami ga todokimashita.", "en": "A long letter arrived from my friend in Osaka." },
+        { "jp": "日本語で手紙を書いてみたいです。", "reading": "にほんごでてがみをかいてみたいです。", "romaji": "Nihongo de tegami o kaite mitai desu.", "en": "I want to try writing a letter in Japanese." }
+      ]
+    }
+  ]
+}

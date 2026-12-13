@@ -1,0 +1,445 @@
+{
+  "id": "katakana-loanwords",
+  "title": "Katakana Words",
+  "titleJa": "カタカナ外来語",
+  "level": "N5",
+  "categories": {
+    "cafe": "Cafe & Dining (カフェ・食事)",
+    "tech_life": "Tech & Everyday (IT・生活)",
+    "outings": "Travel & Leisure (外出・趣味)"
+  },
+  "words": [
+    {
+      "id": "kt-1",
+      "cat": "cafe",
+      "jp": "パン",
+      "reading": "パン",
+      "romaji": "pan",
+      "en": "Bread",
+      "examples": [
+        { "jp": "朝は焼きたてのパンと牛乳を食べます。", "reading": "あさはやきたてのパンとぎゅうにゅうをたべます。", "romaji": "Asa wa yakitate no pan to gyūnyū o tabemasu.", "en": "In the morning I eat freshly baked bread with milk." },
+        { "jp": "駅前のパン屋で甘いパンを買いました。", "reading": "えきまえのパンやであまいパンをかいました。", "romaji": "Ekimae no pan'ya de amai pan o kaimashita.", "en": "I bought sweet bread at the bakery in front of the station." }
+      ]
+    },
+    {
+      "id": "kt-2",
+      "cat": "cafe",
+      "jp": "ケーキ",
+      "reading": "ケーキ",
+      "romaji": "kēki",
+      "en": "Cake",
+      "examples": [
+        { "jp": "誕生日にいちごのケーキを作りました。", "reading": "たんじょうびにいちごのケーキをつくりました。", "romaji": "Tanjōbi ni ichigo no kēki o tsukurimashita.", "en": "I made a strawberry cake for a birthday." },
+        { "jp": "カフェでコーヒーと一緒にケーキを食べました。", "reading": "カフェでコーヒーといっしょにケーキをたべました。", "romaji": "Kafe de kōhī to issho ni kēki o tabemashita.", "en": "I ate cake with coffee at a cafe." }
+      ]
+    },
+    {
+      "id": "kt-3",
+      "cat": "cafe",
+      "jp": "ラーメン",
+      "reading": "ラーメン",
+      "romaji": "rāmen",
+      "en": "Ramen",
+      "examples": [
+        { "jp": "寒い日は熱いラーメンが食べたくなります。", "reading": "さむいひはあついラーメンがたべたくなります。", "romaji": "Samui hi wa atsui rāmen ga tabetaku narimasu.", "en": "On cold days I crave hot ramen." },
+        { "jp": "会社の近くに人気のラーメン店があります。", "reading": "かいしゃのちかくににんきのラーメンてんがあります。", "romaji": "Kaisha no chikaku ni ninki no rāmenten ga arimasu.", "en": "There is a popular ramen shop near my office." }
+      ]
+    },
+    {
+      "id": "kt-4",
+      "cat": "cafe",
+      "jp": "サラダ",
+      "reading": "サラダ",
+      "romaji": "sarada",
+      "en": "Salad",
+      "examples": [
+        { "jp": "昼ご飯に新鮮な野菜サラダを食べました。", "reading": "ひるごはんにしんせんなやさいサラダをたべました。", "romaji": "Hirugohan ni shinsen na yasai sarada o tabemashita.", "en": "I ate a fresh vegetable salad for lunch." },
+        { "jp": "毎晩、夕食の前にサラダを作ります。", "reading": "まいばん、ゆうしょくのまえにサラダをつくります。", "romaji": "Maiban, yūshoku no mae ni sarada o tsukurimasu.", "en": "Every evening I make a salad before dinner." }
+      ]
+    },
+    {
+      "id": "kt-5",
+      "cat": "cafe",
+      "jp": "ジュース",
+      "reading": "ジュース",
+      "romaji": "jūsu",
+      "en": "Juice",
+      "examples": [
+        { "jp": "冷蔵庫に冷たいオレンジジュースがあります。", "reading": "れいぞうこにつめたいオレンジジュースがあります。", "romaji": "Reizōko ni tsumetai orenji jūsu ga arimasu.", "en": "There is cold orange juice in the refrigerator." },
+        { "jp": "自動販売機でりんごジュースを買いました。", "reading": "じどうはんばいきでりんごジュースをかいました。", "romaji": "Jidō hanbaiki de ringo jūsu o kaimashita.", "en": "I bought apple juice from a vending machine." }
+      ]
+    },
+    {
+      "id": "kt-6",
+      "cat": "cafe",
+      "jp": "ビール",
+      "reading": "ビール",
+      "romaji": "bīru",
+      "en": "Beer",
+      "examples": [
+        { "jp": "仕事のあとに飲むビールは美味しいです。", "reading": "しごとのあとにのむビールはおいしいです。", "romaji": "Shigoto no ato ni nomu bīru wa oishii desu.", "en": "Beer drunk after work tastes delicious." },
+        { "jp": "乾杯のためにビールを二本注文しました。", "reading": "かんぱいのためにビールをにほんちゅうもんしました。", "romaji": "Kanpai no tame ni bīru o nihon chūmon shimashita.", "en": "We ordered two bottles of beer for a toast." }
+      ]
+    },
+    {
+      "id": "kt-7",
+      "cat": "cafe",
+      "jp": "アイス",
+      "reading": "アイス",
+      "romaji": "aisu",
+      "en": "Ice cream",
+      "examples": [
+        { "jp": "暑い夏の午後に冷たいアイスを食べました。", "reading": "あついなつのごごにつめたいアイスをたべました。", "romaji": "Atsui natsu no gogo ni tsumetai aisu o tabemashita.", "en": "I ate cold ice cream on a hot summer afternoon." },
+        { "jp": "私は抹茶のアイスが一番好きです。", "reading": "わたしはまっちゃのアイスがいちばんすきです。", "romaji": "Watashi wa matcha no aisu ga ichiban suki desu.", "en": "I like matcha ice cream the most." }
+      ]
+    },
+    {
+      "id": "kt-8",
+      "cat": "cafe",
+      "jp": "メニュー",
+      "reading": "メニュー",
+      "romaji": "menyū",
+      "en": "Menu",
+      "examples": [
+        { "jp": "すみません、英語のメニューはありますか。", "reading": "すみません、えいごのメニューはありますか。", "romaji": "Sumimasen, eigo no menyū wa arimasu ka.", "en": "Excuse me, do you have an English menu?" },
+        { "jp": "メニューを見ながら何を食べるか決めました。", "reading": "メニューをみながらなにをたべるかきめました。", "romaji": "Menyū o minagara nani o taberu ka kimemashita.", "en": "I decided what to eat while looking at the menu." }
+      ]
+    },
+    {
+      "id": "kt-9",
+      "cat": "cafe",
+      "jp": "レストラン",
+      "reading": "レストラン",
+      "romaji": "resutoran",
+      "en": "Restaurant",
+      "examples": [
+        { "jp": "金曜日の夜に新しいレストランを予約しました。", "reading": "きんようびのよるにあたらしいレストランをよやくしました。", "romaji": "Kin'yōbi no yoru ni atarashii resutoran o yoyaku shimashita.", "en": "I reserved a new restaurant for Friday night." },
+        { "jp": "そのレストランは駅から近くて便利です。", "reading": "そのレストランはえきからちかくてべんりです。", "romaji": "Sono resutoran wa eki kara chikakute benri desu.", "en": "That restaurant is close to the station and convenient." }
+      ]
+    },
+    {
+      "id": "kt-10",
+      "cat": "cafe",
+      "jp": "スプーン",
+      "reading": "スプーン",
+      "romaji": "supūn",
+      "en": "Spoon",
+      "examples": [
+        { "jp": "スープはスプーンを使って飲みます。", "reading": "スープはスプーンをつかってのみます。", "romaji": "Sūpu wa supūn o tsukatte nomimasu.", "en": "You eat soup using a spoon." },
+        { "jp": "すみません、スプーンを一ついただけますか。", "reading": "すみません、スプーンをひとついただけますか。", "romaji": "Sumimasen, supūn o hitotsu itadakemasu ka.", "en": "Excuse me, could I have one spoon?" }
+      ]
+    },
+    {
+      "id": "kt-11",
+      "cat": "cafe",
+      "jp": "フォーク",
+      "reading": "フォーク",
+      "romaji": "fōku",
+      "en": "Fork",
+      "examples": [
+        { "jp": "ケーキを食べるのに小さいフォークを使います。", "reading": "ケーキをたべるのにちいさいフォークをつかいます。", "romaji": "Kēki o taberu no ni chiisai fōku o tsukaimasu.", "en": "I use a small fork to eat cake." },
+        { "jp": "ナイフとフォークをテーブルに並べました。", "reading": "ナイフとフォークをテーブルにならべました。", "romaji": "Naifu to fōku o tēburu ni narabemashita.", "en": "I arranged the knife and fork on the table." }
+      ]
+    },
+    {
+      "id": "kt-12",
+      "cat": "cafe",
+      "jp": "チーズ",
+      "reading": "チーズ",
+      "romaji": "chīzu",
+      "en": "Cheese",
+      "examples": [
+        { "jp": "パンの上にチーズをのせて焼きました。", "reading": "パンのうえにチーズをのせてやきました。", "romaji": "Pan no ue ni chīzu o nosete yakimashita.", "en": "I put cheese on bread and toasted it." },
+        { "jp": "このサラダにはチーズがたくさん入っています。", "reading": "このサラダにはチーズがたくさんはいっています。", "romaji": "Kono sarada ni wa chīzu ga takusan haitte imasu.", "en": "There is a lot of cheese in this salad." }
+      ]
+    },
+    {
+      "id": "kt-13",
+      "cat": "tech_life",
+      "jp": "パソコン",
+      "reading": "パソコン",
+      "romaji": "pasokon",
+      "en": "Personal computer / Laptop",
+      "examples": [
+        { "jp": "仕事では毎日パソコンを使っています。", "reading": "しごとではまいにちパソコンをつかっています。", "romaji": "Shigoto de wa mainichi pasokon o tsukatte imasu.", "en": "I use a computer every day at work." },
+        { "jp": "軽くて持ち運びしやすいパソコンを買いました。", "reading": "かるくてもちはこびしやすいパソコンをかいました。", "romaji": "Karukute mochihakobi shiyasui pasokon o kaimashita.", "en": "I bought a light laptop that is easy to carry." }
+      ]
+    },
+    {
+      "id": "kt-14",
+      "cat": "tech_life",
+      "jp": "スマホ",
+      "reading": "スマホ",
+      "romaji": "sumaho",
+      "en": "Smartphone",
+      "examples": [
+        { "jp": "スマホの地図を見ながら駅まで歩きました。", "reading": "スマホのちずをみながらえきまであるきました。", "romaji": "Sumaho no chizu o minagara eki made arukimashita.", "en": "I walked to the station while looking at the map on my smartphone." },
+        { "jp": "寝る前にスマホを見すぎないようにしています。", "reading": "ねるまえにスマホをみすぎないようにしています。", "romaji": "Neru mae ni sumaho o misuginai yō ni shite imasu.", "en": "I try not to look at my smartphone too much before bed." }
+      ]
+    },
+    {
+      "id": "kt-15",
+      "cat": "tech_life",
+      "jp": "テレビ",
+      "reading": "テレビ",
+      "romaji": "terebi",
+      "en": "Television / TV",
+      "examples": [
+        { "jp": "毎朝ご飯を食べながらテレビのニュースを見ます。", "reading": "まいあさごはんをたべながらテレビのニュースをみます。", "romaji": "Maiasa gohan o tabenagara terebi no nyūsu o mimasu.", "en": "Every morning I watch the TV news while eating breakfast." },
+        { "jp": "昨日は面白くてテレビを遅くまで見ました。", "reading": "きのうはおもしろくてテレビをおそくまでみました。", "romaji": "Kinō wa omoshirokute terebi o osoku made mimashita.", "en": "Yesterday it was interesting so I watched TV until late." }
+      ]
+    },
+    {
+      "id": "kt-16",
+      "cat": "tech_life",
+      "jp": "カメラ",
+      "reading": "カメラ",
+      "romaji": "kamera",
+      "en": "Camera",
+      "examples": [
+        { "jp": "旅行に行くときは必ずカメラを持って行きます。", "reading": "りょこうにいくときはかならずカメラをもっていきます。", "romaji": "Ryokō ni iku toki wa kanarazu kamera o motte ikimasu.", "en": "Whenever I go on a trip, I always bring my camera." },
+        { "jp": "新しいカメラで桜の写真をたくさん撮りました。", "reading": "あたらしいカメラでさくらのしゃしんをたくさんとりました。", "romaji": "Atarashii kamera de sakura no shashin o takusan torimashita.", "en": "I took lots of photos of cherry blossoms with my new camera." }
+      ]
+    },
+    {
+      "id": "kt-17",
+      "cat": "tech_life",
+      "jp": "インターネット",
+      "reading": "インターネット",
+      "romaji": "intānetto",
+      "en": "Internet",
+      "examples": [
+        { "jp": "インターネットで電車の時間を調べました。", "reading": "インターネットででんしゃのじかんをしらべました。", "romaji": "Intānetto de densha no jikan o shirabemashita.", "en": "I looked up train times on the internet." },
+        { "jp": "このホテルは無料でインターネットが使えます。", "reading": "このホテルはむりょうでインターネットがつかえます。", "romaji": "Kono hoteru wa muryō de intānetto ga tsukaemasu.", "en": "You can use the internet for free at this hotel." }
+      ]
+    },
+    {
+      "id": "kt-18",
+      "cat": "tech_life",
+      "jp": "メール",
+      "reading": "メール",
+      "romaji": "mēru",
+      "en": "Email / Message",
+      "examples": [
+        { "jp": "先生に質問のメールを送りました。", "reading": "せんせいにしつもんのメールをおくりました。", "romaji": "Sensei ni shitsumon no mēru o okurimashita.", "en": "I sent an email with a question to my teacher." },
+        { "jp": "朝会社に着いたらまずメールを確認します。", "reading": "あさかいしゃについたらまずメールをかくにんします。", "romaji": "Asa kaisha ni tsuitara mazu mēru o kakunin shimasu.", "en": "When I arrive at the office in the morning, I check my emails first." }
+      ]
+    },
+    {
+      "id": "kt-19",
+      "cat": "tech_life",
+      "jp": "ゲーム",
+      "reading": "ゲーム",
+      "romaji": "gēmu",
+      "en": "Game / Video game",
+      "examples": [
+        { "jp": "週末に友達と家でゲームをして遊びました。", "reading": "しゅうまつにともだちといえでゲームをしてあそびました。", "romaji": "Shūmatsu ni tomodachi to ie de gēmu o shite asobimashita.", "en": "I played video games at home with friends on the weekend." },
+        { "jp": "日本語の勉強にもなるゲームを探しています。", "reading": "にほんごのべんきょうにもなるゲームをさがしています。", "romaji": "Nihongo no benkyō ni mo naru gēmu o sagashite imasu.", "en": "I am looking for a game that also helps me study Japanese." }
+      ]
+    },
+    {
+      "id": "kt-20",
+      "cat": "tech_life",
+      "jp": "ノート",
+      "reading": "ノート",
+      "romaji": "nōto",
+      "en": "Notebook",
+      "examples": [
+        { "jp": "授業で習ったことをノートに書きました。", "reading": "じゅぎょうでならったことをノートにかきました。", "romaji": "Jugyō de naratta koto o nōto ni kakimashita.", "en": "I wrote what I learned in class in my notebook." },
+        { "jp": "新しい漢字を覚えるためのノートを買いました。", "reading": "あたらしいかんじをおぼえるためのノートをかいました。", "romaji": "Atarashii kanji o oboeru tame no nōto o kaimashita.", "en": "I bought a notebook for memorizing new kanji." }
+      ]
+    },
+    {
+      "id": "kt-21",
+      "cat": "tech_life",
+      "jp": "ペン",
+      "reading": "ペン",
+      "romaji": "pen",
+      "en": "Pen",
+      "examples": [
+        { "jp": "すみません、青いペンを貸してください。", "reading": "すみません、あおいペンをかしてください。", "romaji": "Sumimasen, aoi pen o kashite kudasai.", "en": "Excuse me, please lend me a blue pen." },
+        { "jp": "このペンはとても書きやすいです。", "reading": "このペンはとてもかきやすいです。", "romaji": "Kono pen wa totemo kakiyasui desu.", "en": "This pen is very easy to write with." }
+      ]
+    },
+    {
+      "id": "kt-22",
+      "cat": "tech_life",
+      "jp": "ドア",
+      "reading": "ドア",
+      "romaji": "doa",
+      "en": "Door",
+      "examples": [
+        { "jp": "部屋が暑いのでドアを開けてもいいですか。", "reading": "へやがあついのでドアをあけてもいいですか。", "romaji": "Heya ga atsui node doa o akete mo ii desu ka.", "en": "The room is hot, so may I open the door?" },
+        { "jp": "出るときはドアを静かに閉めてください。", "reading": "でるときはドアをしずかにしめてください。", "romaji": "Deru toki wa doa o shizuka ni shimete kudasai.", "en": "Please close the door quietly when you leave." }
+      ]
+    },
+    {
+      "id": "kt-23",
+      "cat": "tech_life",
+      "jp": "テーブル",
+      "reading": "テーブル",
+      "romaji": "tēburu",
+      "en": "Table",
+      "examples": [
+        { "jp": "テーブルの上に花と紅茶があります。", "reading": "テーブルのうえにはなとこうちゃがあります。", "romaji": "Tēburu no ue ni hana to kōcha ga arimasu.", "en": "There are flowers and black tea on the table." },
+        { "jp": "窓のそばのテーブルに座りましょう。", "reading": "まどのそばのテーブルにすわりましょう。", "romaji": "Mado no soba no tēburu ni suwarimashō.", "en": "Let's sit at the table by the window." }
+      ]
+    },
+    {
+      "id": "kt-24",
+      "cat": "tech_life",
+      "jp": "ベッド",
+      "reading": "ベッド",
+      "romaji": "beddo",
+      "en": "Bed",
+      "examples": [
+        { "jp": "このホテルのベッドはとても広くて寝やすいです。", "reading": "このホテルのベッドはとてもひろくてねやすいです。", "romaji": "Kono hoteru no beddo wa totemo hirokute neyasui desu.", "en": "The bed at this hotel is very wide and comfortable to sleep in." },
+        { "jp": "部屋の隅に小さいベッドを置きました。", "reading": "へやのすみにちいさいベッドをおきました。", "romaji": "Heya no sumi ni chiisai beddo o okimashita.", "en": "I placed a small bed in the corner of the room." }
+      ]
+    },
+    {
+      "id": "kt-25",
+      "cat": "outings",
+      "jp": "バス",
+      "reading": "バス",
+      "romaji": "basu",
+      "en": "Bus",
+      "examples": [
+        { "jp": "駅から大学までバスで十五分かかります。", "reading": "えきからだいがくまでバスでじゅうごふんかかります。", "romaji": "Eki kara daigaku made basu de jūgofun kakarimasu.", "en": "It takes fifteen minutes by bus from the station to the university." },
+        { "jp": "空港行きのバスは二番乗り場から出ます。", "reading": "くうこうゆきのバスはにばんのりばからでます。", "romaji": "Kūkō-yuki no basu wa niban noriba kara demasu.", "en": "The bus bound for the airport departs from platform two." }
+      ]
+    },
+    {
+      "id": "kt-26",
+      "cat": "outings",
+      "jp": "タクシー",
+      "reading": "タクシー",
+      "romaji": "takushī",
+      "en": "Taxi",
+      "examples": [
+        { "jp": "荷物が多いので駅までタクシーに乗りました。", "reading": "にもつがおおいのでえきまでタクシーにのりました。", "romaji": "Nimotsu ga ōi node eki made takushī ni norimashita.", "en": "Since I had a lot of luggage, I took a taxi to the station." },
+        { "jp": "終電がなかったのでタクシーで帰りました。", "reading": "しゅうでんがなかったのでタクシーでかえりました。", "romaji": "Shūden ga nakatta node takushī de kaerimashita.", "en": "Since there was no last train, I went home by taxi." }
+      ]
+    },
+    {
+      "id": "kt-27",
+      "cat": "outings",
+      "jp": "エレベーター",
+      "reading": "エレベーター",
+      "romaji": "erebētā",
+      "en": "Elevator",
+      "examples": [
+        { "jp": "五階まではエレベーターで行きます。", "reading": "ごかいまではエレベーターでいきます。", "romaji": "Gokai made wa erebētā de ikimasu.", "en": "I will take the elevator up to the fifth floor." },
+        { "jp": "重い荷物を運ぶのでエレベーターを待ちました。", "reading": "おもいにもつをはこぶのでエレベーターをまちました。", "romaji": "Omoi nimotsu o hakobu node erebētā o machimashita.", "en": "I waited for the elevator because I am carrying heavy luggage." }
+      ]
+    },
+    {
+      "id": "kt-28",
+      "cat": "outings",
+      "jp": "デパート",
+      "reading": "デパート",
+      "romaji": "depāto",
+      "en": "Department store",
+      "examples": [
+        { "jp": "週末に駅前のデパートでコートを買いました。", "reading": "しゅうまつにえきまえのデパートでコートをかいました。", "romaji": "Shūmatsu ni ekimae no depāto de kōto o kaimashita.", "en": "I bought a coat at the department store in front of the station on the weekend." },
+        { "jp": "デパートの地下で美味しそうなお菓子を見ました。", "reading": "デパートのちかでおいしそうなおかしをみました。", "romaji": "Depāto no chika de oishisō na okashi o mimashita.", "en": "I saw delicious-looking sweets in the department store basement." }
+      ]
+    },
+    {
+      "id": "kt-29",
+      "cat": "outings",
+      "jp": "スーパー",
+      "reading": "スーパー",
+      "romaji": "sūpā",
+      "en": "Supermarket",
+      "examples": [
+        { "jp": "仕事帰りにスーパーで晩ご飯の材料を買います。", "reading": "しごとがえりにスーパーでばんごはんのざいりょうをかいます。", "romaji": "Shigotogaeri ni sūpā de bangohan no zairyō o kaimasu.", "en": "On the way home from work I buy dinner ingredients at the supermarket." },
+        { "jp": "このスーパーは夜十時まで営業しています。", "reading": "このスーパーはよるじゅうじまでえいぎょうしています。", "romaji": "Kono sūpā wa yoru jūji made eigyō shite imasu.", "en": "This supermarket is open until ten at night." }
+      ]
+    },
+    {
+      "id": "kt-30",
+      "cat": "outings",
+      "jp": "コンビニ",
+      "reading": "コンビニ",
+      "romaji": "konbini",
+      "en": "Convenience store",
+      "examples": [
+        { "jp": "家のすぐ近くにコンビニがあって便利です。", "reading": "いえのすぐちかくにコンビニがあってべんりです。", "romaji": "Ie no sugu chikaku ni konbini ga atte benri desu.", "en": "Having a convenience store right near my house is convenient." },
+        { "jp": "朝コンビニでおにぎりとコーヒーを買いました。", "reading": "あさコンビニでおにぎりとコーヒーをかいました。", "romaji": "Asa konbini de onigiri to kōhī o kaimashita.", "en": "In the morning I bought a rice ball and coffee at a convenience store." }
+      ]
+    },
+    {
+      "id": "kt-31",
+      "cat": "outings",
+      "jp": "スポーツ",
+      "reading": "スポーツ",
+      "romaji": "supōtsu",
+      "en": "Sports",
+      "examples": [
+        { "jp": "どんなスポーツをするのが好きですか。", "reading": "どんなスポーツをするのがすきですか。", "romaji": "Donna supōtsu o suru no ga suki desu ka.", "en": "What kind of sports do you like playing?" },
+        { "jp": "週末はテレビでスポーツの試合を見ます。", "reading": "しゅうまつはテレビでスポーツのしあいをみます。", "romaji": "Shūmatsu wa terebi de supōtsu no shiai o mimasu.", "en": "On weekends I watch sports matches on TV." }
+      ]
+    },
+    {
+      "id": "kt-32",
+      "cat": "outings",
+      "jp": "ピアノ",
+      "reading": "ピアノ",
+      "romaji": "piano",
+      "en": "Piano",
+      "examples": [
+        { "jp": "妹は子供のころからピアノを習っています。", "reading": "いもうとはこどものころからピアノをならっています。", "romaji": "Imōto wa kodomo no koro kara piano o naratte imasu.", "en": "My younger sister has been taking piano lessons since childhood." },
+        { "jp": "隣の部屋から綺麗なピアノの音が聞こえます。", "reading": "となりのへやからきれいなピアノのおとがきこえます。", "romaji": "Tonari no heya kara kirei na piano no oto ga kikoemasu.", "en": "I can hear the lovely sound of a piano from the next room." }
+      ]
+    },
+    {
+      "id": "kt-33",
+      "cat": "outings",
+      "jp": "ギター",
+      "reading": "ギター",
+      "romaji": "gitā",
+      "en": "Guitar",
+      "examples": [
+        { "jp": "休みの日に部屋でギターを練習しています。", "reading": "やすみのひにへやでギターをれんしゅうしています。", "romaji": "Yasumi no hi ni heya de gitā o renshū shite imasu.", "en": "On my days off I practice guitar in my room." },
+        { "jp": "友達はギターを弾きながら歌を歌います。", "reading": "ともだちはギターをひきながらうたをうたいます。", "romaji": "Tomodachi wa gitā o hikinagara uta o utaimasu.", "en": "My friend sings songs while playing the guitar." }
+      ]
+    },
+    {
+      "id": "kt-34",
+      "cat": "outings",
+      "jp": "テニス",
+      "reading": "テニス",
+      "romaji": "tenisu",
+      "en": "Tennis",
+      "examples": [
+        { "jp": "毎週日曜日に公園でテニスをします。", "reading": "まいしゅうにちようびにこうえんでテニスをします。", "romaji": "Maishū nichiyōbi ni kōen de tenisu o shimasu.", "en": "Every Sunday I play tennis in the park." },
+        { "jp": "大学のテニスクラブに入りました。", "reading": "だいがくのテニスクラブにはいりました。", "romaji": "Daigaku no tenisu kurabu ni hairimashita.", "en": "I joined the university tennis club." }
+      ]
+    },
+    {
+      "id": "kt-35",
+      "cat": "outings",
+      "jp": "パーティー",
+      "reading": "パーティー",
+      "romaji": "pātī",
+      "en": "Party",
+      "examples": [
+        { "jp": "来週の土曜日、友達の家でパーティーがあります。", "reading": "らいしゅうのどようび、ともだちのいえでパーティーがあります。", "romaji": "Raishū no doyōbi, tomodachi no ie de pātī ga arimasu.", "en": "Next Saturday there is a party at my friend's house." },
+        { "jp": "クリスマスのパーティーにケーキを持って行きます。", "reading": "クリスマスのパーティーにケーキをもっていきます。", "romaji": "Kurisumasu no pātī ni kēki o motte ikimasu.", "en": "I will bring a cake to the Christmas party." }
+      ]
+    },
+    {
+      "id": "kt-36",
+      "cat": "outings",
+      "jp": "プレゼント",
+      "reading": "プレゼント",
+      "romaji": "purezento",
+      "en": "Present / Gift",
+      "examples": [
+        { "jp": "姉の誕生日に時計をプレゼントしました。", "reading": "あねのたんじょうびにとけいをプレゼントしました。", "romaji": "Ane no tanjōbi ni tokei o purezento shimashita.", "en": "I gave my older sister a watch as a birthday present." },
+        { "jp": "日本旅行のお土産に素敵なプレゼントをもらいました。", "reading": "にほんりょこうのおみやげにすてきなプレゼントをもらいました。", "romaji": "Nihon ryokō no omiyage ni suteki na purezento o moraimashita.", "en": "I received a wonderful gift as a souvenir from a Japan trip." }
+      ]
+    }
+  ]
+}

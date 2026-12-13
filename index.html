@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nihongo Studio — Interactive Japanese Learning Web App</title>
   <meta name="description" content="Learn Japanese interactively with Hiragana and Katakana charts, audio pronunciation, spaced-repetition flashcards, quizzes, N5 grammar notes, and a kana drawing pad." />
-  <link rel="stylesheet" href="styles.css?v=20261213-script2" />
+  <link rel="stylesheet" href="styles.css?v=20261213-packs" />
 </head>
 <body>
   <div class="app-shell">
@@ -113,7 +113,10 @@
                 <p id="insp-mnemonic" class="detail-text">An apple with a stem and leaf. / 茎と葉がついたリンゴの形。</p>
               </div>
               <div>
-                <span class="detail-label">Example Words (単語例)</span>
+                <div class="detail-label-row">
+                  <span id="insp-examples-label" class="detail-label">Example Words (単語例)</span>
+                  <button id="btn-insp-shuffle-examples" type="button" class="btn-outline btn-xs hidden">More Examples (別の例)</button>
+                </div>
                 <div id="insp-examples" class="example-list">
                   <div class="example-box">
                     <div>
@@ -158,6 +161,21 @@
 
       <!-- SECTION 2: FLASHCARDS -->
       <section id="panel-flashcards" class="tab-panel hidden">
+        <div class="card pack-bar-card">
+          <div class="pack-bar-header">
+            <div>
+              <span class="detail-label">Vocabulary Packs — toggle to load (単語パック・複数選択可)</span>
+              <span id="pack-bar-summary" class="helper-text mono-counter"></span>
+            </div>
+            <div class="control-inline">
+              <button id="btn-import-pack" type="button" class="btn-outline btn-xs">Import JSON (JSON読込)</button>
+              <input id="input-import-pack" type="file" accept=".json,application/json" class="hidden" />
+            </div>
+          </div>
+          <div id="pack-chips" class="pack-chips" role="group" aria-label="Toggle vocabulary packs"></div>
+          <p id="pack-status-msg" class="helper-text pack-status-msg hidden"></p>
+        </div>
+
         <div class="toolbar">
           <div class="control-inline">
             <label for="fc-category" class="helper-text">Deck (デッキ):</label>
@@ -201,8 +219,11 @@
                   <div id="fc-romaji" class="fc-romaji">arigatō</div>
                   <div class="example-sentence-box fc-front-example">
                     <div class="example-box-header">
-                      <span class="detail-label">Example Sentence (例文)</span>
-                      <button id="btn-fc-speak-example-front" type="button" class="btn-outline btn-xs">Say Example (例文を聞く)</button>
+                      <span id="fc-front-example-label" class="detail-label">Example Sentence (例文)</span>
+                      <div class="example-box-actions">
+                        <button id="btn-fc-next-example-front" type="button" class="btn-outline btn-xs hidden">Another (別の例文)</button>
+                        <button id="btn-fc-speak-example-front" type="button" class="btn-outline btn-xs">Say Example (例文を聞く)</button>
+                      </div>
                     </div>
                     <div id="fc-front-example-jp" class="example-jp">先生、おはようございます。</div>
                     <div id="fc-front-example-reading" class="example-reading">せんせい、おはようございます。</div>
@@ -222,7 +243,8 @@
                   <div id="fc-meaning" class="fc-meaning">Thank you</div>
                   <div class="example-sentence-box">
                     <div class="example-box-header">
-                      <span class="detail-label">Example Sentence (例文)</span>
+                      <span id="fc-back-example-label" class="detail-label">Example Sentence (例文)</span>
+                      <button id="btn-fc-next-example-back" type="button" class="btn-outline btn-xs hidden">Another (別の例文)</button>
                     </div>
                     <div id="fc-example-jp" class="example-jp">先生、おはようございます。</div>
                     <div id="fc-example-reading" class="example-reading">せんせい、おはようございます。</div>
@@ -350,7 +372,7 @@
 
   </div>
 
-  <script src="data.js?v=20261213-script2"></script>
-  <script src="app.js?v=20261213-script2"></script>
+  <script src="data.js?v=20261213-packs"></script>
+  <script src="app.js?v=20261213-packs"></script>
 </body>
 </html>

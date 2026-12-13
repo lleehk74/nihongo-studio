@@ -1,0 +1,493 @@
+{
+  "id": "n4-essential",
+  "title": "JLPT N4 Essentials",
+  "titleJa": "JLPT N4 必須単語",
+  "level": "N4",
+  "categories": {
+    "n4_verbs": "N4 Verbs (N4 動詞)",
+    "n4_adjectives": "N4 Adjectives (N4 形容詞)",
+    "n4_nouns": "N4 Concepts & Culture (N4 名詞・文化)"
+  },
+  "words": [
+    {
+      "id": "n4-1",
+      "cat": "n4_verbs",
+      "jp": "調べる",
+      "reading": "しらべる",
+      "romaji": "shiraberu",
+      "en": "To look up / investigate",
+      "examples": [
+        { "jp": "分からない言葉の意味を辞書で調べます。", "reading": "わからないことばのいみをじしょでしらべます。", "romaji": "Wakaranai kotoba no imi o jisho de shirabemasu.", "en": "I look up the meaning of unknown words in a dictionary." },
+        { "jp": "旅行の前に新幹線の時刻を調べました。", "reading": "りょこうのまえにしんかんせんのじこくをしらべました。", "romaji": "Ryokō no mae ni shinkansen no jikoku o shirabemashita.", "en": "I checked the bullet train schedule before the trip." }
+      ]
+    },
+    {
+      "id": "n4-2",
+      "cat": "n4_verbs",
+      "jp": "届ける",
+      "reading": "とどける",
+      "romaji": "todokeru",
+      "en": "To deliver / send",
+      "examples": [
+        { "jp": "忘れ物を先生の部屋まで届けました。", "reading": "わすれものをせんせいのへやまでとどけました。", "romaji": "Wasuremono o sensei no heya made todokemashita.", "en": "I delivered the forgotten item to the teacher's room." },
+        { "jp": "明日の午前中に荷物を届けてもらえますか。", "reading": "あしたのごぜんちゅうににもつをとどけてもらえますか。", "romaji": "Ashita no gozenchū ni nimotsu o todokete moraemasu ka.", "en": "Could you have the package delivered tomorrow morning?" }
+      ]
+    },
+    {
+      "id": "n4-3",
+      "cat": "n4_verbs",
+      "jp": "続ける",
+      "reading": "つづける",
+      "romaji": "tsuzukeru",
+      "en": "To continue",
+      "examples": [
+        { "jp": "毎日少しずつ日本語の勉強を続けます。", "reading": "まいにちすこしずつにほんごのべんきょうをつづけます。", "romaji": "Mainichi sukoshizutsu nihongo no benkyō o tsuzukemasu.", "en": "I continue studying Japanese a little bit every day." },
+        { "jp": "疲れても最後まで走り続けました。", "reading": "つかれてもさいごまではしりつづけました。", "romaji": "Tsukarete mo saigo made hashiritsuzukemashita.", "en": "Even though I was tired, I kept running until the end." }
+      ]
+    },
+    {
+      "id": "n4-4",
+      "cat": "n4_verbs",
+      "jp": "決める",
+      "reading": "きめる",
+      "romaji": "kimeru",
+      "en": "To decide",
+      "examples": [
+        { "jp": "次の休みにどこへ行くか決めましたか。", "reading": "つぎのやすみにどこへいくかきめましたか。", "romaji": "Tsugi no yasumi ni doko e iku ka kimemashita ka.", "en": "Have you decided where to go on the next holiday?" },
+        { "jp": "みんなで相談して来週の予定を決めました。", "reading": "みんなでそうだんしてらいしゅうのよていをきめました。", "romaji": "Minna de sōdan shite raishū no yotei o kimemashita.", "en": "We discussed together and decided next week's schedule." }
+      ]
+    },
+    {
+      "id": "n4-5",
+      "cat": "n4_verbs",
+      "jp": "選ぶ",
+      "reading": "えらぶ",
+      "romaji": "erabu",
+      "en": "To choose / select",
+      "examples": [
+        { "jp": "たくさんのメニューから好きな料理を選びます。", "reading": "たくさんのメニューからすきなりょうりをえらびます。", "romaji": "Takusan no menyū kara suki na ryōri o erabimasu.", "en": "I choose my favorite dish from the large menu." },
+        { "jp": "母の日のプレゼントをデパートで選びました。", "reading": "ははのひのプレゼントをデパートでえらびました。", "romaji": "Haha no hi no purezento o depāto de erabimashita.", "en": "I chose a Mother's Day gift at the department store." }
+      ]
+    },
+    {
+      "id": "n4-6",
+      "cat": "n4_verbs",
+      "jp": "慣れる",
+      "reading": "なれる",
+      "romaji": "nareru",
+      "en": "To get used to",
+      "examples": [
+        { "jp": "日本の生活にだんだん慣れてきました。", "reading": "にほんのせいかつにだんだんなれてきました。", "romaji": "Nihon no seikatsu ni dandan narete kimashita.", "en": "I have gradually gotten used to life in Japan." },
+        { "jp": "新しい仕事にはもう慣れましたか。", "reading": "あたらしいしごとにはもうなれましたか。", "romaji": "Atarashii shigoto ni wa mō naremashita ka.", "en": "Have you gotten used to your new job yet?" }
+      ]
+    },
+    {
+      "id": "n4-7",
+      "cat": "n4_verbs",
+      "jp": "準備する",
+      "reading": "じゅんびする",
+      "romaji": "junbi suru",
+      "en": "To prepare",
+      "examples": [
+        { "jp": "明日の会議のために資料を準備します。", "reading": "あしたのかいぎのためにしりょうをじゅんびします。", "romaji": "Ashita no kaigi no tame ni shiryō o junbi shimasu.", "en": "I will prepare materials for tomorrow's meeting." },
+        { "jp": "旅行の準備は昨日のうちに終わりました。", "reading": "りょこうのじゅんびはきのうのうちにおわりました。", "romaji": "Ryokō no junbi wa kinō no uchi ni owarimashita.", "en": "Preparations for the trip finished yesterday." }
+      ]
+    },
+    {
+      "id": "n4-8",
+      "cat": "n4_verbs",
+      "jp": "説明する",
+      "reading": "せつめいする",
+      "romaji": "setsumei suru",
+      "en": "To explain",
+      "examples": [
+        { "jp": "先生が新しい文法を丁寧に説明しました。", "reading": "せんせいがあたらしいぶんぽうをていねいにせつめいしました。", "romaji": "Sensei ga atarashii bunpō o teinei ni setsumei shimashita.", "en": "The teacher carefully explained the new grammar." },
+        { "jp": "この機械の使い方を説明していただけますか。", "reading": "このきかいのつかいかたをせつめいしていただけますか。", "romaji": "Kono kikai no tsukaikata o setsumei shite itadakemasu ka.", "en": "Could you explain how to use this machine?" }
+      ]
+    },
+    {
+      "id": "n4-9",
+      "cat": "n4_verbs",
+      "jp": "相談する",
+      "reading": "そうだんする",
+      "romaji": "sōdan suru",
+      "en": "To consult / discuss",
+      "examples": [
+        { "jp": "将来のことについて両親に相談しました。", "reading": "しょうらいのことについてりょうしんにそうだんしました。", "romaji": "Shōrai no koto ni tsuite ryōshin ni sōdan shimashita.", "en": "I consulted my parents about my future." },
+        { "jp": "困ったときはいつでも私に相談してください。", "reading": "こまったときはいつでもわたしにそうだんしてください。", "romaji": "Komatta toki wa itsu demo watashi ni sōdan shite kudasai.", "en": "Whenever you are in trouble, please consult me anytime." }
+      ]
+    },
+    {
+      "id": "n4-10",
+      "cat": "n4_verbs",
+      "jp": "予約する",
+      "reading": "よやくする",
+      "romaji": "yoyaku suru",
+      "en": "To reserve / book",
+      "examples": [
+        { "jp": "インターネットで京都のホテルを予約しました。", "reading": "インターネットできょうとのホテルをよやくしました。", "romaji": "Intānetto de Kyōto no hoteru o yoyaku shimashita.", "en": "I booked a hotel in Kyoto online." },
+        { "jp": "人気の店なので早めに予約したほうがいいです。", "reading": "にんきのみせなのではやめによやくしたほうがいいです。", "romaji": "Ninki no mise na node hayame ni yoyaku shita hō ga ii desu.", "en": "Since it's a popular shop, it's better to reserve early." }
+      ]
+    },
+    {
+      "id": "n4-11",
+      "cat": "n4_verbs",
+      "jp": "確認する",
+      "reading": "かくにんする",
+      "romaji": "kakunin suru",
+      "en": "To confirm / check",
+      "examples": [
+        { "jp": "メールを送る前に間違いがないか確認します。", "reading": "メールをおくるまえにまちがいがないかかくにんします。", "romaji": "Mēru o okuru mae ni machigai ga nai ka kakunin shimasu.", "en": "I check for mistakes before sending an email." },
+        { "jp": "飛行機の出発時間をもう一度確認しました。", "reading": "ひこうきのしゅっぱつじかんをもういちどかくにんしました。", "romaji": "Hikōki no shuppatsu jikan o mō ichido kakunin shimashita.", "en": "I double-checked the airplane departure time." }
+      ]
+    },
+    {
+      "id": "n4-12",
+      "cat": "n4_verbs",
+      "jp": "経験する",
+      "reading": "けいけんする",
+      "romaji": "keiken suru",
+      "en": "To experience",
+      "examples": [
+        { "jp": "日本の伝統的な茶道を経験しました。", "reading": "にほんのでんとうてきなさどうをけいけんしました。", "romaji": "Nihon no dentōteki na sadō o keiken shimashita.", "en": "I experienced traditional Japanese tea ceremony." },
+        { "jp": "若いときにいろいろな仕事を経験したいです。", "reading": "わかいときにいろいろなしごとをけいけんしたいです。", "romaji": "Wakai toki ni iroiro na shigoto o keiken shitai desu.", "en": "I want to experience various jobs while I am young." }
+      ]
+    },
+    {
+      "id": "n4-13",
+      "cat": "n4_verbs",
+      "jp": "参加する",
+      "reading": "さんかする",
+      "romaji": "sanka suru",
+      "en": "To participate / join",
+      "examples": [
+        { "jp": "地域のボランティア活動に参加しています。", "reading": "ちいきのボランティアかつどうにさんかしています。", "romaji": "Chiiki no borantia katsudō ni sanka shite imasu.", "en": "I am participating in local volunteer activities." },
+        { "jp": "今度の日本語スピーチ大会に参加するつもりです。", "reading": "こんどのにほんごスピーチたいかいにさんかするつもりです。", "romaji": "Kondo no nihongo supīchi taikai ni sanka suru tsumori desu.", "en": "I plan to participate in the upcoming Japanese speech contest." }
+      ]
+    },
+    {
+      "id": "n4-14",
+      "cat": "n4_verbs",
+      "jp": "引っ越す",
+      "reading": "ひっこす",
+      "romaji": "hikkosu",
+      "en": "To move (residence)",
+      "examples": [
+        { "jp": "来月、会社の近くのマンションに引っ越します。", "reading": "らいげつ、かいしゃのちかくのマンションにひっこします。", "romaji": "Raigetsu, kaisha no chikaku no manshon ni hikkoshimasu.", "en": "Next month I am moving to an apartment near my office." },
+        { "jp": "東京に引っ越してからもう一年になります。", "reading": "とうきょうにひっこしてからもういちねんになります。", "romaji": "Tōkyō ni hikkoshite kara mō ichinen ni narimasu.", "en": "It has already been one year since I moved to Tokyo." }
+      ]
+    },
+    {
+      "id": "n4-15",
+      "cat": "n4_adjectives",
+      "jp": "便利",
+      "reading": "べんり",
+      "romaji": "benri",
+      "en": "Convenient",
+      "examples": [
+        { "jp": "駅に近いので買い物にとても便利です。", "reading": "えきにちかいのでかいものにとてもべんりです。", "romaji": "Eki ni chikai node kaimono ni totemo benri desu.", "en": "Because it is close to the station, it is very convenient for shopping." },
+        { "jp": "このアプリは単語を覚えるのに便利です。", "reading": "このアプリはたんごをおぼえるのにべんりです。", "romaji": "Kono apuri wa tango o oboeru no ni benri desu.", "en": "This app is convenient for memorizing vocabulary." }
+      ]
+    },
+    {
+      "id": "n4-16",
+      "cat": "n4_adjectives",
+      "jp": "不便",
+      "reading": "ふべん",
+      "romaji": "fuben",
+      "en": "Inconvenient",
+      "examples": [
+        { "jp": "バスが一時間に一本しかなくて少し不便です。", "reading": "バスがいちじかんにいっぽんしかなくてすこしふべんです。", "romaji": "Basu ga ichijikan ni ippon shika nakute sukoshi fuben desu.", "en": "It's a bit inconvenient since there's only one bus an hour." },
+        { "jp": "近くに病院がないので車がなければ不便です。", "reading": "ちかくにびょういんがないのでくるまがなければふべんです。", "romaji": "Chikaku ni byōin ga nai node kuruma ga nakereba fuben desu.", "en": "Since there's no hospital nearby, it's inconvenient without a car." }
+      ]
+    },
+    {
+      "id": "n4-17",
+      "cat": "n4_adjectives",
+      "jp": "親切",
+      "reading": "しんせつ",
+      "romaji": "shinsetsu",
+      "en": "Kind / Helpful",
+      "examples": [
+        { "jp": "道に迷ったとき、親切な人が教えてくれました。", "reading": "みちにまよったとき、しんせつなひとがおしえてくれました。", "romaji": "Michi ni mayotta toki, shinsetsu na hito ga oshiete kuremashita.", "en": "When I got lost, a kind person showed me the way." },
+        { "jp": "この店の店員さんはみんなとても親切です。", "reading": "このみせのてんいんさんはみんなとてもしんせつです。", "romaji": "Kono mise no ten'in-san wa minna totemo shinsetsu desu.", "en": "All the staff at this shop are very kind." }
+      ]
+    },
+    {
+      "id": "n4-18",
+      "cat": "n4_adjectives",
+      "jp": "丁寧",
+      "reading": "ていねい",
+      "romaji": "teinei",
+      "en": "Polite / Careful",
+      "examples": [
+        { "jp": "日本語の丁寧な話し方を練習しています。", "reading": "にほんごのていねいなはなしかたをれんしゅうしています。", "romaji": "Nihongo no teinei na hanashikata o renshū shite imasu.", "en": "I am practicing polite Japanese ways of speaking." },
+        { "jp": "壊れないように荷物を丁寧に包みました。", "reading": "こわれないようににもつをていねいにつつみました。", "romaji": "Kowarenai yō ni nimotsu o teinei ni tsutsumimashita.", "en": "I carefully wrapped the package so it wouldn't break." }
+      ]
+    },
+    {
+      "id": "n4-19",
+      "cat": "n4_adjectives",
+      "jp": "複雑",
+      "reading": "ふくざつ",
+      "romaji": "fukuzatsu",
+      "en": "Complicated / Complex",
+      "examples": [
+        { "jp": "東京の駅の乗り換えは少し複雑です。", "reading": "とうきょうのえきののりかえはすこしふくざつです。", "romaji": "Tōkyō no eki no norikae wa sukoshi fukuzatsu desu.", "en": "Transfers at Tokyo stations are a bit complicated." },
+        { "jp": "複雑な問題も一つずつ考えると分かります。", "reading": "ふくざつなもんだいもひとつずつかんがえるとわかります。", "romaji": "Fukuzatsu na mondai mo hitotsu zutsu kangaeru to wakarimasu.", "en": "Even complicated problems become clear when thought through one by one." }
+      ]
+    },
+    {
+      "id": "n4-20",
+      "cat": "n4_adjectives",
+      "jp": "簡単",
+      "reading": "かんたん",
+      "romaji": "kantan",
+      "en": "Simple / Easy",
+      "examples": [
+        { "jp": "この料理は十分で作れるのでとても簡単です。", "reading": "このりょうりはじゅっぷんでつくれるのでとてもかんたんです。", "romaji": "Kono ryōri wa juppun de tsukureru node totemo kantan desu.", "en": "This dish can be made in ten minutes, so it's very simple." },
+        { "jp": "もう少し簡単な日本語で書いてください。", "reading": "もうすこしかんたんなにほんごでかいてください。", "romaji": "Mō sukoshi kantan na nihongo de kaite kudasai.", "en": "Please write it in slightly simpler Japanese." }
+      ]
+    },
+    {
+      "id": "n4-21",
+      "cat": "n4_adjectives",
+      "jp": "必要",
+      "reading": "ひつよう",
+      "romaji": "hitsuyō",
+      "en": "Necessary",
+      "examples": [
+        { "jp": "海外旅行にはパスポートが必要です。", "reading": "かいがいりょこうにはパスポートがひつようです。", "romaji": "Kaigai ryokō ni wa pasupōto ga hitsuyō desu.", "en": "A passport is necessary for overseas travel." },
+        { "jp": "必要な持ち物を紙に書いて確認しました。", "reading": "ひつようなもちものをかみにかいてかくにんしました。", "romaji": "Hitsuyō na mochimono o kami ni kaite kakunin shimashita.", "en": "I wrote down the necessary items on paper and checked them." }
+      ]
+    },
+    {
+      "id": "n4-22",
+      "cat": "n4_adjectives",
+      "jp": "特別",
+      "reading": "とくべつ",
+      "romaji": "tokubetsu",
+      "en": "Special",
+      "examples": [
+        { "jp": "今日は両親の結婚記念日という特別な日です。", "reading": "きょうはりょうしんのけっこんきねんびというとくべつなひです。", "romaji": "Kyō wa ryōshin no kekkon kinenbi to iu tokubetsu na hi desu.", "en": "Today is a special day—my parents' wedding anniversary." },
+        { "jp": "特別な準備はいりませんので気軽にどうぞ。", "reading": "とくべつなじゅんびはいりませんのできがるにどうぞ。", "romaji": "Tokubetsu na junbi wa irimasen node kigaru ni dōzo.", "en": "No special preparation is needed, so please feel free." }
+      ]
+    },
+    {
+      "id": "n4-23",
+      "cat": "n4_adjectives",
+      "jp": "安心",
+      "reading": "あんしん",
+      "romaji": "anshin",
+      "en": "Relief / Peace of mind",
+      "examples": [
+        { "jp": "家族から「無事に着いた」と連絡が来て安心しました。", "reading": "かぞくから「ぶじについた」とれんらくがきてあんしんしました。", "romaji": "Kazoku kara \"buji ni tsuita\" to renraku ga kite anshin shimashita.", "en": "I was relieved to hear from my family that they arrived safely." },
+        { "jp": "テストに合格できて本当に安心しました。", "reading": "テストにごうかくできてほんとうにあんしんしました。", "romaji": "Tesuto ni gōkaku dekite hontō ni anshin shimashita.", "en": "I was truly relieved to pass the test." }
+      ]
+    },
+    {
+      "id": "n4-24",
+      "cat": "n4_adjectives",
+      "jp": "心配",
+      "reading": "しんぱい",
+      "romaji": "shinpai",
+      "en": "Worry / Anxious",
+      "examples": [
+        { "jp": "遅くなると母が心配するので電話します。", "reading": "おそくなるとははがしんぱいするのででんわします。", "romaji": "Osoku naru to haha ga shinpai suru node denwa shimasu.", "en": "My mother worries if I'm late, so I'll call her." },
+        { "jp": "準備がしっかりできているから心配しなくていいよ。", "reading": "じゅんびがしっかりできているからしんぱいしなくていいよ。", "romaji": "Junbi ga shikkari dekite iru kara shinpai shinakute ii yo.", "en": "You're well prepared, so you don't need to worry." }
+      ]
+    },
+    {
+      "id": "n4-25",
+      "cat": "n4_adjectives",
+      "jp": "恥ずかしい",
+      "reading": "はずかしい",
+      "romaji": "hazukashii",
+      "en": "Embarrassed / Shy",
+      "examples": [
+        { "jp": "みんなの前で名前を間違えて恥ずかしかったです。", "reading": "みんなのまえでなまえをまちがえてはずかしかったです。", "romaji": "Minna no mae de namae o machigaete hazukashikatta desu.", "en": "I was embarrassed to get the name wrong in front of everyone." },
+        { "jp": "失敗を恥ずかしいと思わずにたくさん話しましょう。", "reading": "しっぱいをはずかしいとおもわずにたくさんはなしましょう。", "romaji": "Shippai o hazukashii to omowazu ni takusan hanashimashō.", "en": "Let's speak a lot without feeling embarrassed about mistakes." }
+      ]
+    },
+    {
+      "id": "n4-26",
+      "cat": "n4_adjectives",
+      "jp": "厳しい",
+      "reading": "きびしい",
+      "romaji": "kibishii",
+      "en": "Strict / Severe",
+      "examples": [
+        { "jp": "この先生は宿題に厳しいですがとても親切です。", "reading": "このせんせいはしゅくだいにきびしいですがとてもしんせつです。", "romaji": "Kono sensei wa shukudai ni kibishii desu ga totemo shinsetsu desu.", "en": "This teacher is strict about homework, yet very kind." },
+        { "jp": "今年は冬の寒さが例年より厳しいです。", "reading": "ことしはふゆのさむさがれいねんよりきびしいです。", "romaji": "Kotoshi wa fuyu no samusa ga reinen yori kibishii desu.", "en": "The winter cold this year is more severe than usual." }
+      ]
+    },
+    {
+      "id": "n4-27",
+      "cat": "n4_adjectives",
+      "jp": "優しい",
+      "reading": "やさしい",
+      "romaji": "yasashii",
+      "en": "Kind / Gentle",
+      "examples": [
+        { "jp": "姉はいつも誰にでも優しいです。", "reading": "あねはいつもだれにでもやさしいです。", "romaji": "Ane wa itsumo dare ni demo yasashii desu.", "en": "My older sister is always gentle to everyone." },
+        { "jp": "優しい声で話しかけてくれて嬉しかったです。", "reading": "やさしいこえではなしかけてくれてうれしかったです。", "romaji": "Yasashii koe de hanashikakete kurete ureshikatta desu.", "en": "I was happy that they spoke to me in a kind voice." }
+      ]
+    },
+    {
+      "id": "n4-28",
+      "cat": "n4_nouns",
+      "jp": "経験",
+      "reading": "けいけん",
+      "romaji": "keiken",
+      "en": "Experience",
+      "examples": [
+        { "jp": "日本でのホームステイはとてもいい経験になりました。", "reading": "にほんでのホームステイはとてもいいけいけんになりました。", "romaji": "Nihon de no hōmusutei wa totemo ii keiken ni narimashita.", "en": "The homestay in Japan became a great experience." },
+        { "jp": "富士山に登った経験がありますか。", "reading": "ふじさんにのぼったけいけんがありますか。", "romaji": "Fujisan ni nobotta keiken ga arimasu ka.", "en": "Do you have the experience of climbing Mount Fuji?" }
+      ]
+    },
+    {
+      "id": "n4-29",
+      "cat": "n4_nouns",
+      "jp": "習慣",
+      "reading": "しゅうかん",
+      "romaji": "shūkan",
+      "en": "Custom / Habit",
+      "examples": [
+        { "jp": "国によって食事の習慣が違います。", "reading": "くにによってしょくじのしゅうかんがちがいます。", "romaji": "Kuni ni yotte shokuji no shūkan ga chigaimasu.", "en": "Dining customs differ depending on the country." },
+        { "jp": "毎日十分だけ勉強する習慣をつけたいです。", "reading": "まいにちじゅっぷんだけべんきょうするしゅうかんをつけたいです。", "romaji": "Mainichi juppun dake benkyō suru shūkan o tsuketai desu.", "en": "I want to build a habit of studying for just ten minutes every day." }
+      ]
+    },
+    {
+      "id": "n4-30",
+      "cat": "n4_nouns",
+      "jp": "文化",
+      "reading": "ぶんか",
+      "romaji": "bunka",
+      "en": "Culture",
+      "examples": [
+        { "jp": "日本の伝統文化にとても興味があります。", "reading": "にほんのでんとうぶんかにとてもきょうみがあります。", "romaji": "Nihon no dentō bunka ni totemo kyōmi ga arimasu.", "en": "I am very interested in traditional Japanese culture." },
+        { "jp": "言葉を学ぶことでその国の文化も理解できます。", "reading": "ことばをまなぶことでそのくにのぶんかもりかいできます。", "romaji": "Kotoba o manabu koto de sono kuni no bunka mo rikai dekimasu.", "en": "By learning a language, you can also understand that country's culture." }
+      ]
+    },
+    {
+      "id": "n4-31",
+      "cat": "n4_nouns",
+      "jp": "意見",
+      "reading": "いけん",
+      "romaji": "iken",
+      "en": "Opinion / View",
+      "examples": [
+        { "jp": "会議で自分の意見を分かりやすく話しました。", "reading": "かいぎでじぶんのいけんをわかりやすくはなしました。", "romaji": "Kaigi de jibun no iken o wakariyasuku hanashimashita.", "en": "I stated my opinion clearly at the meeting." },
+        { "jp": "この計画について皆さんの意見を聞かせてください。", "reading": "このけいかくについてみなさんのいけんをきかせてください。", "romaji": "Kono keikaku ni tsuite minasan no iken o kikasete kudasai.", "en": "Please let us hear everyone's opinions about this plan." }
+      ]
+    },
+    {
+      "id": "n4-32",
+      "cat": "n4_nouns",
+      "jp": "理由",
+      "reading": "りゆう",
+      "romaji": "riyū",
+      "en": "Reason",
+      "examples": [
+        { "jp": "日本語を勉強し始めた理由は何ですか。", "reading": "にほんごをべんきょうしはじめたりゆうはなんですか。", "romaji": "Nihongo o benkyō shihajimeta riyū wa nan desu ka.", "en": "What is the reason you started studying Japanese?" },
+        { "jp": "電車が遅れた理由を駅員さんに聞きました。", "reading": "でんしゃがおくれたりゆうをえきいんさんにききました。", "romaji": "Densha ga okureta riyū o ekiin-san ni kikimashita.", "en": "I asked the station attendant the reason the train was delayed." }
+      ]
+    },
+    {
+      "id": "n4-33",
+      "cat": "n4_nouns",
+      "jp": "予定",
+      "reading": "よてい",
+      "romaji": "yotei",
+      "en": "Plan / Schedule",
+      "examples": [
+        { "jp": "今週末は何か楽しい予定がありますか。", "reading": "こんしゅうまつはなにかたのしいよていがありますか。", "romaji": "Konshūmatsu wa nanika tanoshii yotei ga arimasu ka.", "en": "Do you have any fun plans for this weekend?" },
+        { "jp": "会議は三時に始まる予定になっています。", "reading": "かいぎはさんじにはじまるよていになっています。", "romaji": "Kaigi wa sanji ni hajimaru yotei ni natte imasu.", "en": "The meeting is scheduled to start at three o'clock." }
+      ]
+    },
+    {
+      "id": "n4-34",
+      "cat": "n4_nouns",
+      "jp": "連絡",
+      "reading": "れんらく",
+      "romaji": "renraku",
+      "en": "Contact / Notice",
+      "examples": [
+        { "jp": "時間が変更になったらすぐ連絡します。", "reading": "じかんがへんこうになったらすぐれんらくします。", "romaji": "Jikan ga henkō ni nattara sugu renraku shimasu.", "en": "If the time changes, I will contact you right away." },
+        { "jp": "遅れるときは必ず学校へ連絡してください。", "reading": "おくれるときはかならずがっこうへれんらくしてください。", "romaji": "Okureru toki wa kanarazu gakkō e renraku shite kudasai.", "en": "Whenever you are going to be late, be sure to contact the school." }
+      ]
+    },
+    {
+      "id": "n4-35",
+      "cat": "n4_nouns",
+      "jp": "準備",
+      "reading": "じゅんび",
+      "romaji": "junbi",
+      "en": "Preparation",
+      "examples": [
+        { "jp": "試験の準備がまだ半分しか終わっていません。", "reading": "しけんのじゅんびがまだはんぶんしかおわっていません。", "romaji": "Shiken no junbi ga mada hanbun shika owatte imasen.", "en": "Preparation for the exam is only half finished." },
+        { "jp": "出発の準備ができたら玄関に集まりましょう。", "reading": "しゅっぱつのじゅんびができたらげんかんにあつまりましょう。", "romaji": "Shuppatsu no junbi ga dekitara genkan ni atsumarimashō.", "en": "Once you're ready to depart, let's gather at the entrance." }
+      ]
+    },
+    {
+      "id": "n4-36",
+      "cat": "n4_nouns",
+      "jp": "趣味",
+      "reading": "しゅみ",
+      "romaji": "shumi",
+      "en": "Hobby",
+      "examples": [
+        { "jp": "私の趣味は古いカメラで写真を撮ることです。", "reading": "わたしのしゅみはふるいカメラでしゃしんをとることです。", "romaji": "Watashi no shumi wa furui kamera de shashin o toru koto desu.", "en": "My hobby is taking photos with an old camera." },
+        { "jp": "趣味が同じ友達と休日に集まります。", "reading": "しゅみがおなじともだちときゅうじつにあつまります。", "romaji": "Shumi ga onaji tomodachi to kyūjitsu ni atsumarimasu.", "en": "I meet up on holidays with friends who share the same hobby." }
+      ]
+    },
+    {
+      "id": "n4-37",
+      "cat": "n4_nouns",
+      "jp": "景色",
+      "reading": "けしき",
+      "romaji": "keshiki",
+      "en": "Scenery / View",
+      "examples": [
+        { "jp": "山の上から見る町の景色は最高でした。", "reading": "やまのうえからみるまちのけしきはさいこうでした。", "romaji": "Yama no ue kara miru machi no keshiki wa saikō deshita.", "en": "The view of the town from the top of the mountain was amazing." },
+        { "jp": "秋の京都は景色が美しくて人気があります。", "reading": "あきのきょうとはけしきがうつくしくてにんきがあります。", "romaji": "Aki no Kyōto wa keshiki ga utsukushikute ninki ga arimasu.", "en": "Kyoto in autumn is popular because the scenery is beautiful." }
+      ]
+    },
+    {
+      "id": "n4-38",
+      "cat": "n4_nouns",
+      "jp": "季節",
+      "reading": "きせつ",
+      "romaji": "kisetsu",
+      "en": "Season",
+      "examples": [
+        { "jp": "日本には春、夏、秋、冬の四つの季節があります。", "reading": "にほんにははる、なつ、あき、ふゆのよっつのきせつがあります。", "romaji": "Nihon ni wa haru, natsu, aki, fuyu no yottsu no kisetsu ga arimasu.", "en": "Japan has four seasons: spring, summer, autumn, and winter." },
+        { "jp": "一年の中でどの季節が一番好きですか。", "reading": "いちねんのなかでどのきせつがいちばんすきですか。", "romaji": "Ichinen no naka de dono kisetsu ga ichiban suki desu ka.", "en": "Which season of the year do you like the best?" }
+      ]
+    },
+    {
+      "id": "n4-39",
+      "cat": "n4_nouns",
+      "jp": "将来",
+      "reading": "しょうらい",
+      "romaji": "shōrai",
+      "en": "Future",
+      "examples": [
+        { "jp": "将来は日本と海外をつなぐ仕事がしたいです。", "reading": "しょうらいはにほんとかいがいをつなぐしごとがしたいです。", "romaji": "Shōrai wa nihon to kaigai o tsunagu shigoto ga shitai desu.", "en": "In the future I want to do work connecting Japan and abroad." },
+        { "jp": "将来の夢について友達と語り合いました。", "reading": "しょうらいのゆめについてともだちとかたりあいました。", "romaji": "Shōrai no yume ni tsuite tomodachi to katariaimashita.", "en": "I talked with my friends about our dreams for the future." }
+      ]
+    },
+    {
+      "id": "n4-40",
+      "cat": "n4_nouns",
+      "jp": "約束",
+      "reading": "やくそく",
+      "romaji": "yakusoku",
+      "en": "Promise / Appointment",
+      "examples": [
+        { "jp": "友達と五時に駅で会う約束をしました。", "reading": "ともだちとごじにえきであうやくそくをしました。", "romaji": "Tomodachi to goji ni eki de au yakusoku o shimashita.", "en": "I made an appointment to meet my friend at the station at five." },
+        { "jp": "一度した約束は必ず守るようにしています。", "reading": "いちどしたやくそくはかならずまもるようにしています。", "romaji": "Ichido shita yakusoku wa kanarazu mamoru yō ni shite imasu.", "en": "I make sure to always keep a promise once made." }
+      ]
+    }
+  ]
+}

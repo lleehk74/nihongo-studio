@@ -1,0 +1,494 @@
+{
+  "id": "n5-daily",
+  "title": "N5 Daily Life",
+  "titleJa": "N5 日常・人・形容詞",
+  "level": "N5",
+  "categories": {
+    "people": "People & Family (人・家族)",
+    "school": "School & Work (学校・仕事)",
+    "adjectives": "Common Adjectives (よく使う形容詞)",
+    "daily_verbs": "Everyday Actions (日常の動作)"
+  },
+  "words": [
+    {
+      "id": "n5d-1",
+      "cat": "people",
+      "jp": "家族",
+      "reading": "かぞく",
+      "romaji": "kazoku",
+      "en": "Family",
+      "examples": [
+        { "jp": "私の家族は四人です。", "reading": "わたしのかぞくはよにんです。", "romaji": "Watashi no kazoku wa yonin desu.", "en": "There are four people in my family." },
+        { "jp": "週末に家族と公園へ行きます。", "reading": "しゅうまつにかぞくとこうえんへいきます。", "romaji": "Shūmatsu ni kazoku to kōen e ikimasu.", "en": "I go to the park with my family on the weekend." }
+      ]
+    },
+    {
+      "id": "n5d-2",
+      "cat": "people",
+      "jp": "友達",
+      "reading": "ともだち",
+      "romaji": "tomodachi",
+      "en": "Friend",
+      "examples": [
+        { "jp": "駅の近くで友達に会いました。", "reading": "えきのちかくでともだちにあいました。", "romaji": "Eki no chikaku de tomodachi ni aimashita.", "en": "I met my friend near the station." },
+        { "jp": "日本人の友達と日本語を話します。", "reading": "にほんじんのともだちとにほんごをはなします。", "romaji": "Nihonjin no tomodachi to nihongo o hanashimasu.", "en": "I speak Japanese with my Japanese friend." }
+      ]
+    },
+    {
+      "id": "n5d-3",
+      "cat": "people",
+      "jp": "先生",
+      "reading": "せんせい",
+      "romaji": "sensei",
+      "en": "Teacher / Instructor",
+      "examples": [
+        { "jp": "田中先生はとても親切です。", "reading": "たなかせんせいはとてもしんせつです。", "romaji": "Tanaka-sensei wa totemo shinsetsu desu.", "en": "Teacher Tanaka is very kind." },
+        { "jp": "分からない漢字を先生に聞きました。", "reading": "わからないかんじをせんせいにききました。", "romaji": "Wakaranai kanji o sensei ni kikimashita.", "en": "I asked the teacher about the kanji I didn't know." }
+      ]
+    },
+    {
+      "id": "n5d-4",
+      "cat": "people",
+      "jp": "学生",
+      "reading": "がくせい",
+      "romaji": "gakusei",
+      "en": "Student",
+      "examples": [
+        { "jp": "私は大学の学生です。", "reading": "わたしはだいがくのがくせいです。", "romaji": "Watashi wa daigaku no gakusei desu.", "en": "I am a university student." },
+        { "jp": "この部屋に留学生がたくさんいます。", "reading": "このへやにりゅうがくせいがたくさんいます。", "romaji": "Kono heya ni ryūgakusei ga takusan imasu.", "en": "There are many international students in this room." }
+      ]
+    },
+    {
+      "id": "n5d-5",
+      "cat": "people",
+      "jp": "父",
+      "reading": "ちち",
+      "romaji": "chichi",
+      "en": "Father (my father)",
+      "examples": [
+        { "jp": "父は東京の会社で働いています。", "reading": "ちちはとうきょうのかいしゃではたらいています。", "romaji": "Chichi wa Tōkyō no kaisha de hataraite imasu.", "en": "My father works at a company in Tokyo." },
+        { "jp": "父は毎朝新聞を読みます。", "reading": "ちちはまいあさしんぶんをよみます。", "romaji": "Chichi wa maiasa shinbun o yomimasu.", "en": "My father reads the newspaper every morning." }
+      ]
+    },
+    {
+      "id": "n5d-6",
+      "cat": "people",
+      "jp": "母",
+      "reading": "はは",
+      "romaji": "haha",
+      "en": "Mother (my mother)",
+      "examples": [
+        { "jp": "母は料理を作るのが上手です。", "reading": "はははりょうりをつくるのがじょうずです。", "romaji": "Haha wa ryōri o tsukuru no ga jōzu desu.", "en": "My mother is good at cooking." },
+        { "jp": "誕生日に母へ手紙を書きました。", "reading": "たんじょうびにははへてがみをかきました。", "romaji": "Tanjōbi ni haha e tegami o kakimashita.", "en": "I wrote a letter to my mother on her birthday." }
+      ]
+    },
+    {
+      "id": "n5d-7",
+      "cat": "people",
+      "jp": "兄",
+      "reading": "あに",
+      "romaji": "ani",
+      "en": "Older brother (my older brother)",
+      "examples": [
+        { "jp": "兄は大阪に住んでいます。", "reading": "あにはおおさかにすんでいます。", "romaji": "Ani wa Ōsaka ni sunde imasu.", "en": "My older brother lives in Osaka." },
+        { "jp": "兄は音楽とスポーツが好きです。", "reading": "あにはおんがくとスポーツがすきです。", "romaji": "Ani wa ongaku to supōtsu ga suki desu.", "en": "My older brother likes music and sports." }
+      ]
+    },
+    {
+      "id": "n5d-8",
+      "cat": "people",
+      "jp": "姉",
+      "reading": "あね",
+      "romaji": "ane",
+      "en": "Older sister (my older sister)",
+      "examples": [
+        { "jp": "姉は病院で働いています。", "reading": "あねはびょういんではたらいています。", "romaji": "Ane wa byōin de hataraite imasu.", "en": "My older sister works at a hospital." },
+        { "jp": "姉と一緒に買い物に行きました。", "reading": "あねといっしょにかいものにいきました。", "romaji": "Ane to issho ni kaimono ni ikimashita.", "en": "I went shopping together with my older sister." }
+      ]
+    },
+    {
+      "id": "n5d-9",
+      "cat": "people",
+      "jp": "子供",
+      "reading": "こども",
+      "romaji": "kodomo",
+      "en": "Child / Children",
+      "examples": [
+        { "jp": "公園で子供たちが遊んでいます。", "reading": "こうえんでこどもたちがあそんでいます。", "romaji": "Kōen de kodomotachi ga asonde imasu.", "en": "Children are playing in the park." },
+        { "jp": "この本は子供にも読みやすいです。", "reading": "このほんはこどもにもよみやすいです。", "romaji": "Kono hon wa kodomo ni mo yomiyasui desu.", "en": "This book is easy for children to read too." }
+      ]
+    },
+    {
+      "id": "n5d-10",
+      "cat": "people",
+      "jp": "人",
+      "reading": "ひと",
+      "romaji": "hito",
+      "en": "Person",
+      "examples": [
+        { "jp": "あの背が高い人は誰ですか。", "reading": "あのせがたかいひとはだれですか。", "romaji": "Ano se ga takai hito wa dare desu ka.", "en": "Who is that tall person?" },
+        { "jp": "今日は駅に人がたくさんいます。", "reading": "きょうはえきにひとがたくさんいます。", "romaji": "Kyō wa eki ni hito ga takusan imasu.", "en": "There are many people at the station today." }
+      ]
+    },
+    {
+      "id": "n5d-11",
+      "cat": "school",
+      "jp": "学校",
+      "reading": "がっこう",
+      "romaji": "gakkō",
+      "en": "School",
+      "examples": [
+        { "jp": "毎朝八時に学校へ行きます。", "reading": "まいあさはちじにがっこうへいきます。", "romaji": "Maiasa hachiji ni gakkō e ikimasu.", "en": "I go to school at eight o'clock every morning." },
+        { "jp": "学校の前でバスを降ります。", "reading": "がっこうのまえでバスをおります。", "romaji": "Gakkō no mae de basu o orimasu.", "en": "I get off the bus in front of the school." }
+      ]
+    },
+    {
+      "id": "n5d-12",
+      "cat": "school",
+      "jp": "大学",
+      "reading": "だいがく",
+      "romaji": "daigaku",
+      "en": "University / College",
+      "examples": [
+        { "jp": "大学で日本の歴史を勉強しています。", "reading": "だいがくでにほんのれきしをべんきょうしています。", "romaji": "Daigaku de nihon no rekishi o benkyō shite imasu.", "en": "I am studying Japanese history at university." },
+        { "jp": "この大学は図書館がとても大きいです。", "reading": "このだいがくはとしょかんがとてもおおきいです。", "romaji": "Kono daigaku wa toshokan ga totemo ōkii desu.", "en": "This university has a very large library." }
+      ]
+    },
+    {
+      "id": "n5d-13",
+      "cat": "school",
+      "jp": "会社",
+      "reading": "かいしゃ",
+      "romaji": "kaisha",
+      "en": "Company / Office",
+      "examples": [
+        { "jp": "駅から会社まで歩いて十分です。", "reading": "えきからかいしゃまであるいてじゅっぷんです。", "romaji": "Eki kara kaisha made aruite juppun desu.", "en": "It is a ten-minute walk from the station to the office." },
+        { "jp": "日曜日なので会社は休みです。", "reading": "にちようびなのでかいしゃはやすみです。", "romaji": "Nichiyōbi na node kaisha wa yasumi desu.", "en": "The company is closed because it is Sunday." }
+      ]
+    },
+    {
+      "id": "n5d-14",
+      "cat": "school",
+      "jp": "仕事",
+      "reading": "しごと",
+      "romaji": "shigoto",
+      "en": "Work / Job",
+      "examples": [
+        { "jp": "今日の仕事は五時に終わります。", "reading": "きょうのしごとはごじにおわります。", "romaji": "Kyō no shigoto wa goji ni owarimasu.", "en": "Today's work finishes at five o'clock." },
+        { "jp": "今週は仕事がとても忙しいです。", "reading": "こんしゅうはしごとがとてもいそがしいです。", "romaji": "Konshū wa shigoto ga totemo isogashii desu.", "en": "Work is very busy this week." }
+      ]
+    },
+    {
+      "id": "n5d-15",
+      "cat": "school",
+      "jp": "教室",
+      "reading": "きょうしつ",
+      "romaji": "kyōshitsu",
+      "en": "Classroom",
+      "examples": [
+        { "jp": "教室に新しい時計があります。", "reading": "きょうしつにあたらしいとけいがあります。", "romaji": "Kyōshitsu ni atarashii tokei ga arimasu.", "en": "There is a new clock in the classroom." },
+        { "jp": "授業のあとで教室を掃除しました。", "reading": "じゅぎょうのあとできょうしつをそうじしました。", "romaji": "Jugyō no ato de kyōshitsu o sōji shimashita.", "en": "We cleaned the classroom after class." }
+      ]
+    },
+    {
+      "id": "n5d-16",
+      "cat": "school",
+      "jp": "図書館",
+      "reading": "としょかん",
+      "romaji": "toshokan",
+      "en": "Library",
+      "examples": [
+        { "jp": "図書館で日本の小説を借りました。", "reading": "としょかんでにほんのしょうせつをかりました。", "romaji": "Toshokan de nihon no shōsetsu o karimashita.", "en": "I borrowed a Japanese novel from the library." },
+        { "jp": "図書館の中はいつも静かです。", "reading": "としょかんのなかはいつもしずかです。", "romaji": "Toshokan no naka wa itsumo shizuka desu.", "en": "It is always quiet inside the library." }
+      ]
+    },
+    {
+      "id": "n5d-17",
+      "cat": "school",
+      "jp": "宿題",
+      "reading": "しゅくだい",
+      "romaji": "shukudai",
+      "en": "Homework",
+      "examples": [
+        { "jp": "晩ご飯の前に宿題をします。", "reading": "ばんごはんのまえにしゅくだいをします。", "romaji": "Bangohan no mae ni shukudai o shimasu.", "en": "I do my homework before dinner." },
+        { "jp": "今日の日本語の宿題は難しかったです。", "reading": "きょうのにほんごのしゅくだいはむずかしかったです。", "romaji": "Kyō no nihongo no shukudai wa muzukashikatta desu.", "en": "Today's Japanese homework was difficult." }
+      ]
+    },
+    {
+      "id": "n5d-18",
+      "cat": "school",
+      "jp": "試験",
+      "reading": "しけん",
+      "romaji": "shiken",
+      "en": "Exam / Test",
+      "examples": [
+        { "jp": "来週の月曜日に漢字の試験があります。", "reading": "らいしゅうのげつようびにかんじのしけんがあります。", "romaji": "Raishū no getsuyōbi ni kanji no shiken ga arimasu.", "en": "There is a kanji exam next Monday." },
+        { "jp": "試験のために毎晩勉強しています。", "reading": "しけんのためにまいばんべんきょうしています。", "romaji": "Shiken no tame ni maiban benkyō shite imasu.", "en": "I study every night for the exam." }
+      ]
+    },
+    {
+      "id": "n5d-19",
+      "cat": "school",
+      "jp": "辞書",
+      "reading": "じしょ",
+      "romaji": "jisho",
+      "en": "Dictionary",
+      "examples": [
+        { "jp": "新しい言葉を辞書で調べます。", "reading": "あたらしいことばをじしょでしらべます。", "romaji": "Atarashii kotoba o jisho de shirabemasu.", "en": "I look up new words in a dictionary." },
+        { "jp": "机の上に日本語の辞書が置いてあります。", "reading": "つくえのうえににほんごのじしょがおいてあります。", "romaji": "Tsukue no ue ni nihongo no jisho ga oite arimasu.", "en": "A Japanese dictionary is placed on the desk." }
+      ]
+    },
+    {
+      "id": "n5d-20",
+      "cat": "school",
+      "jp": "鉛筆",
+      "reading": "えんぴつ",
+      "romaji": "enpitsu",
+      "en": "Pencil",
+      "examples": [
+        { "jp": "鉛筆で名前を書いてください。", "reading": "えんぴつでなまえをかいてください。", "romaji": "Enpitsu de namae o kaite kudasai.", "en": "Please write your name with a pencil." },
+        { "jp": "鞄の中に鉛筆が三本入っています。", "reading": "かばんのなかにえんぴつがさんぼんはいっています。", "romaji": "Kaban no naka ni enpitsu ga sanbon haitte imasu.", "en": "There are three pencils inside my bag." }
+      ]
+    },
+    {
+      "id": "n5d-21",
+      "cat": "adjectives",
+      "jp": "大きい",
+      "reading": "おおきい",
+      "romaji": "ōkii",
+      "en": "Big / Large",
+      "examples": [
+        { "jp": "駅の隣に大きい建物があります。", "reading": "えきのとなりにおおきいたてものがあります。", "romaji": "Eki no tonari ni ōkii tatemono ga arimasu.", "en": "There is a big building next to the station." },
+        { "jp": "もう少し大きい声で話してください。", "reading": "もうすこしおおきいこえではなしてください。", "romaji": "Mō sukoshi ōkii koe de hanashite kudasai.", "en": "Please speak in a slightly louder voice." }
+      ]
+    },
+    {
+      "id": "n5d-22",
+      "cat": "adjectives",
+      "jp": "小さい",
+      "reading": "ちいさい",
+      "romaji": "chiisai",
+      "en": "Small / Little",
+      "examples": [
+        { "jp": "木の枝に小さい鳥がいます。", "reading": "きのえだにちいさいとりがいます。", "romaji": "Ki no eda ni chiisai tori ga imasu.", "en": "There is a small bird on the tree branch." },
+        { "jp": "この箱は旅行に持って行くのにちょうど小さいです。", "reading": "このはこはりょこうにもっていくのにちょうどちいさいです。", "romaji": "Kono hako wa ryokō ni motte iku no ni chōdo chiisai desu.", "en": "This box is nicely small for taking on a trip." }
+      ]
+    },
+    {
+      "id": "n5d-23",
+      "cat": "adjectives",
+      "jp": "新しい",
+      "reading": "あたらしい",
+      "romaji": "atarashii",
+      "en": "New",
+      "examples": [
+        { "jp": "昨日、新しい靴を買いました。", "reading": "きのう、あたらしいくつをかいました。", "romaji": "Kinō, atarashii kutsu o kaimashita.", "en": "I bought new shoes yesterday." },
+        { "jp": "来月から新しい生活が始まります。", "reading": "らいげつからあたらしいせいかつがはじまります。", "romaji": "Raigetsu kara atarashii seikatsu ga hajimarimasu.", "en": "A new life begins next month." }
+      ]
+    },
+    {
+      "id": "n5d-24",
+      "cat": "adjectives",
+      "jp": "古い",
+      "reading": "ふるい",
+      "romaji": "furui",
+      "en": "Old (for things)",
+      "examples": [
+        { "jp": "京都には古いお寺がたくさんあります。", "reading": "きょうとにはふるいおてらがたくさんあります。", "romaji": "Kyōto ni wa furui otera ga takusan arimasu.", "en": "Kyoto has many old temples." },
+        { "jp": "この古いカメラはまだ使えます。", "reading": "このふるいカメラはまだつかえます。", "romaji": "Kono furui kamera wa mada tsukaemasu.", "en": "This old camera can still be used." }
+      ]
+    },
+    {
+      "id": "n5d-25",
+      "cat": "adjectives",
+      "jp": "高い",
+      "reading": "たかい",
+      "romaji": "takai",
+      "en": "High / Tall / Expensive",
+      "examples": [
+        { "jp": "あの山は日本で一番高いです。", "reading": "あのやまはにほんでいちばんたかいです。", "romaji": "Ano yama wa nihon de ichiban takai desu.", "en": "That mountain is the tallest in Japan." },
+        { "jp": "この店の果物は少し高いです。", "reading": "このみせのくだものはすこしたかいです。", "romaji": "Kono mise no kudamono wa sukoshi takai desu.", "en": "The fruit at this shop is a little expensive." }
+      ]
+    },
+    {
+      "id": "n5d-26",
+      "cat": "adjectives",
+      "jp": "安い",
+      "reading": "やすい",
+      "romaji": "yasui",
+      "en": "Cheap / Inexpensive",
+      "examples": [
+        { "jp": "近くのスーパーは野菜がとても安いです。", "reading": "ちかくのスーパーはやさいがとてもやすいです。", "romaji": "Chikaku no sūpā wa yasai ga totemo yasui desu.", "en": "Vegetables at the nearby supermarket are very cheap." },
+        { "jp": "安くて美味しいレストランを見つけました。", "reading": "やすくておいしいレストランをみつけました。", "romaji": "Yasukute oishii resutoran o mitsukemashita.", "en": "I found a cheap and delicious restaurant." }
+      ]
+    },
+    {
+      "id": "n5d-27",
+      "cat": "adjectives",
+      "jp": "暑い",
+      "reading": "あつい",
+      "romaji": "atsui",
+      "en": "Hot (weather)",
+      "examples": [
+        { "jp": "日本の夏はとても暑いです。", "reading": "にほんのなつはとてもあついです。", "romaji": "Nihon no natsu wa totemo atsui desu.", "en": "Summer in Japan is very hot." },
+        { "jp": "今日は暑いので窓を開けましょう。", "reading": "きょうはあついのでまどをあけましょう。", "romaji": "Kyō wa atsui node mado o akemashō.", "en": "It is hot today, so let's open the window." }
+      ]
+    },
+    {
+      "id": "n5d-28",
+      "cat": "adjectives",
+      "jp": "寒い",
+      "reading": "さむい",
+      "romaji": "samui",
+      "en": "Cold (weather)",
+      "examples": [
+        { "jp": "今朝は昨日よりずっと寒いです。", "reading": "けさはきのうよりずっとさむいです。", "romaji": "Kesa wa kinō yori zutto samui desu.", "en": "This morning is much colder than yesterday." },
+        { "jp": "寒い日は温かいお茶を飲みたくなります。", "reading": "さむいひはあたたかいおちゃをのみたくなります。", "romaji": "Samui hi wa atatakai ocha o nomitaku narimasu.", "en": "On cold days, I want to drink warm tea." }
+      ]
+    },
+    {
+      "id": "n5d-29",
+      "cat": "adjectives",
+      "jp": "楽しい",
+      "reading": "たのしい",
+      "romaji": "tanoshii",
+      "en": "Fun / Enjoyable",
+      "examples": [
+        { "jp": "友達との旅行はとても楽しかったです。", "reading": "ともだちとのりょこうはとてもたのしかったです。", "romaji": "Tomodachi to no ryokō wa totemo tanoshikatta desu.", "en": "The trip with my friends was very fun." },
+        { "jp": "日本語を話すのは楽しいです。", "reading": "にほんごをはなすのはたのしいです。", "romaji": "Nihongo o hanasu no wa tanoshii desu.", "en": "Speaking Japanese is fun." }
+      ]
+    },
+    {
+      "id": "n5d-30",
+      "cat": "adjectives",
+      "jp": "忙しい",
+      "reading": "いそがしい",
+      "romaji": "isogashii",
+      "en": "Busy",
+      "examples": [
+        { "jp": "月曜日の朝はいつも忙しいです。", "reading": "げつようびのあさはいつもいそがしいです。", "romaji": "Getsuyōbi no asa wa itsumo isogashii desu.", "en": "Monday mornings are always busy." },
+        { "jp": "忙しくても毎日少しでも休みます。", "reading": "いそがしくてもまいにちすこしでもやすみます。", "romaji": "Isogashikute mo mainichi sukoshi demo yasumimasu.", "en": "Even when busy, I rest at least a little every day." }
+      ]
+    },
+    {
+      "id": "n5d-31",
+      "cat": "daily_verbs",
+      "jp": "起きる",
+      "reading": "おきる",
+      "romaji": "okiru",
+      "en": "To wake up / get up",
+      "examples": [
+        { "jp": "平日は毎朝六時半に起きます。", "reading": "へいじつはまいあさろくじはんにおきます。", "romaji": "Heijitsu wa maiasa rokujihan ni okimasu.", "en": "On weekdays I wake up at 6:30 every morning." },
+        { "jp": "日曜日はゆっくり九時ごろ起きます。", "reading": "にちようびはゆっくりくじごろおきます。", "romaji": "Nichiyōbi wa yukkuri kuji goro okimasu.", "en": "On Sundays I take it easy and wake up around nine." }
+      ]
+    },
+    {
+      "id": "n5d-32",
+      "cat": "daily_verbs",
+      "jp": "寝る",
+      "reading": "ねる",
+      "romaji": "neru",
+      "en": "To sleep / go to bed",
+      "examples": [
+        { "jp": "夜は十一時前に寝るようにしています。", "reading": "よるはじゅういちじまえにねるようにしています。", "romaji": "Yoru wa jūichiji mae ni neru yō ni shite imasu.", "en": "I try to go to bed before eleven o'clock at night." },
+        { "jp": "猫がソファの上で気持ちよさそうに寝ています。", "reading": "ねこがソファのうえできもちよさそうにねています。", "romaji": "Neko ga sofa no ue de kimochiyosasō ni nete imasu.", "en": "The cat is sleeping comfortably on the sofa." }
+      ]
+    },
+    {
+      "id": "n5d-33",
+      "cat": "daily_verbs",
+      "jp": "買う",
+      "reading": "かう",
+      "romaji": "kau",
+      "en": "To buy",
+      "examples": [
+        { "jp": "帰りにパンと牛乳を買います。", "reading": "かえりにパンとぎゅうにゅうをかいます。", "romaji": "Kaeri ni pan to gyūnyū o kaimasu.", "en": "I will buy bread and milk on the way home." },
+        { "jp": "デパートで友達へのプレゼントを買いました。", "reading": "デパートでともだちへのプレゼントをかいました。", "romaji": "Depāto de tomodachi e no purezento o kaimashita.", "en": "I bought a present for my friend at the department store." }
+      ]
+    },
+    {
+      "id": "n5d-34",
+      "cat": "daily_verbs",
+      "jp": "書く",
+      "reading": "かく",
+      "romaji": "kaku",
+      "en": "To write",
+      "examples": [
+        { "jp": "ノートに今日の単語を書きます。", "reading": "ノートにきょうのたんごをかきます。", "romaji": "Nōto ni kyō no tango o kakimasu.", "en": "I write today's vocabulary words in my notebook." },
+        { "jp": "ここに住所と電話番号を書いてください。", "reading": "ここにじゅうしょとでんわばんごうをかいてください。", "romaji": "Koko ni jūsho to denwa bangō o kaite kudasai.", "en": "Please write your address and phone number here." }
+      ]
+    },
+    {
+      "id": "n5d-35",
+      "cat": "daily_verbs",
+      "jp": "読む",
+      "reading": "よむ",
+      "romaji": "yomu",
+      "en": "To read",
+      "examples": [
+        { "jp": "電車の中でいつも本を読みます。", "reading": "でんしゃのなかでいつもほんをよみます。", "romaji": "Densha no naka de itsumo hon o yomimasu.", "en": "I always read a book on the train." },
+        { "jp": "寝る前に短い記事を一つ読みました。", "reading": "ねるまえにみじかいきじをひとつよみました。", "romaji": "Neru mae ni mijikai kiji o hitotsu yomimashita.", "en": "I read one short article before sleeping." }
+      ]
+    },
+    {
+      "id": "n5d-36",
+      "cat": "daily_verbs",
+      "jp": "作る",
+      "reading": "つくる",
+      "romaji": "tsukuru",
+      "en": "To make / cook",
+      "examples": [
+        { "jp": "今晩はカレーを作ろうと思います。", "reading": "こんばんはカレーをつくろうとおもいます。", "romaji": "Konban wa karē o tsukurō to omoimasu.", "en": "I am thinking of making curry tonight." },
+        { "jp": "週末に家族のために朝ご飯を作りました。", "reading": "しゅうまつにかぞくのためにあさごはんをつくりました。", "romaji": "Shūmatsu ni kazoku no tame ni asagohan o tsukurimashita.", "en": "I made breakfast for my family on the weekend." }
+      ]
+    },
+    {
+      "id": "n5d-37",
+      "cat": "daily_verbs",
+      "jp": "歩く",
+      "reading": "あるく",
+      "romaji": "aruku",
+      "en": "To walk",
+      "examples": [
+        { "jp": "健康のために毎日三十分歩きます。", "reading": "けんこうのためにまいにちさんじゅっぷんあるきます。", "romaji": "Kenkō no tame ni mainichi sanjuppun arukimasu.", "en": "I walk thirty minutes every day for my health." },
+        { "jp": "天気がいいから駅まで歩いて行きましょう。", "reading": "てんきがいいからえきまであるいていきましょう。", "romaji": "Tenki ga ii kara eki made aruite ikimashō.", "en": "Since the weather is nice, let's walk to the station." }
+      ]
+    },
+    {
+      "id": "n5d-38",
+      "cat": "daily_verbs",
+      "jp": "待つ",
+      "reading": "まつ",
+      "romaji": "matsu",
+      "en": "To wait",
+      "examples": [
+        { "jp": "駅の出口の前で少し待ってください。", "reading": "えきのでぐちのまえですこしまってください。", "romaji": "Eki no deguchi no mae de sukoshi matte kudasai.", "en": "Please wait a moment in front of the station exit." },
+        { "jp": "バス停で十分くらいバスを待ちました。", "reading": "バスていでじゅっぷんくらいバスをまちました。", "romaji": "Basutei de juppun kurai basu o machimashita.", "en": "I waited for the bus for about ten minutes at the bus stop." }
+      ]
+    },
+    {
+      "id": "n5d-39",
+      "cat": "daily_verbs",
+      "jp": "会う",
+      "reading": "あう",
+      "romaji": "au",
+      "en": "To meet",
+      "examples": [
+        { "jp": "土曜日に高校の友達に会います。", "reading": "どようびにこうこうのともだちにあいます。", "romaji": "Doyōbi ni kōkō no tomodachi ni aimasu.", "en": "I am meeting a high school friend on Saturday." },
+        { "jp": "久しぶりに昔の先生に会えて嬉しかったです。", "reading": "ひさしぶりにむかしのせんせいにあえてうれしかったです。", "romaji": "Hisashiburi ni mukashi no sensei ni aete ureshikatta desu.", "en": "I was happy to meet my old teacher for the first time in a while." }
+      ]
+    },
+    {
+      "id": "n5d-40",
+      "cat": "daily_verbs",
+      "jp": "休む",
+      "reading": "やすむ",
+      "romaji": "yasumu",
+      "en": "To rest / take a day off",
+      "examples": [
+        { "jp": "疲れたときは少し部屋で休みます。", "reading": "つかれたときはすこしへやでやすみます。", "romaji": "Tsukareta toki wa sukoshi heya de yasumimasu.", "en": "When I am tired, I rest in my room for a bit." },
+        { "jp": "熱があるので今日は学校を休みます。", "reading": "ねつがあるのできょうはがっこうをやすみます。", "romaji": "Netsu ga aru node kyō wa gakkō o yasumimasu.", "en": "Because I have a fever, I am taking the day off from school today." }
+      ]
+    }
+  ]
+}

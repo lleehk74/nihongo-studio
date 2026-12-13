@@ -10,6 +10,8 @@ let state = {
   masteredVocab: [],
   kanaStats: {},
   vocabSRS: {},
+  enabledPacks: null,
+  customPacks: [],
   xp: 0,
   theme: 'light',
   speechRate: 0.5
@@ -47,6 +49,14 @@ function loadState() {
       state.masteredVocab = Array.isArray(parsed.masteredVocab) ? parsed.masteredVocab : [];
       state.kanaStats = parsed.kanaStats && typeof parsed.kanaStats === 'object' ? parsed.kanaStats : {};
       state.vocabSRS = parsed.vocabSRS && typeof parsed.vocabSRS === 'object' ? parsed.vocabSRS : {};
+      if (Array.isArray(parsed.enabledPacks)) {
+        state.enabledPacks = [...new Set(parsed.enabledPacks.filter(id => typeof id === 'string' && id.trim()))];
+      }
+      if (Array.isArray(parsed.customPacks)) {
+        state.customPacks = parsed.customPacks
+          .map(p => VocabStore.normalizePack(p, true))
+          .filter(Boolean);
+      }
       state.xp = typeof parsed.xp === 'number' ? parsed.xp : 0;
       if (typeof parsed.speechRate === 'number' && parsed.speechRate >= 0.4 && parsed.speechRate <= 1.5) {
         state.speechRate = parsed.speechRate;
@@ -74,6 +84,8 @@ function saveState() {
       masteredVocab: state.masteredVocab,
       kanaStats: state.kanaStats,
       vocabSRS: state.vocabSRS,
+      enabledPacks: state.enabledPacks,
+      customPacks: state.customPacks,
       xp: state.xp,
       theme: state.theme,
       speechRate: state.speechRate
@@ -95,10 +107,495 @@ function addXP(amount) {
 
 function updateHeaderStats() {
   const totalKana = KANA_BASIC.filter(Boolean).length + KANA_DAKUTEN.filter(Boolean).length;
+  const activeWords = VocabStore.getActiveWords();
+  const activeIdSet = new Set(activeWords.map(w => w.id));
+  const masteredCount = state.masteredVocab.filter(id => activeIdSet.has(id)).length;
   document.getElementById('stat-kana').textContent = `${state.learnedKana.length} / ${totalKana}`;
-  document.getElementById('stat-vocab').textContent = `${state.masteredVocab.length} / ${VOCAB.length}`;
+  document.getElementById('stat-vocab').textContent = `${masteredCount} / ${activeWords.length}`;
   document.getElementById('stat-xp').textContent = `${state.xp}`;
 }
+
+const VocabStore = (() => {
+  const PACK_CACHE_VERSION = '20261213-packs';
+  const DEFAULT_CATEGORY_LABELS = {
+    greetings: 'Greetings & Basics (挨拶・基本)',
+    numbers: 'Numbers & Time (数字・時間)',
+    food: 'Food & Drink (食事・飲み物)',
+    travel: 'Travel & Places (旅行・場所)',
+    verbs: 'Daily Verbs (日常の動詞)'
+  };
+
+  let manifestPacks = [];
+  const loadedPackData = new Map();
+  const loadingPackIds = new Set();
+  let enabledPackIds = [];
+  let fallbackMode = false;
+  let activeWords = [];
+  let categoriesMap = {};
+
+  function normalizeExample(rawEx) {
+    if (!rawEx || typeof rawEx !== 'object') return null;
+    const jp = String(rawEx.jp || rawEx.exJp || '').trim();
+    if (!jp) return null;
+    const reading = String(rawEx.reading || rawEx.exReading || jp).trim();
+    const romaji = String(rawEx.romaji || rawEx.exRomaji || '').trim();
+    const en = String(rawEx.en || rawEx.exEn || '').trim();
+    return { jp, reading, romaji, en };
+  }
+
+  function normalizeWord(raw, packId, packMeta = {}, fallbackIdx = 0) {
+    if (!raw || typeof raw !== 'object') return null;
+    const jp = String(raw.jp || '').trim();
+    const en = String(raw.en || '').trim();
+    if (!jp || !en) return null;
+
+    const id = String(raw.id || `${packId}-${fallbackIdx + 1}`).trim();
+    const cat = String(raw.cat || 'general').trim() || 'general';
+    const reading = String(raw.reading || jp).trim();
+    const romaji = String(raw.romaji || '').trim();
+
+    let examples = [];
+    if (Array.isArray(raw.examples) && raw.examples.length) {
+      examples = raw.examples.map(normalizeExample).filter(Boolean);
+    } else if (raw.exJp) {
+      const single = normalizeExample({
+        jp: raw.exJp,
+        reading: raw.exReading || raw.exJp,
+        romaji: raw.exRomaji || '',
+        en: raw.exEn || ''
+      });
+      if (single) examples = [single];
+    }
+
+    const firstEx = examples[0] || { jp: '', reading: '', romaji: '', en: '' };
+    return {
+      id,
+      packId,
+      packTitle: packMeta.title || packId,
+      level: packMeta.level || '',
+      cat,
+      jp,
+      reading,
+      romaji,
+      en,
+      examples,
+      exJp: firstEx.jp,
+      exReading: firstEx.reading,
+      exRomaji: firstEx.romaji,
+      exEn: firstEx.en
+    };
+  }
+
+  function normalizePack(raw, isCustom = false) {
+    if (!raw || typeof raw !== 'object' || !Array.isArray(raw.words)) return null;
+    const baseTitle = String(raw.title || raw.id || (isCustom ? 'Custom Pack' : 'Pack')).trim();
+    const slug = baseTitle.toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-|-$/g, '') || 'custom-pack';
+    const id = String(raw.id || slug).trim();
+    const title = baseTitle || id;
+    const titleJa = String(raw.titleJa || title).trim();
+    const level = String(raw.level || (isCustom ? 'Custom' : 'N5')).trim();
+
+    const categories = {};
+    if (raw.categories && typeof raw.categories === 'object' && !Array.isArray(raw.categories)) {
+      Object.entries(raw.categories).forEach(([k, v]) => {
+        if (typeof k === 'string' && typeof v === 'string' && k.trim() && v.trim()) {
+          categories[k.trim()] = v.trim();
+        }
+      });
+    }
+
+    const words = raw.words
+      .map((w, idx) => normalizeWord(w, id, { title, level }, idx))
+      .filter(Boolean);
+    if (!words.length) return null;
+
+    words.forEach(w => {
+      if (!categories[w.cat]) {
+        categories[w.cat] = DEFAULT_CATEGORY_LABELS[w.cat] || w.cat;
+      }
+    });
+
+    return {
+      id,
+      title,
+      titleJa,
+      level,
+      description: String(raw.description || '').trim(),
+      isCustom: Boolean(isCustom),
+      categories,
+      words
+    };
+  }
+
+  function rebuildActiveIndex() {
+    activeWords = [];
+    categoriesMap = {};
+    enabledPackIds.forEach(packId => {
+      const pack = loadedPackData.get(packId);
+      if (!pack) return;
+      Object.assign(categoriesMap, pack.categories);
+      activeWords.push(...pack.words);
+    });
+  }
+
+  function initFallback() {
+    const coreFallback = normalizePack({
+      id: 'n5-core',
+      title: 'JLPT N5 Core',
+      titleJa: 'JLPT N5 基本',
+      level: 'N5',
+      categories: DEFAULT_CATEGORY_LABELS,
+      words: typeof VOCAB !== 'undefined' ? VOCAB : []
+    }, false);
+
+    if (coreFallback) {
+      loadedPackData.set('n5-core', coreFallback);
+      manifestPacks = [{
+        id: 'n5-core',
+        title: coreFallback.title,
+        titleJa: coreFallback.titleJa,
+        level: coreFallback.level,
+        description: 'Built-in core vocabulary.',
+        file: 'data/packs/n5-core.json',
+        defaultEnabled: true,
+        count: coreFallback.words.length
+      }];
+    }
+
+    state.customPacks.forEach(cp => {
+      loadedPackData.set(cp.id, cp);
+    });
+
+    const validIds = new Set(['n5-core', ...state.customPacks.map(p => p.id)]);
+    if (Array.isArray(state.enabledPacks)) {
+      enabledPackIds = state.enabledPacks.filter(id => validIds.has(id));
+    }
+    if (!enabledPackIds.length) {
+      enabledPackIds = coreFallback ? ['n5-core'] : [];
+    }
+    rebuildActiveIndex();
+  }
+
+  async function fetchPack(meta) {
+    if (loadedPackData.has(meta.id) && !meta._needsRefresh) {
+      return loadedPackData.get(meta.id);
+    }
+    const res = await fetch(`${meta.file}?v=${PACK_CACHE_VERSION}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const json = await res.json();
+    const pack = normalizePack({
+      ...json,
+      id: meta.id,
+      title: json.title || meta.title,
+      titleJa: json.titleJa || meta.titleJa,
+      level: json.level || meta.level
+    }, false);
+    if (!pack) throw new Error(`Invalid pack structure for ${meta.id}`);
+    loadedPackData.set(meta.id, pack);
+    return pack;
+  }
+
+  async function loadInitialPacks() {
+    state.customPacks.forEach(cp => {
+      loadedPackData.set(cp.id, cp);
+    });
+
+    try {
+      const res = await fetch(`data/manifest.json?v=${PACK_CACHE_VERSION}`);
+      if (!res.ok) throw new Error(`Manifest HTTP ${res.status}`);
+      const manifest = await res.json();
+      if (!manifest || !Array.isArray(manifest.packs) || !manifest.packs.length) {
+        throw new Error('Empty manifest');
+      }
+
+      manifestPacks = manifest.packs;
+      fallbackMode = false;
+
+      // Clear fallback n5-core refresh flag so real JSON with 2 examples replaces built-in 1-example VOCAB
+      const coreFallback = loadedPackData.get('n5-core');
+      if (coreFallback) {
+        const coreMeta = manifestPacks.find(p => p.id === 'n5-core');
+        if (coreMeta) coreMeta._needsRefresh = true;
+      }
+
+      const validIds = new Set([
+        ...manifestPacks.map(p => p.id),
+        ...state.customPacks.map(p => p.id)
+      ]);
+      if (Array.isArray(state.enabledPacks)) {
+        enabledPackIds = state.enabledPacks.filter(id => validIds.has(id));
+      } else {
+        enabledPackIds = [];
+      }
+      if (!enabledPackIds.length) {
+        const defaults = manifestPacks.filter(p => p.defaultEnabled).map(p => p.id);
+        enabledPackIds = defaults.length ? defaults : [manifestPacks[0].id];
+      }
+
+      const toLoad = manifestPacks.filter(m => enabledPackIds.includes(m.id));
+      await Promise.all(toLoad.map(async m => {
+        try {
+          await fetchPack(m);
+          delete m._needsRefresh;
+        } catch (err) {
+          console.warn(`Failed to load pack ${m.id}:`, err);
+        }
+      }));
+
+      enabledPackIds = enabledPackIds.filter(id => loadedPackData.has(id));
+      if (!enabledPackIds.length && loadedPackData.has('n5-core')) {
+        enabledPackIds = ['n5-core'];
+      }
+      state.enabledPacks = [...enabledPackIds];
+      rebuildActiveIndex();
+      if (typeof onVocabStoreUpdated === 'function') onVocabStoreUpdated();
+    } catch (_) {
+      fallbackMode = true;
+      const validIds = new Set(['n5-core', ...state.customPacks.map(p => p.id)]);
+      if (Array.isArray(state.enabledPacks)) {
+        enabledPackIds = state.enabledPacks.filter(id => validIds.has(id));
+      }
+      if (!enabledPackIds.length && loadedPackData.has('n5-core')) {
+        enabledPackIds = ['n5-core'];
+      }
+      rebuildActiveIndex();
+      if (typeof onVocabStoreUpdated === 'function') onVocabStoreUpdated();
+    }
+  }
+
+  function orderedEnabledIds(idSet) {
+    const ordered = [];
+    manifestPacks.forEach(m => {
+      if (idSet.has(m.id)) ordered.push(m.id);
+    });
+    state.customPacks.forEach(cp => {
+      if (idSet.has(cp.id) && !ordered.includes(cp.id)) ordered.push(cp.id);
+    });
+    return ordered;
+  }
+
+  async function togglePack(packId) {
+    if (enabledPackIds.includes(packId)) {
+      if (enabledPackIds.length <= 1) {
+        if (typeof setPackStatus === 'function') {
+          setPackStatus('At least one pack must stay active. (少なくとも1つのパックが必要です)', true);
+        }
+        return;
+      }
+      enabledPackIds = enabledPackIds.filter(id => id !== packId);
+      state.enabledPacks = [...enabledPackIds];
+      saveState();
+      rebuildActiveIndex();
+      if (typeof setPackStatus === 'function') setPackStatus('');
+      if (typeof onVocabStoreUpdated === 'function') onVocabStoreUpdated();
+      return;
+    }
+
+    const meta = manifestPacks.find(m => m.id === packId);
+    if (meta && (!loadedPackData.has(packId) || meta._needsRefresh)) {
+      loadingPackIds.add(packId);
+      if (typeof renderPackBar === 'function') renderPackBar();
+      try {
+        await fetchPack(meta);
+        delete meta._needsRefresh;
+      } catch (err) {
+        loadingPackIds.delete(packId);
+        if (typeof setPackStatus === 'function') {
+          setPackStatus(`Failed to load "${meta.title}": ${err.message}`, true);
+        }
+        if (typeof renderPackBar === 'function') renderPackBar();
+        return;
+      }
+      loadingPackIds.delete(packId);
+    }
+
+    if (!loadedPackData.has(packId)) return;
+    const nextSet = new Set([...enabledPackIds, packId]);
+    enabledPackIds = orderedEnabledIds(nextSet);
+    state.enabledPacks = [...enabledPackIds];
+    saveState();
+    rebuildActiveIndex();
+    if (typeof setPackStatus === 'function') setPackStatus('');
+    if (typeof onVocabStoreUpdated === 'function') onVocabStoreUpdated();
+  }
+
+  function importCustomPackFromText(jsonText, filename = 'custom-pack.json') {
+    let parsed;
+    try {
+      parsed = JSON.parse(jsonText);
+    } catch (err) {
+      throw new Error(`Invalid JSON file: ${err.message}`);
+    }
+
+    let rawObj = parsed;
+    if (Array.isArray(parsed)) {
+      const baseName = String(filename || 'custom-pack').replace(/\.json$/i, '');
+      rawObj = { id: baseName, title: baseName, level: 'Custom', words: parsed };
+    }
+    if (!rawObj || typeof rawObj !== 'object' || !Array.isArray(rawObj.words) || !rawObj.words.length) {
+      throw new Error('JSON must contain a non-empty "words" array with "jp" and "en" fields.');
+    }
+
+    const existingPackIds = new Set([
+      ...manifestPacks.map(m => m.id),
+      ...state.customPacks.map(cp => cp.id)
+    ]);
+    const baseIdRaw = String(rawObj.id || rawObj.title || filename.replace(/\.json$/i, '') || 'custom-pack');
+    let candidateId = baseIdRaw.toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-|-$/g, '') || 'custom-pack';
+    if (existingPackIds.has(candidateId)) {
+      candidateId = candidateId.startsWith('custom-') ? candidateId : `custom-${candidateId}`;
+    }
+    let uniqueId = candidateId;
+    let suffix = 2;
+    while (existingPackIds.has(uniqueId)) {
+      uniqueId = `${candidateId}-${suffix}`;
+      suffix += 1;
+    }
+
+    const existingWordIds = new Set();
+    loadedPackData.forEach(p => p.words.forEach(w => existingWordIds.add(w.id)));
+
+    const preparedWords = rawObj.words.map((w, idx) => {
+      if (!w || typeof w !== 'object') return null;
+      let wid = String(w.id || `${uniqueId}-${idx + 1}`).trim();
+      if (existingWordIds.has(wid)) {
+        wid = `${uniqueId}-${wid}`;
+      }
+      while (existingWordIds.has(wid)) {
+        wid = `${wid}-x`;
+      }
+      existingWordIds.add(wid);
+      return { ...w, id: wid };
+    }).filter(Boolean);
+
+    const normalized = normalizePack({
+      ...rawObj,
+      id: uniqueId,
+      title: rawObj.title || filename.replace(/\.json$/i, '') || uniqueId,
+      words: preparedWords
+    }, true);
+
+    if (!normalized) {
+      throw new Error('No valid words found. Each word requires at least "jp" and "en".');
+    }
+
+    state.customPacks.push(normalized);
+    loadedPackData.set(normalized.id, normalized);
+    const nextSet = new Set([...enabledPackIds, normalized.id]);
+    enabledPackIds = orderedEnabledIds(nextSet);
+    state.enabledPacks = [...enabledPackIds];
+    saveState();
+    rebuildActiveIndex();
+    if (typeof onVocabStoreUpdated === 'function') onVocabStoreUpdated();
+    return normalized;
+  }
+
+  async function removeCustomPack(packId) {
+    state.customPacks = state.customPacks.filter(cp => cp.id !== packId);
+    loadedPackData.delete(packId);
+    enabledPackIds = enabledPackIds.filter(id => id !== packId);
+
+    if (!enabledPackIds.length) {
+      const defaultMeta = manifestPacks.find(m => m.defaultEnabled) || manifestPacks[0];
+      if (defaultMeta) {
+        if (!loadedPackData.has(defaultMeta.id)) {
+          try {
+            await fetchPack(defaultMeta);
+          } catch (_) {}
+        }
+        if (loadedPackData.has(defaultMeta.id)) {
+          enabledPackIds = [defaultMeta.id];
+        }
+      }
+    }
+
+    state.enabledPacks = [...enabledPackIds];
+    saveState();
+    rebuildActiveIndex();
+    if (typeof setPackStatus === 'function') {
+      setPackStatus('Removed custom pack. (カスタムパックを削除しました)');
+    }
+    if (typeof onVocabStoreUpdated === 'function') onVocabStoreUpdated();
+  }
+
+  function getActiveWords() {
+    return activeWords;
+  }
+
+  function getEnabledPackIds() {
+    return [...enabledPackIds];
+  }
+
+  function getAllPackMetas() {
+    const builtIn = manifestPacks.map(m => {
+      const loaded = loadedPackData.get(m.id);
+      return {
+        id: m.id,
+        title: m.title,
+        titleJa: m.titleJa || m.title,
+        level: m.level || 'N5',
+        description: m.description || '',
+        isCustom: false,
+        loaded: Boolean(loaded && !m._needsRefresh),
+        loading: loadingPackIds.has(m.id),
+        count: loaded ? loaded.words.length : (m.count || 0)
+      };
+    });
+    const custom = state.customPacks.map(cp => ({
+      id: cp.id,
+      title: cp.title,
+      titleJa: cp.titleJa || cp.title,
+      level: cp.level || 'Custom',
+      description: cp.description || '',
+      isCustom: true,
+      loaded: true,
+      loading: false,
+      count: cp.words.length
+    }));
+    return [...builtIn, ...custom];
+  }
+
+  function getPackWords(packId) {
+    const pack = loadedPackData.get(packId);
+    return pack ? pack.words : [];
+  }
+
+  function getCategoryLabel(cat) {
+    return categoriesMap[cat] || DEFAULT_CATEGORY_LABELS[cat] || cat;
+  }
+
+  function getActiveCategories() {
+    const counts = new Map();
+    activeWords.forEach(w => {
+      counts.set(w.cat, (counts.get(w.cat) || 0) + 1);
+    });
+    return Array.from(counts.entries()).map(([id, count]) => ({
+      id,
+      label: getCategoryLabel(id),
+      count
+    }));
+  }
+
+  function isFallbackMode() {
+    return fallbackMode;
+  }
+
+  return {
+    normalizePack,
+    initFallback,
+    loadInitialPacks,
+    togglePack,
+    importCustomPackFromText,
+    removeCustomPack,
+    getActiveWords,
+    getEnabledPackIds,
+    getAllPackMetas,
+    getPackWords,
+    getCategoryLabel,
+    getActiveCategories,
+    isFallbackMode
+  };
+})();
 
 let speechHighlightTimers = [];
 let speechSessionId = 0;
@@ -581,11 +1078,45 @@ function renderKanaGrid() {
   }
 }
 
+let inspExampleOffset = 0;
+let inspExampleCharKey = '';
+
 function getKanaExamples(item) {
-  return [
-    { ex: item.ex, exK: item.exK, exR: item.exR, exEn: item.exEn },
-    ...(item.moreEx || [])
+  const builtIn = [
+    { ex: item.ex, exK: item.exK || '', exR: item.exR || '', exEn: item.exEn || '' },
+    ...(item.moreEx || []).map(m => ({ ex: m.ex, exK: m.exK || '', exR: m.exR || '', exEn: m.exEn || '' }))
   ];
+  const dynamic = [];
+  VocabStore.getActiveWords().forEach(w => {
+    const reading = w.reading || w.jp;
+    if (!reading.includes(item.h) && !reading.includes(item.k) && !w.jp.includes(item.h) && !w.jp.includes(item.k)) {
+      return;
+    }
+    const ex = w.reading && w.reading !== w.jp ? w.reading : w.jp;
+    const exK = w.reading && w.reading !== w.jp ? w.jp : '';
+    dynamic.push({ ex, exK, exR: w.romaji || '', exEn: w.en });
+  });
+
+  const seen = new Set();
+  const combined = [];
+  [...builtIn, ...dynamic].forEach(entry => {
+    const dedupKey = `${entry.ex}|${entry.exK}`;
+    if (seen.has(dedupKey)) return;
+    seen.add(dedupKey);
+    combined.push(entry);
+  });
+
+  if (state.kanaScript === 'katakana') {
+    const kataFirst = combined.filter(e => e.ex.includes(item.k) || (e.exK && e.exK.includes(item.k)));
+    const rest = combined.filter(e => !kataFirst.includes(e));
+    return [...kataFirst, ...rest];
+  }
+  if (state.kanaScript === 'hiragana') {
+    const hiraFirst = combined.filter(e => e.ex.includes(item.h) || (e.exK && e.exK.includes(item.h)));
+    const rest = combined.filter(e => !hiraFirst.includes(e));
+    return [...hiraFirst, ...rest];
+  }
+  return combined;
 }
 
 function renderInspector() {
@@ -625,9 +1156,38 @@ function renderInspector() {
   document.getElementById('insp-tip').textContent = item.tip;
   document.getElementById('insp-mnemonic').textContent = item.mn;
 
+  const exampleKey = `${getKanaKey(item)}:${state.kanaScript}`;
+  if (inspExampleCharKey !== exampleKey) {
+    inspExampleCharKey = exampleKey;
+    inspExampleOffset = 0;
+  }
+  const allExamples = getKanaExamples(item);
+  if (allExamples.length && inspExampleOffset >= allExamples.length) {
+    inspExampleOffset = 0;
+  }
+  const pageSize = Math.min(3, allExamples.length);
+  const visibleExamples = [];
+  for (let i = 0; i < pageSize; i++) {
+    visibleExamples.push(allExamples[(inspExampleOffset + i) % allExamples.length]);
+  }
+  const examplesLabelEl = document.getElementById('insp-examples-label');
+  if (examplesLabelEl) {
+    if (allExamples.length > 3) {
+      const startNum = inspExampleOffset + 1;
+      const endNum = Math.min(inspExampleOffset + pageSize, allExamples.length);
+      examplesLabelEl.textContent = `Example Words (単語例 · ${startNum}–${endNum} / ${allExamples.length})`;
+    } else {
+      examplesLabelEl.textContent = 'Example Words (単語例)';
+    }
+  }
+  const shuffleBtn = document.getElementById('btn-insp-shuffle-examples');
+  if (shuffleBtn) {
+    shuffleBtn.classList.toggle('hidden', allExamples.length <= 3);
+  }
+
   const examplesContainer = document.getElementById('insp-examples');
   examplesContainer.innerHTML = '';
-  getKanaExamples(item).forEach((entry) => {
+  visibleExamples.forEach((entry) => {
     const box = document.createElement('div');
     box.className = 'example-box';
 
@@ -788,11 +1348,19 @@ document.getElementById('btn-group-dakuten').addEventListener('click', () => {
 document.getElementById('btn-insp-speak').addEventListener('click', () => {
   speakJP(state.kanaScript === 'katakana' ? state.selectedKana.k : state.selectedKana.h);
 });
+document.getElementById('btn-insp-shuffle-examples').addEventListener('click', () => {
+  const item = state.selectedKana || KANA_BASIC[0];
+  const total = getKanaExamples(item).length;
+  if (total <= 3) return;
+  inspExampleOffset = (inspExampleOffset + 3) % total;
+  renderInspector();
+});
 document.getElementById('btn-drill-weak-kana').addEventListener('click', () => {
   const modeSel = document.getElementById('quiz-mode');
   if (modeSel.value === 'vocab' || modeSel.value === 'reverse-vocab' || modeSel.value === 'confusable') {
     modeSel.value = state.kanaScript === 'katakana' ? 'katakana' : 'hiragana';
   }
+  syncQuizScopeOptions(modeSel.value);
   document.getElementById('quiz-scope').value = 'weak';
   buildQuiz();
   switchTab('quiz');
@@ -824,11 +1392,101 @@ document.getElementById('btn-practice-katakana').addEventListener('click', () =>
 });
 
 // =========================================================================
-// FLASHCARDS (WITH SPACED REPETITION SCHEDULING)
+// FLASHCARDS (MODULAR PACKS, SRS SCHEDULING & SENTENCE ROTATION)
 // =========================================================================
-let fcDeck = [...VOCAB];
+let fcDeck = [];
 let fcIndex = 0;
 let fcFlipped = false;
+let fcExampleIdx = 0;
+
+function setPackStatus(msg = '', isError = false) {
+  const el = document.getElementById('pack-status-msg');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.toggle('hidden', !msg);
+  el.classList.toggle('error', Boolean(isError && msg));
+}
+
+function renderPackBar() {
+  const metas = VocabStore.getAllPackMetas();
+  const enabledIds = VocabStore.getEnabledPackIds();
+  const enabledSet = new Set(enabledIds);
+  const activeWords = VocabStore.getActiveWords();
+
+  const summaryEl = document.getElementById('pack-bar-summary');
+  if (summaryEl) {
+    summaryEl.textContent = `${enabledIds.length} / ${metas.length} packs · ${activeWords.length} words (${enabledIds.length} / ${metas.length}パック・${activeWords.length}語)`;
+  }
+
+  const chipsEl = document.getElementById('pack-chips');
+  if (!chipsEl) return;
+  chipsEl.innerHTML = '';
+
+  metas.forEach(meta => {
+    const isEnabled = enabledSet.has(meta.id);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `pack-chip${isEnabled ? ' active' : ''}`;
+    btn.dataset.packId = meta.id;
+    btn.setAttribute('aria-pressed', String(isEnabled));
+    btn.disabled = meta.loading;
+    btn.title = meta.description ? `${meta.titleJa} — ${meta.description}` : meta.titleJa;
+    btn.innerHTML = `
+      <span class="seg-check" aria-hidden="true"></span>
+      <span>${escapeHTML(meta.title)}</span>
+      <span class="pack-chip-level">${escapeHTML(meta.level)}</span>
+      <span class="pack-chip-count">${meta.loading ? '...' : meta.count}</span>
+    `;
+    btn.addEventListener('click', () => VocabStore.togglePack(meta.id));
+
+    if (meta.isCustom) {
+      const wrap = document.createElement('div');
+      wrap.className = 'pack-chip-wrap';
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'pack-remove-btn';
+      removeBtn.setAttribute('aria-label', `Remove ${meta.title}`);
+      removeBtn.title = 'Remove custom pack (削除)';
+      removeBtn.textContent = '×';
+      removeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        VocabStore.removeCustomPack(meta.id);
+      });
+      wrap.appendChild(btn);
+      wrap.appendChild(removeBtn);
+      chipsEl.appendChild(wrap);
+    } else {
+      chipsEl.appendChild(btn);
+    }
+  });
+}
+
+function populateFlashcardCategories() {
+  const select = document.getElementById('fc-category');
+  if (!select) return;
+  const prev = select.value || 'all';
+  const activeWords = VocabStore.getActiveWords();
+  const cats = VocabStore.getActiveCategories();
+
+  select.innerHTML = '';
+  const allOpt = document.createElement('option');
+  allOpt.value = 'all';
+  allOpt.textContent = `All Vocabulary (全単語 ${activeWords.length})`;
+  select.appendChild(allOpt);
+
+  cats.forEach(cat => {
+    const opt = document.createElement('option');
+    opt.value = cat.id;
+    opt.textContent = `${cat.label} (${cat.count})`;
+    select.appendChild(opt);
+  });
+
+  if (Array.from(select.options).some(o => o.value === prev)) {
+    select.value = prev;
+  } else {
+    select.value = 'all';
+  }
+}
 
 function getVocabSRSEntry(cardId) {
   return state.vocabSRS[cardId] || null;
@@ -875,7 +1533,8 @@ function updateVocabSRS(cardId, action) {
 function filterFlashcards() {
   const cat = document.getElementById('fc-category').value;
   const now = Date.now();
-  const rawDeck = cat === 'all' ? [...VOCAB] : VOCAB.filter(v => v.cat === cat);
+  const activeWords = VocabStore.getActiveWords();
+  const rawDeck = cat === 'all' ? [...activeWords] : activeWords.filter(v => v.cat === cat);
   fcDeck = rawDeck.sort((a, b) => {
     const aDue = isVocabDue(a.id, now) ? 0 : 1;
     const bDue = isVocabDue(b.id, now) ? 0 : 1;
@@ -893,24 +1552,36 @@ function filterFlashcards() {
   });
   fcIndex = 0;
   fcFlipped = false;
+  fcExampleIdx = 0;
   renderFlashcard();
 }
 
-const FC_CATEGORY_LABELS = {
-  greetings: 'Greetings (挨拶)',
-  numbers: 'Numbers & Time (数字・時間)',
-  food: 'Food & Drink (飲食)',
-  travel: 'Travel & Places (旅行・場所)',
-  verbs: 'Daily Verbs (動詞)'
-};
+function getCardExamples(card) {
+  if (card && Array.isArray(card.examples) && card.examples.length) {
+    return card.examples;
+  }
+  if (card && card.exJp) {
+    return [{
+      jp: card.exJp,
+      reading: card.exReading || card.exJp,
+      romaji: card.exRomaji || '',
+      en: card.exEn || ''
+    }];
+  }
+  return [{ jp: '', reading: '', romaji: '', en: '' }];
+}
 
 function renderFlashcard() {
   clearSpeechHighlights();
   const card = fcDeck[fcIndex];
-  if (!card) return;
+  if (!card) {
+    document.getElementById('fc-due-badge').textContent = 'Due (復習): 0';
+    document.getElementById('fc-progress').textContent = 'Card 0 / 0 (カード 0 / 0)';
+    return;
+  }
   document.getElementById('flashcard-inner').classList.toggle('flipped', fcFlipped);
 
-  document.getElementById('fc-badge-cat').textContent = FC_CATEGORY_LABELS[card.cat] || card.cat;
+  document.getElementById('fc-badge-cat').textContent = VocabStore.getCategoryLabel(card.cat);
 
   const now = Date.now();
   const dueCount = fcDeck.filter(c => isVocabDue(c.id, now)).length;
@@ -934,17 +1605,36 @@ function renderFlashcard() {
   document.getElementById('fc-romaji').textContent = card.romaji;
   document.getElementById('fc-meaning').textContent = card.en;
 
-  const exReading = card.exReading || card.exJp;
-  const exRomaji = card.exRomaji || '';
-  setSpeakableText(document.getElementById('fc-front-example-jp'), card.exJp);
+  const examples = getCardExamples(card);
+  if (fcExampleIdx >= examples.length) fcExampleIdx = 0;
+  const ex = examples[fcExampleIdx];
+  const exJp = ex.jp || '';
+  const exReading = ex.reading || exJp;
+  const exRomaji = ex.romaji || '';
+  const exEn = ex.en || '';
+
+  const exLabelText = examples.length > 1
+    ? `Example Sentence (例文 ${fcExampleIdx + 1}/${examples.length})`
+    : 'Example Sentence (例文)';
+  const frontExLabel = document.getElementById('fc-front-example-label');
+  const backExLabel = document.getElementById('fc-back-example-label');
+  if (frontExLabel) frontExLabel.textContent = exLabelText;
+  if (backExLabel) backExLabel.textContent = exLabelText;
+
+  const nextFrontBtn = document.getElementById('btn-fc-next-example-front');
+  const nextBackBtn = document.getElementById('btn-fc-next-example-back');
+  if (nextFrontBtn) nextFrontBtn.classList.toggle('hidden', examples.length <= 1);
+  if (nextBackBtn) nextBackBtn.classList.toggle('hidden', examples.length <= 1);
+
+  setSpeakableText(document.getElementById('fc-front-example-jp'), exJp);
   setSpeakableText(document.getElementById('fc-front-example-reading'), exReading);
   document.getElementById('fc-front-example-romaji').textContent = exRomaji;
-  document.getElementById('fc-front-example-en').textContent = card.exEn;
+  document.getElementById('fc-front-example-en').textContent = exEn;
 
-  setSpeakableText(document.getElementById('fc-example-jp'), card.exJp);
+  setSpeakableText(document.getElementById('fc-example-jp'), exJp);
   setSpeakableText(document.getElementById('fc-example-reading'), exReading);
   document.getElementById('fc-example-romaji').textContent = exRomaji;
-  document.getElementById('fc-example-en').textContent = card.exEn;
+  document.getElementById('fc-example-en').textContent = exEn;
 
   const showRomaji = document.getElementById('fc-show-romaji').checked;
   const showKana = document.getElementById('fc-show-kana').checked;
@@ -953,11 +1643,21 @@ function renderFlashcard() {
   document.getElementById('fc-example-romaji').classList.toggle('hidden', !showRomaji || !exRomaji);
 
   document.getElementById('fc-reading').classList.toggle('hidden', !showKana || card.jp === card.reading);
-  const hideExReading = !showKana || !card.exReading || card.exJp === card.exReading;
+  const hideExReading = !showKana || !exReading || exJp === exReading;
   document.getElementById('fc-front-example-reading').classList.toggle('hidden', hideExReading);
   document.getElementById('fc-example-reading').classList.toggle('hidden', hideExReading);
 
   document.getElementById('fc-progress').textContent = `Card ${fcIndex + 1} / ${fcDeck.length} (カード ${fcIndex + 1} / ${fcDeck.length})`;
+}
+
+function cycleFlashcardExample(e) {
+  if (e) e.stopPropagation();
+  const card = fcDeck[fcIndex];
+  if (!card) return;
+  const examples = getCardExamples(card);
+  if (examples.length <= 1) return;
+  fcExampleIdx = (fcExampleIdx + 1) % examples.length;
+  renderFlashcard();
 }
 
 document.getElementById('flashcard-inner').addEventListener('click', (e) => {
@@ -967,21 +1667,35 @@ document.getElementById('flashcard-inner').addEventListener('click', (e) => {
 });
 document.getElementById('btn-fc-speak-front').addEventListener('click', (e) => {
   e.stopPropagation();
-  speakJP(fcDeck[fcIndex].reading, [
+  const card = fcDeck[fcIndex];
+  if (!card) return;
+  speakJP(card.reading, [
     document.getElementById('fc-kanji'),
     document.getElementById('fc-reading')
   ]);
 });
+document.getElementById('btn-fc-next-example-front').addEventListener('click', cycleFlashcardExample);
+document.getElementById('btn-fc-next-example-back').addEventListener('click', cycleFlashcardExample);
 document.getElementById('btn-fc-speak-example-front').addEventListener('click', (e) => {
   e.stopPropagation();
-  speakJP(fcDeck[fcIndex].exJp, [
+  const card = fcDeck[fcIndex];
+  if (!card) return;
+  const examples = getCardExamples(card);
+  const ex = examples[fcExampleIdx] || examples[0];
+  if (!ex || !ex.jp) return;
+  speakJP(ex.jp, [
     document.getElementById('fc-front-example-jp'),
     document.getElementById('fc-front-example-reading')
   ]);
 });
 document.getElementById('btn-fc-speak-back').addEventListener('click', (e) => {
   e.stopPropagation();
-  speakJP(fcDeck[fcIndex].exJp, [
+  const card = fcDeck[fcIndex];
+  if (!card) return;
+  const examples = getCardExamples(card);
+  const ex = examples[fcExampleIdx] || examples[0];
+  if (!ex || !ex.jp) return;
+  speakJP(ex.jp, [
     document.getElementById('fc-example-jp'),
     document.getElementById('fc-example-reading')
   ]);
@@ -990,8 +1704,26 @@ document.getElementById('fc-category').addEventListener('change', filterFlashcar
 document.getElementById('fc-show-romaji').addEventListener('change', renderFlashcard);
 document.getElementById('fc-show-kana').addEventListener('change', renderFlashcard);
 
+document.getElementById('btn-import-pack').addEventListener('click', () => {
+  const input = document.getElementById('input-import-pack');
+  if (input) input.click();
+});
+document.getElementById('input-import-pack').addEventListener('change', async (e) => {
+  const file = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  try {
+    const text = await file.text();
+    const imported = VocabStore.importCustomPackFromText(text, file.name);
+    setPackStatus(`Imported "${imported.title}" (${imported.words.length} words). (${imported.words.length}語を読み込みました)`);
+  } catch (err) {
+    setPackStatus(err.message || 'Failed to import JSON pack.', true);
+  }
+});
+
 function advanceFlashcard(action) {
   const current = fcDeck[fcIndex];
+  if (!current) return;
   updateVocabSRS(current.id, action);
   if (action === 'again') {
     saveState();
@@ -1014,6 +1746,7 @@ function advanceFlashcard(action) {
     fcIndex = (fcIndex + 1) % fcDeck.length;
   }
   fcFlipped = false;
+  fcExampleIdx = 0;
   renderFlashcard();
 }
 
@@ -1028,6 +1761,9 @@ let quizQuestions = [];
 let quizIdx = 0;
 let quizScore = 0;
 let quizAnswered = false;
+let quizScopeKind = 'kana';
+let lastKanaQuizScope = 'all';
+let lastVocabQuizScope = 'all';
 
 function shuffle(arr) {
   const copy = [...arr];
@@ -1076,14 +1812,116 @@ function pickUniqueDistractors(primaryPool, targetItem, getValue, count = 3) {
   return out;
 }
 
+function syncQuizScopeOptions(mode) {
+  const scopeSelect = document.getElementById('quiz-scope');
+  const scopeWrap = document.getElementById('quiz-scope-wrap');
+  if (!scopeSelect || !scopeWrap) return;
+
+  const isKanaScoped = mode === 'hiragana' || mode === 'katakana' || mode === 'listen-hiragana' || mode === 'listen-katakana';
+  const isVocabScoped = mode === 'vocab' || mode === 'reverse-vocab';
+
+  if (isKanaScoped) {
+    if (quizScopeKind === 'vocab' && scopeSelect.value) {
+      lastVocabQuizScope = scopeSelect.value;
+    }
+    if (quizScopeKind !== 'kana' || !scopeSelect.options.length) {
+      populateScopeSelect(scopeSelect);
+      if (Array.from(scopeSelect.options).some(o => o.value === lastKanaQuizScope)) {
+        scopeSelect.value = lastKanaQuizScope;
+      } else {
+        scopeSelect.value = 'all';
+      }
+    }
+    quizScopeKind = 'kana';
+    scopeWrap.classList.remove('hidden');
+  } else if (isVocabScoped) {
+    if (quizScopeKind === 'kana' && scopeSelect.value) {
+      lastKanaQuizScope = scopeSelect.value;
+    } else if (quizScopeKind === 'vocab' && scopeSelect.value) {
+      lastVocabQuizScope = scopeSelect.value;
+    }
+
+    const activeWords = VocabStore.getActiveWords();
+    const enabledSet = new Set(VocabStore.getEnabledPackIds());
+    const enabledMetas = VocabStore.getAllPackMetas().filter(m => enabledSet.has(m.id));
+    const cats = VocabStore.getActiveCategories();
+
+    scopeSelect.innerHTML = '';
+    const addOpt = (val, label) => {
+      const opt = document.createElement('option');
+      opt.value = val;
+      opt.textContent = label;
+      scopeSelect.appendChild(opt);
+    };
+
+    addOpt('all', `All Active Packs (有効な全パック · ${activeWords.length})`);
+    addOpt('unmastered', 'Unmastered Only (未習得のみ)');
+    enabledMetas.forEach(meta => {
+      addOpt(`pack:${meta.id}`, `Pack: ${meta.title} (${meta.count})`);
+    });
+    cats.forEach(cat => {
+      addOpt(`cat:${cat.id}`, `${cat.label} (${cat.count})`);
+    });
+
+    if (Array.from(scopeSelect.options).some(o => o.value === lastVocabQuizScope)) {
+      scopeSelect.value = lastVocabQuizScope;
+    } else {
+      scopeSelect.value = 'all';
+    }
+    quizScopeKind = 'vocab';
+    scopeWrap.classList.remove('hidden');
+  } else {
+    scopeWrap.classList.add('hidden');
+  }
+}
+
+function getVocabPoolByScope(scopeVal) {
+  const activeWords = VocabStore.getActiveWords();
+  let pool = activeWords;
+  let fallbackMsg = '';
+
+  if (scopeVal === 'unmastered') {
+    pool = activeWords.filter(w => !state.masteredVocab.includes(w.id));
+    if (!pool.length) {
+      pool = activeWords;
+      fallbackMsg = 'All active words are mastered! Practicing all active words instead. (有効な単語がすべて習得済みのため、全単語から出題します)';
+    }
+  } else if (scopeVal && scopeVal.startsWith('pack:')) {
+    const packId = scopeVal.slice('pack:'.length);
+    const packWords = VocabStore.getPackWords(packId);
+    if (packWords.length) {
+      pool = packWords;
+    }
+  } else if (scopeVal && scopeVal.startsWith('cat:')) {
+    const catId = scopeVal.slice('cat:'.length);
+    const catWords = activeWords.filter(w => w.cat === catId);
+    if (catWords.length) {
+      pool = catWords;
+    }
+  }
+  return { pool, fallbackMsg };
+}
+
+function pickVocabDistractors(pool, allWords, targetItem, getValue, count = 3) {
+  const usedValues = new Set([getValue(targetItem)]);
+  const out = [];
+  const candidates = [...shuffle(pool.filter(v => v.id !== targetItem.id)), ...shuffle(allWords.filter(v => v.id !== targetItem.id))];
+  for (const cand of candidates) {
+    if (out.length >= count) break;
+    const val = getValue(cand);
+    if (usedValues.has(val)) continue;
+    usedValues.add(val);
+    out.push(val);
+  }
+  return out;
+}
+
 function buildQuiz() {
   const mode = document.getElementById('quiz-mode').value;
   const scopeSelect = document.getElementById('quiz-scope');
-  const scopeWrap = document.getElementById('quiz-scope-wrap');
   const scopeNoteEl = document.getElementById('quiz-scope-note');
 
-  const isKanaScoped = mode === 'hiragana' || mode === 'katakana' || mode === 'listen-hiragana' || mode === 'listen-katakana';
-  scopeWrap.classList.toggle('hidden', !isKanaScoped);
+  syncQuizScopeOptions(mode);
 
   quizQuestions = [];
   quizIdx = 0;
@@ -1188,9 +2026,11 @@ function buildQuiz() {
     });
     noteMsg = 'Drilling look-alike kana pairs (ぬ/め/ね, シ/ツ, ソ/ン, etc.). (似ている文字の見分け方を特訓中)';
   } else if (mode === 'vocab') {
-    const picks = shuffle(VOCAB).slice(0, 10);
+    const allWords = VocabStore.getActiveWords();
+    const { pool, fallbackMsg } = getVocabPoolByScope(scopeSelect.value || 'all');
+    const picks = shuffle(pool).slice(0, 10);
     picks.forEach(item => {
-      const distractors = shuffle(VOCAB.filter(v => v.id !== item.id)).slice(0, 3).map(v => v.en);
+      const distractors = pickVocabDistractors(pool, allWords, item, v => v.en, 3);
       const readingPart = item.jp !== item.reading ? `${item.reading} / ${item.romaji}` : item.romaji;
       quizQuestions.push({
         label: 'What does this Japanese word mean? (この日本語の意味は？)',
@@ -1201,10 +2041,13 @@ function buildQuiz() {
         note: `${item.jp} (${readingPart}) = ${item.en}`
       });
     });
+    noteMsg = fallbackMsg;
   } else {
-    const picks = shuffle(VOCAB).slice(0, 10);
+    const allWords = VocabStore.getActiveWords();
+    const { pool, fallbackMsg } = getVocabPoolByScope(scopeSelect.value || 'all');
+    const picks = shuffle(pool).slice(0, 10);
     picks.forEach(item => {
-      const distractors = shuffle(VOCAB.filter(v => v.id !== item.id)).slice(0, 3).map(v => v.jp);
+      const distractors = pickVocabDistractors(pool, allWords, item, v => v.jp, 3);
       const readingPart = item.jp !== item.reading ? `${item.reading} / ${item.romaji}` : item.romaji;
       quizQuestions.push({
         label: 'Select the Japanese word for: (次の意味に合う日本語を選択)',
@@ -1215,6 +2058,7 @@ function buildQuiz() {
         note: `"${item.en}" = ${item.jp} (${readingPart})`
       });
     });
+    noteMsg = fallbackMsg;
   }
 
   scopeNoteEl.classList.toggle('hidden', !noteMsg);
@@ -1332,7 +2176,14 @@ document.getElementById('btn-quiz-next').addEventListener('click', () => {
   }
 });
 document.getElementById('quiz-mode').addEventListener('change', buildQuiz);
-document.getElementById('quiz-scope').addEventListener('change', buildQuiz);
+document.getElementById('quiz-scope').addEventListener('change', (e) => {
+  if (quizScopeKind === 'vocab') {
+    lastVocabQuizScope = e.target.value;
+  } else {
+    lastKanaQuizScope = e.target.value;
+  }
+  buildQuiz();
+});
 document.getElementById('btn-quiz-restart').addEventListener('click', buildQuiz);
 document.getElementById('btn-quiz-play-again').addEventListener('click', buildQuiz);
 
@@ -1662,12 +2513,32 @@ function renderGrammar() {
   });
 }
 
+function onVocabStoreUpdated() {
+  updateHeaderStats();
+  renderPackBar();
+  populateFlashcardCategories();
+  filterFlashcards();
+  renderInspector();
+  const quizMode = document.getElementById('quiz-mode').value;
+  if (quizMode === 'vocab' || quizMode === 'reverse-vocab') {
+    buildQuiz();
+  } else {
+    syncQuizScopeOptions(quizMode);
+  }
+  if (VocabStore.isFallbackMode()) {
+    setPackStatus('Built-in core deck loaded — serve over HTTP to load all modular JSON packs. (HTTP配信で全パックを読み込めます)');
+  }
+}
+
 // =========================================================================
 // INIT
 // =========================================================================
 loadState();
+VocabStore.initFallback();
 ensureSelectedKanaVisible();
 updateHeaderStats();
+renderPackBar();
+populateFlashcardCategories();
 populateScopeSelect(document.getElementById('quiz-scope'));
 populateScopeSelect(document.getElementById('draw-row-filter'));
 switchTab('kana');
@@ -1678,3 +2549,4 @@ buildQuiz();
 populateDrawCharSelect();
 redrawCanvas();
 renderGrammar();
+VocabStore.loadInitialPacks();

@@ -4,21 +4,31 @@ An interactive, zero-dependency Japanese learning web app built with vanilla HTM
 
 ## Features
 
-- **Kana Chart (仮名):** Interactive Hiragana and Katakana tables (46 basic characters + 25 dakuten/handakuten), Japanese Web Speech audio pronunciation, visual mnemonics, example words, and learned-progress tracking.
-- **Flashcards (単語):** 32 essential vocabulary cards across 5 categories (*Greetings, Numbers & Time, Food & Drink, Travel & Places, Daily Verbs*) with furigana/romaji toggles, example sentences, and spaced-repetition grading.
-- **Quiz (クイズ):** 10-question multiple-choice rounds for Hiragana, Katakana, and Vocabulary with instant feedback and scoring.
-- **Writing & Grammar (練習):** HTML5 `<canvas>` Kana stroke-tracing pad with toggleable character guide, plus clickable JLPT N5 particle and grammar cards.
-- **Light & Dark Mode + Local Progress:** Automatic theme detection with manual toggle, and XP/mastery persisted in `localStorage`.
+- **Kana Chart (仮名):** Interactive Hiragana and Katakana tables (46 basic characters + 25 dakuten/handakuten) with 2-way script toggles, row filters, Japanese Web Speech audio pronunciation, visual mnemonics, look-alike confusable groups, dynamic example words drawn from active vocabulary packs, and learned-progress tracking.
+- **Flashcards & Modular JSON Packs (単語):** Lazy-loaded modular JSON vocabulary packs in `data/` (`manifest.json` + 5 built-in packs totaling 188 words and 376 example sentences across JLPT N5, Katakana loanwords, and JLPT N4), toggleable pack chips, custom JSON pack import (`Import JSON`), multi-sentence rotation (`Another`), furigana/romaji toggles, and spaced-repetition grading.
+- **Quiz (クイズ):** 10-question multiple-choice rounds for Kana (Hiragana, Katakana, Listening, Look-Alikes with row/weak-spot scopes) and Vocabulary (Japanese ↔ English scoped by active pack, category, or unmastered words).
+- **Writing & Grammar (練習):** HTML5 `<canvas>` Kana stroke-tracing pad with row filter, stroke-order hints, and 1-second memory mode, plus clickable JLPT N5 particle and grammar cards.
+- **Light & Dark Mode + Local Progress:** Automatic theme detection with manual toggle, and XP/mastery/pack settings persisted in `localStorage`.
 
 ## Project Structure
 
 ```text
 nihongo-studio/
-├── index.html   # App markup and section layout
-├── styles.css   # Responsive light/dark theme and component styles
-├── data.js      # Kana, vocabulary, and JLPT N5 grammar datasets
-├── app.js       # Interactive UI, quiz engine, speech synthesis, and canvas pad
-└── README.md    # Setup and usage instructions
+├── index.html                  # App markup and section layout
+├── styles.css                  # Responsive light/dark theme and component styles
+├── data.js                     # Kana, stroke hints, grammar, and core fallback dataset
+├── app.js                      # VocabStore, interactive UI, quiz engine, speech, and canvas pad
+├── data/
+│   ├── manifest.json           # Registry of modular vocabulary & sentence JSON packs
+│   └── packs/
+│       ├── n5-core.json
+│       ├── n5-daily.json
+│       ├── n5-nature-city.json
+│       ├── katakana-loanwords.json
+│       └── n4-essential.json
+├── scripts/
+│   └── validate-packs.js       # Zero-dependency pack validator (`node scripts/validate-packs.js`)
+└── README.md                   # Setup and usage instructions
 ```
 
 ## How to Install & Run

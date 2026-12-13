@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "packs": [
+    {
+      "id": "n5-core",
+      "title": "JLPT N5 Core",
+      "titleJa": "JLPT N5 基本",
+      "level": "N5",
+      "description": "Essential greetings, numbers, food, travel, and daily verbs.",
+      "file": "data/packs/n5-core.json",
+      "defaultEnabled": true,
+      "count": 32
+    },
+    {
+      "id": "n5-daily",
+      "title": "N5 Daily Life",
+      "titleJa": "N5 日常・人・形容詞",
+      "level": "N5",
+      "description": "Family, school, work, common adjectives, and everyday actions.",
+      "file": "data/packs/n5-daily.json",
+      "defaultEnabled": true,
+      "count": 40
+    },
+    {
+      "id": "n5-nature-city",
+      "title": "N5 Nature & City",
+      "titleJa": "N5 自然・町・持ち物",
+      "level": "N5",
+      "description": "Weather, places, body/health, and everyday objects.",
+      "file": "data/packs/n5-nature-city.json",
+      "defaultEnabled": true,
+      "count": 40
+    },
+    {
+      "id": "katakana-loanwords",
+      "title": "Katakana Words",
+      "titleJa": "カタカナ外来語",
+      "level": "N5",
+      "description": "Everyday katakana loanwords for cafes, tech, and outings.",
+      "file": "data/packs/katakana-loanwords.json",
+      "defaultEnabled": true,
+      "count": 36
+    },
+    {
+      "id": "n4-essential",
+      "title": "JLPT N4 Essentials",
+      "titleJa": "JLPT N4 必須単語",
+      "level": "N4",
+      "description": "Intermediate verbs, adjectives, communication, and culture.",
+      "file": "data/packs/n4-essential.json",
+      "defaultEnabled": false,
+      "count": 40
+    }
+  ]
+}
