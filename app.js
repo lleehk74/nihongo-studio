@@ -429,13 +429,28 @@ function renderFlashcard() {
   setSpeakableText(document.getElementById('fc-reading'), card.reading);
   document.getElementById('fc-romaji').textContent = card.romaji;
   document.getElementById('fc-meaning').textContent = card.en;
+
+  const exReading = card.exReading || card.exJp;
+  const exRomaji = card.exRomaji || '';
+  setSpeakableText(document.getElementById('fc-front-example-jp'), card.exJp);
+  setSpeakableText(document.getElementById('fc-front-example-reading'), exReading);
+  document.getElementById('fc-front-example-romaji').textContent = exRomaji;
+
   setSpeakableText(document.getElementById('fc-example-jp'), card.exJp);
+  setSpeakableText(document.getElementById('fc-example-reading'), exReading);
+  document.getElementById('fc-example-romaji').textContent = exRomaji;
   document.getElementById('fc-example-en').textContent = card.exEn;
 
   const showRomaji = document.getElementById('fc-show-romaji').checked;
   const showKana = document.getElementById('fc-show-kana').checked;
   document.getElementById('fc-romaji').classList.toggle('hidden', !showRomaji);
+  document.getElementById('fc-front-example-romaji').classList.toggle('hidden', !showRomaji || !exRomaji);
+  document.getElementById('fc-example-romaji').classList.toggle('hidden', !showRomaji || !exRomaji);
+
   document.getElementById('fc-reading').classList.toggle('hidden', !showKana || card.jp === card.reading);
+  const hideExReading = !showKana || !card.exReading || card.exJp === card.exReading;
+  document.getElementById('fc-front-example-reading').classList.toggle('hidden', hideExReading);
+  document.getElementById('fc-example-reading').classList.toggle('hidden', hideExReading);
 
   document.getElementById('fc-progress').textContent = `Card ${fcIndex + 1} / ${fcDeck.length} (カード ${fcIndex + 1} / ${fcDeck.length})`;
 }
@@ -452,9 +467,19 @@ document.getElementById('btn-fc-speak-front').addEventListener('click', (e) => {
     document.getElementById('fc-reading')
   ]);
 });
+document.getElementById('btn-fc-speak-example-front').addEventListener('click', (e) => {
+  e.stopPropagation();
+  speakJP(fcDeck[fcIndex].exJp, [
+    document.getElementById('fc-front-example-jp'),
+    document.getElementById('fc-front-example-reading')
+  ]);
+});
 document.getElementById('btn-fc-speak-back').addEventListener('click', (e) => {
   e.stopPropagation();
-  speakJP(fcDeck[fcIndex].exJp, [document.getElementById('fc-example-jp')]);
+  speakJP(fcDeck[fcIndex].exJp, [
+    document.getElementById('fc-example-jp'),
+    document.getElementById('fc-example-reading')
+  ]);
 });
 document.getElementById('fc-category').addEventListener('change', filterFlashcards);
 document.getElementById('fc-show-romaji').addEventListener('change', renderFlashcard);
