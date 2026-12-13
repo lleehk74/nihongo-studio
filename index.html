@@ -67,6 +67,11 @@
           <p class="helper-text">Click any cell to hear pronunciation, inspect mnemonics, and mark as learned. (マスをクリックして発音と覚え方を確認し、習得済みにしましょう)</p>
         </div>
 
+        <div id="kana-weak-banner" class="weak-banner hidden">
+          <span id="kana-weak-count" class="weak-banner-text">Needs Review (要復習): 0</span>
+          <button id="btn-drill-weak-kana" type="button" class="btn-outline btn-xs">Quiz Weak Kana (苦手を復習)</button>
+        </div>
+
         <div class="kana-layout">
           <div class="card">
             <div id="kana-grid" class="kana-grid"></div>
@@ -82,6 +87,7 @@
                   <span id="insp-char-katakana" class="inspector-char">ア</span>
                   <span id="insp-romaji" class="inspector-romaji">a</span>
                 </div>
+                <div id="insp-accuracy" class="insp-accuracy hidden"></div>
               </div>
               <button id="btn-insp-speak" type="button" class="btn-secondary btn-sm" title="Listen to pronunciation / 発音を聞く">Listen (聞く)</button>
             </div>
@@ -100,26 +106,33 @@
                 <div id="insp-examples" class="example-list">
                   <div class="example-box">
                     <div>
-                      <span class="example-word">あめ (ame)</span>
+                      <span class="example-word"><mark class="kana-hit">あ</mark>め (ame)</span>
                       <span class="example-meaning">rain / candy</span>
                     </div>
                     <button type="button" class="btn-outline btn-xs">Say (発音)</button>
                   </div>
                   <div class="example-box">
                     <div>
-                      <span class="example-word">あさ (asa)</span>
+                      <span class="example-word"><mark class="kana-hit">あ</mark>さ (asa)</span>
                       <span class="example-meaning">morning</span>
                     </div>
                     <button type="button" class="btn-outline btn-xs">Say (発音)</button>
                   </div>
                   <div class="example-box">
                     <div>
-                      <span class="example-word">あか (aka)</span>
+                      <span class="example-word"><mark class="kana-hit">あ</mark>か (aka)</span>
                       <span class="example-meaning">red</span>
                     </div>
                     <button type="button" class="btn-outline btn-xs">Say (発音)</button>
                   </div>
                 </div>
+              </div>
+              <div id="insp-confusables-wrap" class="hidden">
+                <div class="detail-label-row">
+                  <span class="detail-label">Look-Alikes (似ている文字)</span>
+                  <button id="btn-insp-drill-confusable" type="button" class="btn-outline btn-xs">Drill Look-Alikes (特訓)</button>
+                </div>
+                <div id="insp-confusables" class="confusable-list"></div>
               </div>
             </div>
 
@@ -156,6 +169,7 @@
               Show Reading (読み仮名)
             </label>
             <span id="fc-progress" class="mono-counter">Card 1 / 32 (カード 1 / 32)</span>
+            <span id="fc-due-badge" class="srs-pill">Due (復習): 32</span>
           </div>
         </div>
 
@@ -164,7 +178,10 @@
             <div id="flashcard-inner" class="flashcard-inner">
               <div class="flashcard-face card">
                 <div class="face-top">
-                  <span id="fc-badge-cat" class="badge">Greetings (挨拶)</span>
+                  <div class="face-badges">
+                    <span id="fc-badge-cat" class="badge">Greetings (挨拶)</span>
+                    <span id="fc-srs-badge" class="badge srs-badge">New (新規)</span>
+                  </div>
                   <button id="btn-fc-speak-front" type="button" class="btn-secondary btn-sm">Pronounce (発音)</button>
                 </div>
                 <div class="face-center">
@@ -223,9 +240,16 @@
             <select id="quiz-mode" class="select-input">
               <option value="hiragana">Hiragana → Romaji (ひらがな → ローマ字)</option>
               <option value="katakana">Katakana → Romaji (カタカナ → ローマ字)</option>
+              <option value="listen-hiragana">Listening → Hiragana (音声 → ひらがな)</option>
+              <option value="listen-katakana">Listening → Katakana (音声 → カタカナ)</option>
+              <option value="confusable">Look-Alike Confusable Pairs (似ている文字特訓)</option>
               <option value="vocab">Vocabulary → English (日本語 → 英語)</option>
               <option value="reverse-vocab">English → Japanese (英語 → 日本語)</option>
             </select>
+            <div id="quiz-scope-wrap" class="control-inline">
+              <label for="quiz-scope" class="helper-text">Row / Scope (範囲):</label>
+              <select id="quiz-scope" class="select-input"></select>
+            </div>
             <button id="btn-quiz-restart" type="button" class="btn-secondary btn-sm">New 10-Question Round (10問を新しく開始)</button>
           </div>
           <div class="control-inline">
@@ -233,6 +257,8 @@
             <span id="quiz-score" class="mono-counter strong">Score (スコア): 0</span>
           </div>
         </div>
+
+        <p id="quiz-scope-note" class="helper-text quiz-scope-note hidden"></p>
 
         <div id="quiz-card" class="card quiz-card">
           <div id="quiz-active-view" class="quiz-active-view">
@@ -269,10 +295,19 @@
                 <p class="helper-text">Trace the character with your mouse or finger (マウスや指で文字をなぞって練習しましょう)</p>
               </div>
               <div class="control-inline">
+                <select id="draw-row-filter" class="select-input" aria-label="Filter kana by row"></select>
                 <select id="draw-char-select" class="select-input"></select>
                 <label class="checkbox-label">
                   <input id="draw-show-guide" type="checkbox" checked />
                   Guide (お手本)
+                </label>
+                <label class="checkbox-label">
+                  <input id="draw-show-strokes" type="checkbox" checked />
+                  Stroke Order (書き順)
+                </label>
+                <label class="checkbox-label">
+                  <input id="draw-memory-mode" type="checkbox" />
+                  Memory 1s (1秒記憶)
                 </label>
               </div>
             </div>
@@ -281,8 +316,11 @@
               <canvas id="draw-canvas" width="320" height="320"></canvas>
             </div>
 
+            <div id="draw-stroke-info" class="stroke-info">Strokes (画数): 0 / 3</div>
+
             <div class="canvas-actions">
               <button id="btn-draw-clear" type="button" class="btn-secondary btn-sm">Clear Canvas (消去)</button>
+              <button id="btn-draw-flash" type="button" class="btn-outline btn-sm hidden">Flash 1s (1秒表示)</button>
               <button id="btn-draw-say" type="button" class="btn-outline btn-sm">Pronounce (発音)</button>
               <button id="btn-draw-next" type="button" class="btn-primary btn-sm">Next Kana (次の文字)</button>
             </div>
