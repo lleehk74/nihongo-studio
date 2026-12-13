@@ -277,11 +277,6 @@ function renderKanaControls() {
   document.getElementById('btn-group-dakuten').classList.toggle('active', state.kanaGroup === 'dakuten');
 }
 
-function getSelectedKanaCellChars() {
-  const selectedCell = document.querySelector('#kana-grid .kana-cell.selected');
-  return selectedCell ? Array.from(selectedCell.querySelectorAll('.kana-char')) : [];
-}
-
 function renderKanaGrid() {
   renderKanaControls();
   const list = state.kanaGroup === 'basic' ? KANA_BASIC : KANA_DAKUTEN;
@@ -303,9 +298,9 @@ function renderKanaGrid() {
     btn.className = `kana-cell${isSelected ? ' selected' : ''}`;
     btn.innerHTML = `
       <div class="kana-chars">
-        <span class="kana-char" title="Hiragana">${buildSpeakableHTML(item.h)}</span>
+        <span class="kana-char" title="Hiragana">${item.h}</span>
         <span class="kana-char-sep" aria-hidden="true">・</span>
-        <span class="kana-char kana-char-k" title="Katakana">${buildSpeakableHTML(item.k)}</span>
+        <span class="kana-char kana-char-k" title="Katakana">${item.k}</span>
       </div>
       <span class="kana-romaji">${item.r}</span>
       ${isLearned ? '<span class="kana-dot" title="Learned"></span>' : ''}
@@ -315,11 +310,7 @@ function renderKanaGrid() {
       state.selectedKana = item;
       renderKanaGrid();
       renderInspector();
-      speakJP(item.h, [
-        document.getElementById('insp-char'),
-        document.getElementById('insp-char-katakana'),
-        ...getSelectedKanaCellChars()
-      ]);
+      speakJP(item.h);
     });
     grid.appendChild(btn);
   });
@@ -330,12 +321,12 @@ function renderInspector() {
   const isLearned = isKanaLearned(item);
 
   document.getElementById('insp-script-label').textContent = 'Hiragana / Katakana (ひらがな / カタカナ)';
-  setSpeakableText(document.getElementById('insp-char'), item.h);
-  setSpeakableText(document.getElementById('insp-char-katakana'), item.k);
+  document.getElementById('insp-char').textContent = item.h;
+  document.getElementById('insp-char-katakana').textContent = item.k;
   document.getElementById('insp-romaji').textContent = item.r;
   document.getElementById('insp-tip').textContent = item.tip;
   document.getElementById('insp-mnemonic').textContent = item.mn;
-  setSpeakableText(document.getElementById('insp-word'), item.ex, `(${item.exR})`);
+  document.getElementById('insp-word').textContent = `${item.ex} (${item.exR})`;
   document.getElementById('insp-word-meaning').textContent = item.exEn;
 
   const toggleBtn = document.getElementById('btn-toggle-learned');
@@ -378,14 +369,10 @@ document.getElementById('btn-group-dakuten').addEventListener('click', () => {
   renderInspector();
 });
 document.getElementById('btn-insp-speak').addEventListener('click', () => {
-  speakJP(state.selectedKana.h, [
-    document.getElementById('insp-char'),
-    document.getElementById('insp-char-katakana'),
-    ...getSelectedKanaCellChars()
-  ]);
+  speakJP(state.selectedKana.h);
 });
 document.getElementById('btn-insp-word-speak').addEventListener('click', () => {
-  speakJP(state.selectedKana.ex, [document.getElementById('insp-word')]);
+  speakJP(state.selectedKana.ex);
 });
 document.getElementById('btn-toggle-learned').addEventListener('click', () => {
   const item = state.selectedKana;
@@ -581,7 +568,7 @@ function renderQuizQuestion() {
   document.getElementById('quiz-counter').textContent = `Question ${quizIdx + 1} / ${quizQuestions.length} (第 ${quizIdx + 1} / ${quizQuestions.length} 問)`;
   document.getElementById('quiz-score').textContent = `Score (スコア): ${quizScore}`;
   document.getElementById('quiz-prompt-label').textContent = q.label;
-  setSpeakableText(document.getElementById('quiz-question'), q.prompt);
+  document.getElementById('quiz-question').textContent = q.prompt;
   document.getElementById('quiz-feedback').classList.add('hidden');
 
   const optsEl = document.getElementById('quiz-options');
@@ -627,7 +614,7 @@ function handleQuizAnswer(clickedBtn, chosen, q) {
 
 document.getElementById('btn-quiz-speak').addEventListener('click', () => {
   if (quizQuestions[quizIdx]) {
-    speakJP(quizQuestions[quizIdx].speak, [document.getElementById('quiz-question')]);
+    speakJP(quizQuestions[quizIdx].speak);
   }
 });
 document.getElementById('btn-quiz-next').addEventListener('click', () => {
@@ -801,12 +788,11 @@ function renderGrammar() {
       </div>
       <p class="grammar-desc">${escapeHTML(item.desc)}</p>
       <div class="grammar-ex">
-        <span class="grammar-ex-jp">${buildSpeakableHTML(item.exJp)}</span>
+        <span class="grammar-ex-jp">${escapeHTML(item.exJp)}</span>
         <span class="grammar-ex-en">— ${escapeHTML(item.exEn)}</span>
       </div>
     `;
-    const exJpEl = card.querySelector('.grammar-ex-jp');
-    card.addEventListener('click', () => speakJP(item.exJp, [exJpEl]));
+    card.addEventListener('click', () => speakJP(item.exJp));
     container.appendChild(card);
   });
 }
