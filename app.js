@@ -435,6 +435,7 @@ function renderFlashcard() {
   setSpeakableText(document.getElementById('fc-front-example-jp'), card.exJp);
   setSpeakableText(document.getElementById('fc-front-example-reading'), exReading);
   document.getElementById('fc-front-example-romaji').textContent = exRomaji;
+  document.getElementById('fc-front-example-en').textContent = card.exEn;
 
   setSpeakableText(document.getElementById('fc-example-jp'), card.exJp);
   setSpeakableText(document.getElementById('fc-example-reading'), exReading);
