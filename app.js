@@ -2,6 +2,7 @@ const STORAGE_KEY = 'nihongo_studio_state_v1';
 
 let state = {
   activeTab: 'kana',
+  kanaScript: 'both',
   kanaGroup: 'basic',
   kanaRowFilter: { basic: [], dakuten: [] },
   selectedKana: KANA_BASIC[0],
@@ -32,6 +33,9 @@ function loadState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
+      if (parsed.kanaScript === 'hiragana' || parsed.kanaScript === 'katakana' || parsed.kanaScript === 'both') {
+        state.kanaScript = parsed.kanaScript;
+      }
       state.kanaRowFilter = sanitizeKanaRowFilter(parsed.kanaRowFilter);
       const rawLearned = Array.isArray(parsed.learnedKana) ? parsed.learnedKana : [];
       state.learnedKana = [...new Set(rawLearned.map(k => {
@@ -64,6 +68,7 @@ function loadState() {
 function saveState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      kanaScript: state.kanaScript,
       kanaRowFilter: state.kanaRowFilter,
       learnedKana: state.learnedKana,
       masteredVocab: state.masteredVocab,
@@ -474,21 +479,46 @@ function renderKanaRowChips() {
 
   defs.forEach(row => {
     const isActive = !isAll && selectedIds.includes(row.id);
+    const chipKana = state.kanaScript === 'katakana' ? (row.katakana || row.kana) : row.kana;
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `kana-row-chip${isActive ? ' active' : ''}`;
     btn.dataset.rowId = row.id;
     btn.setAttribute('aria-pressed', String(isActive));
-    btn.title = row.label;
-    btn.innerHTML = `<span class="kana-row-chip-kana">${escapeHTML(row.kana)}</span><span class="kana-row-chip-romaji">${escapeHTML(row.romaji)}</span>`;
+    btn.title = state.kanaScript === 'katakana' ? (row.labelK || row.label) : row.label;
+    btn.innerHTML = `<span class="kana-row-chip-kana">${escapeHTML(chipKana)}</span><span class="kana-row-chip-romaji">${escapeHTML(row.romaji)}</span>`;
     btn.addEventListener('click', () => toggleKanaChartRow(row.id));
     chipsEl.appendChild(btn);
   });
 }
 
 function renderKanaControls() {
-  document.getElementById('btn-group-basic').classList.toggle('active', state.kanaGroup === 'basic');
-  document.getElementById('btn-group-dakuten').classList.toggle('active', state.kanaGroup === 'dakuten');
+  const hiraBtn = document.getElementById('btn-script-hiragana');
+  const kataBtn = document.getElementById('btn-script-katakana');
+  const bothBtn = document.getElementById('btn-script-both');
+  if (hiraBtn) {
+    const isHira = state.kanaScript === 'hiragana';
+    hiraBtn.classList.toggle('active', isHira);
+    hiraBtn.setAttribute('aria-pressed', String(isHira));
+  }
+  if (kataBtn) {
+    const isKata = state.kanaScript === 'katakana';
+    kataBtn.classList.toggle('active', isKata);
+    kataBtn.setAttribute('aria-pressed', String(isKata));
+  }
+  if (bothBtn) {
+    const isBoth = state.kanaScript === 'both';
+    bothBtn.classList.toggle('active', isBoth);
+    bothBtn.setAttribute('aria-pressed', String(isBoth));
+  }
+
+  const basicBtn = document.getElementById('btn-group-basic');
+  const dakutenBtn = document.getElementById('btn-group-dakuten');
+  const isBasic = state.kanaGroup === 'basic';
+  basicBtn.classList.toggle('active', isBasic);
+  basicBtn.setAttribute('aria-pressed', String(isBasic));
+  dakutenBtn.classList.toggle('active', !isBasic);
+  dakutenBtn.setAttribute('aria-pressed', String(!isBasic));
   renderKanaRowChips();
 }
 
@@ -510,14 +540,20 @@ function renderKanaGrid() {
     const isLearned = isKanaLearned(item);
     const isWeak = isKanaWeak(item);
 
+    const charsHtml = state.kanaScript === 'hiragana'
+      ? `<span class="kana-char kana-char-single" title="Hiragana">${item.h}</span>`
+      : state.kanaScript === 'katakana'
+        ? `<span class="kana-char kana-char-single" title="Katakana">${item.k}</span>`
+        : `<span class="kana-char" title="Hiragana">${item.h}</span>
+        <span class="kana-char-sep" aria-hidden="true">・</span>
+        <span class="kana-char kana-char-k" title="Katakana">${item.k}</span>`;
+
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `kana-cell${isSelected ? ' selected' : ''}${isWeak ? ' needs-review' : ''}`;
     btn.innerHTML = `
       <div class="kana-chars">
-        <span class="kana-char" title="Hiragana">${item.h}</span>
-        <span class="kana-char-sep" aria-hidden="true">・</span>
-        <span class="kana-char kana-char-k" title="Katakana">${item.k}</span>
+        ${charsHtml}
       </div>
       <span class="kana-romaji">${item.r}</span>
       ${isWeak ? '<span class="kana-weak-dot" title="Needs Review / 要復習"></span>' : ''}
@@ -528,7 +564,7 @@ function renderKanaGrid() {
       state.selectedKana = item;
       renderKanaGrid();
       renderInspector();
-      speakJP(item.h);
+      speakJP(state.kanaScript === 'katakana' ? item.k : item.h);
     });
     grid.appendChild(btn);
   });
@@ -553,9 +589,20 @@ function renderInspector() {
   const isLearned = isKanaLearned(item);
   const acc = getKanaAccuracy(item);
 
-  document.getElementById('insp-script-label').textContent = 'Hiragana / Katakana (ひらがな / カタカナ)';
-  document.getElementById('insp-char').textContent = item.h;
-  document.getElementById('insp-char-katakana').textContent = item.k;
+  document.getElementById('insp-script-label').textContent = state.kanaScript === 'hiragana'
+    ? 'Hiragana (ひらがな)'
+    : state.kanaScript === 'katakana'
+      ? 'Katakana (カタカナ)'
+      : 'Hiragana / Katakana (ひらがな / カタカナ)';
+
+  const hiraEl = document.getElementById('insp-char');
+  const sepEl = document.getElementById('insp-char-sep');
+  const kataEl = document.getElementById('insp-char-katakana');
+  hiraEl.textContent = item.h;
+  kataEl.textContent = item.k;
+  hiraEl.classList.toggle('hidden', state.kanaScript === 'katakana');
+  if (sepEl) sepEl.classList.toggle('hidden', state.kanaScript !== 'both');
+  kataEl.classList.toggle('hidden', state.kanaScript === 'hiragana');
   document.getElementById('insp-romaji').textContent = item.r;
 
   const accEl = document.getElementById('insp-accuracy');
@@ -609,7 +656,11 @@ function renderInspector() {
     examplesContainer.appendChild(box);
   });
 
-  const matchingGroups = CONFUSABLE_GROUPS.filter(g => g.chars.includes(item.h) || g.chars.includes(item.k));
+  const matchingGroups = CONFUSABLE_GROUPS.filter(g => {
+    if (state.kanaScript === 'hiragana') return g.script === 'hiragana' && g.chars.includes(item.h);
+    if (state.kanaScript === 'katakana') return g.script === 'katakana' && g.chars.includes(item.k);
+    return g.chars.includes(item.h) || g.chars.includes(item.k);
+  });
   const confWrap = document.getElementById('insp-confusables-wrap');
   const confList = document.getElementById('insp-confusables');
   confList.innerHTML = '';
@@ -671,8 +722,12 @@ function renderInspector() {
     toggleBtn.className = 'btn-primary flex-1';
   }
 
-  document.getElementById('btn-practice-this-kana').textContent = `Draw ${item.h} (書く)`;
-  document.getElementById('btn-practice-katakana').textContent = `Draw ${item.k} (書く)`;
+  const drawHiraBtn = document.getElementById('btn-practice-this-kana');
+  const drawKataBtn = document.getElementById('btn-practice-katakana');
+  drawHiraBtn.textContent = `Draw ${item.h} (書く)`;
+  drawKataBtn.textContent = `Draw ${item.k} (書く)`;
+  drawHiraBtn.classList.toggle('hidden', state.kanaScript === 'katakana');
+  drawKataBtn.classList.toggle('hidden', state.kanaScript === 'hiragana');
 }
 
 function openDrawPractice(char) {
@@ -693,6 +748,18 @@ function openDrawPractice(char) {
   clearDrawingCanvas();
 }
 
+function setKanaScript(script) {
+  if (script !== 'hiragana' && script !== 'katakana' && script !== 'both') return;
+  clearSpeechHighlights();
+  state.kanaScript = script;
+  saveState();
+  renderKanaGrid();
+  renderInspector();
+}
+
+document.getElementById('btn-script-hiragana').addEventListener('click', () => setKanaScript('hiragana'));
+document.getElementById('btn-script-katakana').addEventListener('click', () => setKanaScript('katakana'));
+document.getElementById('btn-script-both').addEventListener('click', () => setKanaScript('both'));
 document.getElementById('btn-group-basic').addEventListener('click', () => {
   clearSpeechHighlights();
   state.kanaGroup = 'basic';
@@ -708,12 +775,12 @@ document.getElementById('btn-group-dakuten').addEventListener('click', () => {
   renderInspector();
 });
 document.getElementById('btn-insp-speak').addEventListener('click', () => {
-  speakJP(state.selectedKana.h);
+  speakJP(state.kanaScript === 'katakana' ? state.selectedKana.k : state.selectedKana.h);
 });
 document.getElementById('btn-drill-weak-kana').addEventListener('click', () => {
   const modeSel = document.getElementById('quiz-mode');
   if (modeSel.value === 'vocab' || modeSel.value === 'reverse-vocab' || modeSel.value === 'confusable') {
-    modeSel.value = 'hiragana';
+    modeSel.value = state.kanaScript === 'katakana' ? 'katakana' : 'hiragana';
   }
   document.getElementById('quiz-scope').value = 'weak';
   buildQuiz();

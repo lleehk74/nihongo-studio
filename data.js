@@ -97,24 +97,24 @@ const KANA_DAKUTEN = [
 
 const KANA_CHART_ROWS = {
   basic: [
-    { id: 'a', kana: 'あ', romaji: 'a', label: 'A-row: あ〜お (あ行)', start: 0 },
-    { id: 'k', kana: 'か', romaji: 'ka', label: 'K-row: か〜こ (か行)', start: 5 },
-    { id: 's', kana: 'さ', romaji: 'sa', label: 'S-row: さ〜そ (さ行)', start: 10 },
-    { id: 't', kana: 'た', romaji: 'ta', label: 'T-row: た〜と (た行)', start: 15 },
-    { id: 'n', kana: 'な', romaji: 'na', label: 'N-row: な〜の (な行)', start: 20 },
-    { id: 'h', kana: 'は', romaji: 'ha', label: 'H-row: は〜ほ (は行)', start: 25 },
-    { id: 'm', kana: 'ま', romaji: 'ma', label: 'M-row: ま〜も (ま行)', start: 30 },
-    { id: 'y', kana: 'や', romaji: 'ya', label: 'Y-row: や・ゆ・よ (や行)', start: 35 },
-    { id: 'r', kana: 'ら', romaji: 'ra', label: 'R-row: ら〜ろ (ら行)', start: 40 },
-    { id: 'w', kana: 'わ', romaji: 'wa', label: 'W-row: わ・を (わ行)', start: 45 },
-    { id: 'nn', kana: 'ん', romaji: 'n', label: 'N: ん (ん)', start: 50 }
+    { id: 'a', kana: 'あ', katakana: 'ア', romaji: 'a', label: 'A-row: あ〜お (あ行)', labelK: 'A-row: ア〜オ (ア行)', start: 0 },
+    { id: 'k', kana: 'か', katakana: 'カ', romaji: 'ka', label: 'K-row: か〜こ (か行)', labelK: 'K-row: カ〜コ (カ行)', start: 5 },
+    { id: 's', kana: 'さ', katakana: 'サ', romaji: 'sa', label: 'S-row: さ〜そ (さ行)', labelK: 'S-row: サ〜ソ (サ行)', start: 10 },
+    { id: 't', kana: 'た', katakana: 'タ', romaji: 'ta', label: 'T-row: た〜と (た行)', labelK: 'T-row: タ〜ト (タ行)', start: 15 },
+    { id: 'n', kana: 'な', katakana: 'ナ', romaji: 'na', label: 'N-row: な〜の (な行)', labelK: 'N-row: ナ〜ノ (ナ行)', start: 20 },
+    { id: 'h', kana: 'は', katakana: 'ハ', romaji: 'ha', label: 'H-row: は〜ほ (は行)', labelK: 'H-row: ハ〜ホ (ハ行)', start: 25 },
+    { id: 'm', kana: 'ま', katakana: 'マ', romaji: 'ma', label: 'M-row: ま〜も (ま行)', labelK: 'M-row: マ〜モ (マ行)', start: 30 },
+    { id: 'y', kana: 'や', katakana: 'ヤ', romaji: 'ya', label: 'Y-row: や・ゆ・よ (や行)', labelK: 'Y-row: ヤ・ユ・ヨ (ヤ行)', start: 35 },
+    { id: 'r', kana: 'ら', katakana: 'ラ', romaji: 'ra', label: 'R-row: ら〜ろ (ら行)', labelK: 'R-row: ラ〜ロ (ラ行)', start: 40 },
+    { id: 'w', kana: 'わ', katakana: 'ワ', romaji: 'wa', label: 'W-row: わ・を (わ行)', labelK: 'W-row: ワ・ヲ (ワ行)', start: 45 },
+    { id: 'nn', kana: 'ん', katakana: 'ン', romaji: 'n', label: 'N: ん (ん)', labelK: 'N: ン (ン)', start: 50 }
   ],
   dakuten: [
-    { id: 'g', kana: 'が', romaji: 'ga', label: 'G-row: が〜ご (が行)', start: 0 },
-    { id: 'z', kana: 'ざ', romaji: 'za', label: 'Z-row: ざ〜ぞ (ざ行)', start: 5 },
-    { id: 'd', kana: 'だ', romaji: 'da', label: 'D-row: だ〜ど (だ行)', start: 10 },
-    { id: 'b', kana: 'ば', romaji: 'ba', label: 'B-row: ば〜ぼ (ば行)', start: 15 },
-    { id: 'p', kana: 'ぱ', romaji: 'pa', label: 'P-row: ぱ〜ぽ (ぱ行)', start: 20 }
+    { id: 'g', kana: 'が', katakana: 'ガ', romaji: 'ga', label: 'G-row: が〜ご (が行)', labelK: 'G-row: ガ〜ゴ (ガ行)', start: 0 },
+    { id: 'z', kana: 'ざ', katakana: 'ザ', romaji: 'za', label: 'Z-row: ざ〜ぞ (ざ行)', labelK: 'Z-row: ザ〜ゾ (ザ行)', start: 5 },
+    { id: 'd', kana: 'だ', katakana: 'ダ', romaji: 'da', label: 'D-row: だ〜ど (だ行)', labelK: 'D-row: ダ〜ド (ダ行)', start: 10 },
+    { id: 'b', kana: 'ば', katakana: 'バ', romaji: 'ba', label: 'B-row: ば〜ぼ (ば行)', labelK: 'B-row: バ〜ボ (バ行)', start: 15 },
+    { id: 'p', kana: 'ぱ', katakana: 'パ', romaji: 'pa', label: 'P-row: ぱ〜ぽ (ぱ行)', labelK: 'P-row: パ〜ポ (パ行)', start: 20 }
   ]
 };
 
