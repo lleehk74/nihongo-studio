@@ -73,8 +73,106 @@ function updateHeaderStats() {
   document.getElementById('stat-xp').textContent = `${state.xp}`;
 }
 
-function speakJP(text) {
-  if (!('speechSynthesis' in window)) return;
+let speechHighlightTimers = [];
+let speechSessionId = 0;
+
+function escapeHTML(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function buildSpeakableHTML(text, suffix = '') {
+  const chars = Array.from(text || '');
+  const spans = chars.map((ch, idx) => {
+    const display = ch === ' ' ? '\u00A0' : escapeHTML(ch);
+    return `<span class="speak-char" data-char-idx="${idx}">${display}</span>`;
+  }).join('');
+  const suffixHtml = suffix ? `<span class="speak-suffix">${escapeHTML(suffix)}</span>` : '';
+  return `${spans}${suffixHtml}`;
+}
+
+function setSpeakableText(el, text, suffix = '') {
+  if (!el) return;
+  el.innerHTML = buildSpeakableHTML(text, suffix);
+}
+
+function clearSpeechHighlights() {
+  speechSessionId += 1;
+  speechHighlightTimers.forEach(id => clearTimeout(id));
+  speechHighlightTimers = [];
+  document.querySelectorAll('.speak-char.speaking-active, .speak-char.speaking-past').forEach(el => {
+    el.classList.remove('speaking-active', 'speaking-past');
+  });
+}
+
+function applySpeechHighlightIndex(targets, activeIdx, totalChars) {
+  targets.forEach(container => {
+    if (!container || !container.isConnected) return;
+    const spans = container.querySelectorAll('.speak-char');
+    if (!spans.length) return;
+    const targetIdx = spans.length === totalChars
+      ? activeIdx
+      : Math.min(spans.length - 1, Math.floor((activeIdx / Math.max(1, totalChars)) * spans.length));
+    spans.forEach((span, idx) => {
+      span.classList.toggle('speaking-active', idx === targetIdx);
+      span.classList.toggle('speaking-past', idx < targetIdx);
+    });
+  });
+}
+
+function speakJP(text, targetElements = []) {
+  clearSpeechHighlights();
+  const sessionId = speechSessionId;
+  const targets = (Array.isArray(targetElements) ? targetElements : [targetElements]).filter(Boolean);
+  const chars = Array.from(text || '');
+  const totalChars = chars.length;
+
+  let sequenceStarted = false;
+  let sequenceFinished = false;
+  let currentIdx = -1;
+
+  function scheduleSequenceFrom(startIdx) {
+    if (sessionId !== speechSessionId) return;
+    speechHighlightTimers.forEach(id => clearTimeout(id));
+    speechHighlightTimers = [];
+    if (!targets.length || totalChars === 0) return;
+
+    const baseMs = totalChars <= 4 ? 220 : 155;
+    const charMs = Math.max(70, Math.round(baseMs / (state.speechRate || 0.9)));
+
+    for (let i = startIdx; i < totalChars; i++) {
+      const delay = (i - startIdx) * charMs;
+      const tid = setTimeout(() => {
+        if (sessionId !== speechSessionId) return;
+        currentIdx = i;
+        applySpeechHighlightIndex(targets, i, totalChars);
+      }, delay);
+      speechHighlightTimers.push(tid);
+    }
+
+    const endDelay = Math.max(0, totalChars - startIdx) * charMs + 120;
+    const endTid = setTimeout(() => {
+      if (sessionId !== speechSessionId) return;
+      sequenceFinished = true;
+      clearSpeechHighlights();
+    }, endDelay);
+    speechHighlightTimers.push(endTid);
+  }
+
+  function startHighlightSequence() {
+    if (sequenceStarted || sessionId !== speechSessionId) return;
+    sequenceStarted = true;
+    scheduleSequenceFrom(0);
+  }
+
+  if (!('speechSynthesis' in window)) {
+    startHighlightSequence();
+    return;
+  }
+
   window.speechSynthesis.cancel();
   const utter = new SpeechSynthesisUtterance(text);
   utter.lang = 'ja-JP';
@@ -82,6 +180,45 @@ function speakJP(text) {
   const voices = window.speechSynthesis.getVoices();
   const jpVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ja'));
   if (jpVoice) utter.voice = jpVoice;
+
+  const fallbackTimer = setTimeout(() => {
+    startHighlightSequence();
+  }, 150);
+  speechHighlightTimers.push(fallbackTimer);
+
+  utter.onstart = () => {
+    clearTimeout(fallbackTimer);
+    startHighlightSequence();
+  };
+
+  utter.onboundary = (e) => {
+    if (sessionId !== speechSessionId || !targets.length || totalChars === 0) return;
+    if (typeof e.charIndex === 'number' && e.charIndex >= 0 && e.charIndex < totalChars) {
+      if (!sequenceStarted) {
+        clearTimeout(fallbackTimer);
+        sequenceStarted = true;
+      }
+      if (e.charIndex >= currentIdx) {
+        currentIdx = e.charIndex;
+        applySpeechHighlightIndex(targets, currentIdx, totalChars);
+        scheduleSequenceFrom(currentIdx + 1);
+      }
+    }
+  };
+
+  utter.onend = () => {
+    if (sessionId !== speechSessionId) return;
+    clearTimeout(fallbackTimer);
+    if (sequenceFinished || !sequenceStarted || currentIdx >= totalChars - 1) {
+      clearSpeechHighlights();
+    }
+  };
+
+  utter.onerror = () => {
+    if (sessionId !== speechSessionId) return;
+    clearSpeechHighlights();
+  };
+
   window.speechSynthesis.speak(utter);
 }
 
@@ -97,6 +234,7 @@ document.getElementById('select-speech-rate').addEventListener('change', (e) => 
 // TABS
 // =========================================================================
 function switchTab(tabName) {
+  clearSpeechHighlights();
   state.activeTab = tabName;
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.tab === tabName);
@@ -139,6 +277,11 @@ function renderKanaControls() {
   document.getElementById('btn-group-dakuten').classList.toggle('active', state.kanaGroup === 'dakuten');
 }
 
+function getSelectedKanaCellChars() {
+  const selectedCell = document.querySelector('#kana-grid .kana-cell.selected');
+  return selectedCell ? Array.from(selectedCell.querySelectorAll('.kana-char')) : [];
+}
+
 function renderKanaGrid() {
   renderKanaControls();
   const list = state.kanaGroup === 'basic' ? KANA_BASIC : KANA_DAKUTEN;
@@ -160,9 +303,9 @@ function renderKanaGrid() {
     btn.className = `kana-cell${isSelected ? ' selected' : ''}`;
     btn.innerHTML = `
       <div class="kana-chars">
-        <span class="kana-char" title="Hiragana">${item.h}</span>
+        <span class="kana-char" title="Hiragana">${buildSpeakableHTML(item.h)}</span>
         <span class="kana-char-sep" aria-hidden="true">・</span>
-        <span class="kana-char kana-char-k" title="Katakana">${item.k}</span>
+        <span class="kana-char kana-char-k" title="Katakana">${buildSpeakableHTML(item.k)}</span>
       </div>
       <span class="kana-romaji">${item.r}</span>
       ${isLearned ? '<span class="kana-dot" title="Learned"></span>' : ''}
@@ -172,7 +315,11 @@ function renderKanaGrid() {
       state.selectedKana = item;
       renderKanaGrid();
       renderInspector();
-      speakJP(item.h);
+      speakJP(item.h, [
+        document.getElementById('insp-char'),
+        document.getElementById('insp-char-katakana'),
+        ...getSelectedKanaCellChars()
+      ]);
     });
     grid.appendChild(btn);
   });
@@ -183,12 +330,12 @@ function renderInspector() {
   const isLearned = isKanaLearned(item);
 
   document.getElementById('insp-script-label').textContent = 'Hiragana / Katakana (ひらがな / カタカナ)';
-  document.getElementById('insp-char').textContent = item.h;
-  document.getElementById('insp-char-katakana').textContent = item.k;
+  setSpeakableText(document.getElementById('insp-char'), item.h);
+  setSpeakableText(document.getElementById('insp-char-katakana'), item.k);
   document.getElementById('insp-romaji').textContent = item.r;
   document.getElementById('insp-tip').textContent = item.tip;
   document.getElementById('insp-mnemonic').textContent = item.mn;
-  document.getElementById('insp-word').textContent = `${item.ex} (${item.exR})`;
+  setSpeakableText(document.getElementById('insp-word'), item.ex, `(${item.exR})`);
   document.getElementById('insp-word-meaning').textContent = item.exEn;
 
   const toggleBtn = document.getElementById('btn-toggle-learned');
@@ -217,22 +364,28 @@ function openDrawPractice(char) {
 }
 
 document.getElementById('btn-group-basic').addEventListener('click', () => {
+  clearSpeechHighlights();
   state.kanaGroup = 'basic';
   state.selectedKana = KANA_BASIC[0];
   renderKanaGrid();
   renderInspector();
 });
 document.getElementById('btn-group-dakuten').addEventListener('click', () => {
+  clearSpeechHighlights();
   state.kanaGroup = 'dakuten';
   state.selectedKana = KANA_DAKUTEN[0];
   renderKanaGrid();
   renderInspector();
 });
 document.getElementById('btn-insp-speak').addEventListener('click', () => {
-  speakJP(state.selectedKana.h);
+  speakJP(state.selectedKana.h, [
+    document.getElementById('insp-char'),
+    document.getElementById('insp-char-katakana'),
+    ...getSelectedKanaCellChars()
+  ]);
 });
 document.getElementById('btn-insp-word-speak').addEventListener('click', () => {
-  speakJP(state.selectedKana.ex);
+  speakJP(state.selectedKana.ex, [document.getElementById('insp-word')]);
 });
 document.getElementById('btn-toggle-learned').addEventListener('click', () => {
   const item = state.selectedKana;
@@ -279,16 +432,17 @@ const FC_CATEGORY_LABELS = {
 };
 
 function renderFlashcard() {
+  clearSpeechHighlights();
   const card = fcDeck[fcIndex];
   if (!card) return;
   document.getElementById('flashcard-inner').classList.toggle('flipped', fcFlipped);
 
   document.getElementById('fc-badge-cat').textContent = FC_CATEGORY_LABELS[card.cat] || card.cat;
-  document.getElementById('fc-kanji').textContent = card.jp;
-  document.getElementById('fc-reading').textContent = card.reading;
+  setSpeakableText(document.getElementById('fc-kanji'), card.jp);
+  setSpeakableText(document.getElementById('fc-reading'), card.reading);
   document.getElementById('fc-romaji').textContent = card.romaji;
   document.getElementById('fc-meaning').textContent = card.en;
-  document.getElementById('fc-example-jp').textContent = card.exJp;
+  setSpeakableText(document.getElementById('fc-example-jp'), card.exJp);
   document.getElementById('fc-example-en').textContent = card.exEn;
 
   const showRomaji = document.getElementById('fc-show-romaji').checked;
@@ -306,11 +460,14 @@ document.getElementById('flashcard-inner').addEventListener('click', (e) => {
 });
 document.getElementById('btn-fc-speak-front').addEventListener('click', (e) => {
   e.stopPropagation();
-  speakJP(fcDeck[fcIndex].reading);
+  speakJP(fcDeck[fcIndex].reading, [
+    document.getElementById('fc-kanji'),
+    document.getElementById('fc-reading')
+  ]);
 });
 document.getElementById('btn-fc-speak-back').addEventListener('click', (e) => {
   e.stopPropagation();
-  speakJP(fcDeck[fcIndex].exJp);
+  speakJP(fcDeck[fcIndex].exJp, [document.getElementById('fc-example-jp')]);
 });
 document.getElementById('fc-category').addEventListener('change', filterFlashcards);
 document.getElementById('fc-show-romaji').addEventListener('change', renderFlashcard);
@@ -418,12 +575,13 @@ function buildQuiz() {
 }
 
 function renderQuizQuestion() {
+  clearSpeechHighlights();
   const q = quizQuestions[quizIdx];
   quizAnswered = false;
   document.getElementById('quiz-counter').textContent = `Question ${quizIdx + 1} / ${quizQuestions.length} (第 ${quizIdx + 1} / ${quizQuestions.length} 問)`;
   document.getElementById('quiz-score').textContent = `Score (スコア): ${quizScore}`;
   document.getElementById('quiz-prompt-label').textContent = q.label;
-  document.getElementById('quiz-question').textContent = q.prompt;
+  setSpeakableText(document.getElementById('quiz-question'), q.prompt);
   document.getElementById('quiz-feedback').classList.add('hidden');
 
   const optsEl = document.getElementById('quiz-options');
@@ -468,7 +626,9 @@ function handleQuizAnswer(clickedBtn, chosen, q) {
 }
 
 document.getElementById('btn-quiz-speak').addEventListener('click', () => {
-  if (quizQuestions[quizIdx]) speakJP(quizQuestions[quizIdx].speak);
+  if (quizQuestions[quizIdx]) {
+    speakJP(quizQuestions[quizIdx].speak, [document.getElementById('quiz-question')]);
+  }
 });
 document.getElementById('btn-quiz-next').addEventListener('click', () => {
   if (quizIdx < quizQuestions.length - 1) {
@@ -636,16 +796,17 @@ function renderGrammar() {
     card.className = 'grammar-item';
     card.innerHTML = `
       <div class="grammar-top">
-        <span class="grammar-pat">${item.pat}</span>
-        <span class="grammar-title">${item.title}</span>
+        <span class="grammar-pat">${escapeHTML(item.pat)}</span>
+        <span class="grammar-title">${escapeHTML(item.title)}</span>
       </div>
-      <p class="grammar-desc">${item.desc}</p>
+      <p class="grammar-desc">${escapeHTML(item.desc)}</p>
       <div class="grammar-ex">
-        <span class="grammar-ex-jp">${item.exJp}</span>
-        <span class="grammar-ex-en">— ${item.exEn}</span>
+        <span class="grammar-ex-jp">${buildSpeakableHTML(item.exJp)}</span>
+        <span class="grammar-ex-en">— ${escapeHTML(item.exEn)}</span>
       </div>
     `;
-    card.addEventListener('click', () => speakJP(item.exJp));
+    const exJpEl = card.querySelector('.grammar-ex-jp');
+    card.addEventListener('click', () => speakJP(item.exJp, [exJpEl]));
     container.appendChild(card);
   });
 }
